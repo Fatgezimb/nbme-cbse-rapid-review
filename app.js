@@ -1474,6 +1474,8 @@ const state = {
   visible: [...cards],
   focusedIndex: -1,
   rapidIndex: 0,
+  rapidContext: "review",
+  linkedReviewTrigger: null,
   reviewAutoMove: loadBooleanSetting("nbme-review-auto-move", true),
   questionAutoMove: loadBooleanSetting("nbme-question-auto-move", true),
 };
@@ -1490,7 +1492,10 @@ const el = {
   rapidDialog: document.querySelector("#rapidDialog"),
   rapidContent: document.querySelector("#rapidContent"),
   rapidCounter: document.querySelector("#rapidCounter"),
+  rapidLabel: document.querySelector("#rapidLabel"),
   rapidStatus: document.querySelector("#rapidStatus"),
+  rapidFooter: document.querySelector("#rapidFooter"),
+  rapidAutoMoveControl: document.querySelector("#rapidAutoMoveControl"),
   reviewView: document.querySelector("#reviewView"),
   questionView: document.querySelector("#questionView"),
   questionStage: document.querySelector("#questionStage"),
@@ -1690,7 +1695,7 @@ function setStatus(cardId, status) {
 
   if (state.filters.has("again") || state.filters.has("confusing")) render();
   if (el.rapidDialog.open) {
-    if (selected && state.reviewAutoMove) state.rapidIndex++;
+    if (selected && state.reviewAutoMove && state.rapidContext === "review") state.rapidIndex++;
     renderRapid();
   } else if (selected && state.reviewAutoMove) {
     advanceReviewFrom(cardId);
@@ -2058,14 +2063,14 @@ function renderQuestion() {
         </label>`;
       }).join("")}</fieldset>
       <div class="question-submit-row">
-        <a class="question-link" href="?view=review#${card.id}">Review the rapid-review card</a>
+        <a class="question-link" data-review-card="${card.id}" href="?view=review#${card.id}">Review the rapid-review card</a>
         ${progress.checked ? `<button class="button button-quiet" id="retryQuestion" type="button">Try again</button>` : `<button class="button button-primary" id="checkAnswer" type="button" ${hasSelection ? "" : "disabled"}>Check answer</button>`}
       </div>
       ${questionAnswerHTML(question, card, progress)}
       <div class="question-rating-bar"><span>Rate this concept</span>${questionStatusButtons(question.id)}</div>
     </form>
     <footer class="question-footer">
-      <a class="question-link" href="?view=review#${card.id}">← Back to ${card.title}</a>
+      <a class="question-link" data-review-card="${card.id}" href="?view=review#${card.id}">← Review ${card.title}</a>
       <div class="question-footer-group"><button class="button button-quiet" id="questionPrev" type="button">← Previous</button><button class="button button-primary" id="questionNext" type="button">Next →</button></div>
     </footer>`;
   bindQuestionEvents(question);
@@ -2104,6 +2109,12 @@ function bindQuestionEvents(question) {
   });
   el.questionStage.querySelectorAll("[data-question-status]").forEach(button => {
     button.addEventListener("click", () => setQuestionStatus(button.dataset.questionId, button.dataset.questionStatus));
+  });
+  el.questionStage.querySelectorAll("[data-review-card]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      openLinkedReview(link.dataset.reviewCard, link);
+    });
   });
   document.querySelector("#questionPrev")?.addEventListener("click", () => moveQuestion(-1));
   document.querySelector("#questionNext")?.addEventListener("click", () => moveQuestion(1));
@@ -2154,21 +2165,43 @@ function resetView(focusSearch = true) {
 
 function startRapid() {
   if (!state.visible.length) return;
+  state.rapidContext = "review";
   state.rapidIndex = 0;
   renderRapid();
   el.rapidDialog.showModal();
 }
 
+function rapidCards() {
+  return state.rapidContext === "linked" ? cards : state.visible;
+}
+
+function openLinkedReview(cardId, trigger) {
+  const index = cards.findIndex(card => card.id === cardId);
+  if (index < 0) return;
+  state.rapidContext = "linked";
+  state.rapidIndex = index;
+  state.linkedReviewTrigger = trigger;
+  renderRapid();
+  el.rapidDialog.showModal();
+}
+
 function renderRapid() {
-  if (!state.visible.length) { el.rapidDialog.close(); return; }
-  state.rapidIndex = (state.rapidIndex + state.visible.length) % state.visible.length;
-  const card = state.visible[state.rapidIndex];
-  el.rapidCounter.textContent = `${state.rapidIndex + 1} / ${state.visible.length}`;
+  const reviewCards = rapidCards();
+  if (!reviewCards.length) { el.rapidDialog.close(); return; }
+  state.rapidIndex = (state.rapidIndex + reviewCards.length) % reviewCards.length;
+  const card = reviewCards[state.rapidIndex];
+  const linked = state.rapidContext === "linked";
+  el.rapidLabel.textContent = linked ? "Linked review card" : "Rapid mode";
+  el.rapidCounter.textContent = linked ? "Question stays open" : `${state.rapidIndex + 1} / ${reviewCards.length}`;
   el.rapidContent.innerHTML = `<div class="badge-row">${priorityBadge(card)}${tagBadges(card)}</div><p class="card-code">${card.system}</p><h2>${card.title}</h2>${cardSections(card)}`;
   el.rapidStatus.innerHTML = statusButtons(card, true);
   bindStatusButtons(el.rapidStatus);
-  document.querySelector("#rapidPrev").disabled = state.visible.length < 2;
-  document.querySelector("#rapidNext").disabled = state.visible.length < 2;
+  document.querySelector("#rapidPrev").hidden = linked;
+  document.querySelector("#rapidNext").hidden = linked;
+  document.querySelector("#rapidPrev").disabled = reviewCards.length < 2;
+  document.querySelector("#rapidNext").disabled = reviewCards.length < 2;
+  el.rapidAutoMoveControl.hidden = linked;
+  el.rapidFooter.classList.toggle("linked-review-footer", linked);
   el.rapidContent.scrollTop = 0;
 }
 
@@ -2192,7 +2225,7 @@ function activeReviewCardId() {
 }
 
 function rateActiveReview(status) {
-  const cardId = el.rapidDialog.open ? state.visible[state.rapidIndex]?.id : activeReviewCardId();
+  const cardId = el.rapidDialog.open ? rapidCards()[state.rapidIndex]?.id : activeReviewCardId();
   if (cardId) setStatus(cardId, status);
 }
 
@@ -2248,11 +2281,24 @@ function bindGlobalEvents() {
   el.rapidDialog.addEventListener("click", event => {
     if (event.target === el.rapidDialog) el.rapidDialog.close();
   });
+  el.rapidDialog.addEventListener("close", () => {
+    const trigger = state.linkedReviewTrigger;
+    state.linkedReviewTrigger = null;
+    state.rapidContext = "review";
+    if (trigger?.isConnected) trigger.focus();
+  });
 
   document.addEventListener("keydown", event => {
     const activeElement = document.activeElement;
     const questionRadio = activeElement?.matches?.('input[name="question-option"]');
     const typing = Boolean(activeElement?.matches?.('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"])')) && !questionRadio;
+    if (el.rapidDialog.open) {
+      const key = event.key.toLowerCase();
+      if (["k", "a", "c"].includes(key)) { event.preventDefault(); rateActiveReview({ k: "know", a: "again", c: "confusing" }[key]); }
+      else if (state.rapidContext === "review" && (["ArrowRight", "ArrowDown"].includes(event.key) || key === "j")) { event.preventDefault(); state.rapidIndex++; renderRapid(); }
+      else if (state.rapidContext === "review" && ["ArrowLeft", "ArrowUp"].includes(event.key)) { event.preventDefault(); state.rapidIndex--; renderRapid(); }
+      return;
+    }
     if (state.view === "questions" && !typing) {
       const key = event.key.toLowerCase();
       if (/^[1-5]$/.test(event.key)) { event.preventDefault(); selectQuestionOption(Number(event.key) - 1); }
@@ -2266,13 +2312,6 @@ function bindGlobalEvents() {
       return;
     }
     if (event.key === "/" && !typing) { event.preventDefault(); el.search.focus(); }
-    if (el.rapidDialog.open) {
-      const key = event.key.toLowerCase();
-      if (["k", "a", "c"].includes(key)) { event.preventDefault(); rateActiveReview({ k: "know", a: "again", c: "confusing" }[key]); }
-      else if (["ArrowRight", "ArrowDown"].includes(event.key) || key === "j") { event.preventDefault(); state.rapidIndex++; renderRapid(); }
-      else if (["ArrowLeft", "ArrowUp"].includes(event.key)) { event.preventDefault(); state.rapidIndex--; renderRapid(); }
-      return;
-    }
     const key = event.key.toLowerCase();
     if (!typing && ["k", "a", "c"].includes(key)) { event.preventDefault(); rateActiveReview({ k: "know", a: "again", c: "confusing" }[key]); }
     else if (!typing && (["ArrowRight", "ArrowDown"].includes(event.key) || key === "j")) { event.preventDefault(); moveFocus(1); }

@@ -26,7 +26,7 @@ No install, npm command, login, database, or internet connection is required.
 - Instant full-text search across names, mechanisms, stem clues, comparisons, traps, and memory hooks.
 - Priority, report, NBME-pattern, formula/diagram, drug, micro/immunology, review-status, and system filters.
 - Collapsible cards, compact comparison tables, arrow diagrams, and rapid one-card mode.
-- Direct links between each rapid-review concept and its matching question.
+- Direct links between each rapid-review concept and its matching question; linked review cards open in a modal so question state stays in place.
 - 42 original inline diagrams for calculations, curves, tracings, morphology, anatomy, and visual comparisons. No Anki or commercial-source images are republished.
 - Local review and question tracking: **Keep**, **Again**, **Confusing**, answered count, and correct count.
 - Optional auto-move after a rating, enabled by default and independently controlled for review cards and questions.

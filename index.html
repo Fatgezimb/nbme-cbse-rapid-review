@@ -115,16 +115,16 @@
     <div class="rapid-shell">
       <header class="rapid-header">
         <div>
-          <p class="eyebrow">Rapid mode</p>
+          <p class="eyebrow" id="rapidLabel">Rapid mode</p>
           <strong id="rapidCounter">1 / 1</strong>
         </div>
         <div class="rapid-header-actions">
-          <label class="auto-move-control auto-move-control-dark" for="rapidAutoMoveToggle"><input id="rapidAutoMoveToggle" type="checkbox" checked><span>Auto-move</span></label>
+          <label class="auto-move-control auto-move-control-dark" id="rapidAutoMoveControl" for="rapidAutoMoveToggle"><input id="rapidAutoMoveToggle" type="checkbox" checked><span>Auto-move</span></label>
           <button class="icon-button" id="closeRapid" type="button" aria-label="Close rapid mode">×</button>
         </div>
       </header>
       <div id="rapidContent" class="rapid-content"></div>
-      <footer class="rapid-footer">
+      <footer class="rapid-footer" id="rapidFooter">
         <button class="button button-quiet" id="rapidPrev" type="button">← Previous</button>
         <div class="rapid-status" id="rapidStatus"></div>
         <button class="button button-primary" id="rapidNext" type="button">Next →</button>

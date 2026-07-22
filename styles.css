@@ -255,6 +255,7 @@ kbd { padding: 2px 5px; color: var(--muted); background: #edf1f6; border: 1px so
 .rapid-content .card-sections { padding: 18px 0 0; }
 .rapid-footer { background: #eef3f8; color: var(--ink); border-top: 1px solid var(--line); }
 .rapid-status { display: flex; gap: 5px; }
+.rapid-footer.linked-review-footer { justify-content: center; }
 .rapid-footer .button-primary { color: var(--white); }
 noscript { display: block; padding: 20px; color: var(--critical); background: var(--critical-soft); text-align: center; font-weight: 800; }
 
