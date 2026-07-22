@@ -28,7 +28,7 @@ No install, npm command, login, database, or internet connection is required.
 - Collapsible cards, compact comparison tables, arrow diagrams, and rapid one-card mode.
 - Direct links between each rapid-review concept and its matching question; linked review cards open in a modal so question state stays in place.
 - 42 original inline diagrams for calculations, curves, tracings, morphology, anatomy, and visual comparisons. No Anki or commercial-source images are republished.
-- Local review and question tracking: **Keep**, **Again**, **Confusing**, answered count, and correct count.
+- Local review and question tracking: **Know**, **Again**, **Confusing**, answered count, and correct count.
 - Optional auto-move after a rating, enabled by default and independently controlled for review cards and questions.
 
 Progress is stored only in that browser using `localStorage`. Clearing the browser's site data clears progress.
@@ -38,7 +38,7 @@ Progress is stored only in that browser using `localStorage`. Clearing the brows
 - `/` focuses search.
 - Any arrow key moves through visible cards; `J` also moves forward.
 - `Enter` opens or closes the selected card.
-- `K`, `A`, and `C` mark **Keep**, **Again**, or **Confusing** in both study modes. With auto-move on, the next item opens automatically.
+- `K`, `A`, and `C` mark **Know**, **Again**, or **Confusing** in both study modes. With auto-move on, the next item opens automatically.
 - In rapid mode, all arrow keys change cards.
 - In Question Bank, `1`–`5` selects an answer, `Enter` checks it, and all arrow keys change questions.
 

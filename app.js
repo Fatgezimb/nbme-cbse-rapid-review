@@ -1604,7 +1604,7 @@ function tagBadges(card) {
 function statusButtons(card, compact = false) {
   const current = state.progress[card.id] || "";
   const buttons = [
-    ["know", "K", "Keep"],
+    ["know", "K", "Know"],
     ["again", "A", compact ? "Again" : "Again"],
     ["confusing", "C", compact ? "Confusing" : "Confusing"]
   ];
@@ -1666,7 +1666,7 @@ function renderProgress() {
     return;
   }
   const knownCount = cards.filter(card => state.progress[card.id] === "know").length;
-  el.progressLabel.textContent = "Marked Keep";
+  el.progressLabel.textContent = "Marked Know";
   el.known.textContent = `${knownCount}/${cards.length}`;
   el.progressFill.style.width = `${Math.round((knownCount / cards.length) * 100)}%`;
 }
@@ -2017,7 +2017,7 @@ function questionAnswerHTML(question, card, progress) {
 
 function questionStatusButtons(questionId) {
   const current = state.questionProgress[questionId]?.rating || "";
-  const buttons = [["know", "K", "Keep"], ["again", "A", "Again"], ["confusing", "C", "Confusing"]];
+  const buttons = [["know", "K", "Know"], ["again", "A", "Again"], ["confusing", "C", "Confusing"]];
   return buttons.map(([value, key, label]) => `<button type="button" class="status-button ${current === value ? "selected" : ""}" data-question-id="${questionId}" data-question-status="${value}" aria-keyshortcuts="${key}" aria-pressed="${current === value}"><kbd>${key}</kbd>${label}</button>`).join("");
 }
 
