@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#cardGrid">Skip to review cards</a>
+  <a class="skip-link" id="skipLink" href="#cardGrid">Skip to review cards</a>
 
   <header class="masthead">
     <div class="brand-block">
@@ -20,8 +20,14 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="button button-quiet" id="resetFilters" type="button">Reset view</button>
-      <button class="button button-primary" id="rapidModeButton" type="button">Start rapid mode</button>
+      <nav class="view-tabs" aria-label="Study mode">
+        <a class="view-tab" href="?view=review" data-view-link="review">Rapid Review</a>
+        <a class="view-tab" href="?view=questions" data-view-link="questions">Question Bank <span>141</span></a>
+      </nav>
+      <div class="view-actions" id="reviewHeaderActions">
+        <button class="button button-quiet" id="resetFilters" type="button">Reset view</button>
+        <button class="button button-primary" id="rapidModeButton" type="button">Start rapid mode</button>
+      </div>
     </div>
   </header>
 
@@ -47,7 +53,7 @@
         <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="topicNav">Browse topics</button>
         <nav id="topicNav"></nav>
         <div class="progress-panel">
-          <div class="progress-row"><span>Marked know it</span><strong id="knownCount">0</strong></div>
+          <div class="progress-row"><span id="progressLabel">Marked know it</span><strong id="knownCount">0</strong></div>
           <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
           <button class="text-button" id="clearProgress" type="button">Clear saved progress</button>
         </div>
@@ -55,28 +61,50 @@
     </aside>
 
     <main class="main-content">
-      <section class="controls" aria-label="Search and filters">
-        <label class="search-wrap" for="searchInput">
-          <span>Search every clue, mechanism, drug, and buzzword</span>
-          <div class="search-field">
-            <span aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" autocomplete="off" placeholder="Try “amenorrhea”, “broad-based”, “ADAMTS13”…">
-            <kbd>/</kbd>
+      <div id="reviewView">
+        <section class="controls" aria-label="Search and filters">
+          <label class="search-wrap" for="searchInput">
+            <span>Search every clue, mechanism, drug, and buzzword</span>
+            <div class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="Try “amenorrhea”, “broad-based”, “ADAMTS13”…">
+              <kbd>/</kbd>
+            </div>
+          </label>
+          <div class="filter-row" id="filterRow" aria-label="Priority filters"></div>
+          <div class="results-line" role="status" aria-live="polite">
+            <span id="resultCount">Loading cards…</span>
+            <span class="keyboard-hint"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> open</span>
           </div>
-        </label>
-        <div class="filter-row" id="filterRow" aria-label="Priority filters"></div>
-        <div class="results-line" role="status" aria-live="polite">
-          <span id="resultCount">Loading cards…</span>
-          <span class="keyboard-hint"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> open</span>
-        </div>
-      </section>
+        </section>
 
-      <section id="cardGrid" class="card-grid" aria-label="Review cards"></section>
+        <section id="cardGrid" class="card-grid" aria-label="Review cards"></section>
 
-      <section class="empty-state" id="emptyState" hidden>
-        <strong>No cards match this view.</strong>
-        <p>Clear a filter or search a broader term.</p>
-        <button class="button button-primary" type="button" id="emptyReset">Reset view</button>
+        <section class="empty-state" id="emptyState" hidden>
+          <strong>No cards match this view.</strong>
+          <p>Clear a filter or search a broader term.</p>
+          <button class="button button-primary" type="button" id="emptyReset">Reset view</button>
+        </section>
+      </div>
+
+      <section id="questionView" class="question-view" aria-label="Question bank" hidden>
+        <section class="controls question-controls" aria-label="Question controls">
+          <div class="question-control-row">
+            <div>
+              <span class="control-label">Single-best-answer practice</span>
+              <strong id="questionPosition">Question 1 of 141</strong>
+            </div>
+            <div class="question-control-actions">
+              <select class="filter-chip system-select" id="questionSystem" aria-label="Filter questions by system"></select>
+              <button class="filter-chip" id="randomQuestion" type="button">Random question</button>
+            </div>
+          </div>
+          <div class="results-line" role="status" aria-live="polite">
+            <span id="questionScore">0 answered · 0 correct</span>
+            <span class="keyboard-hint"><kbd>1</kbd>–<kbd>5</kbd> select · <kbd>Enter</kbd> check · <kbd>←</kbd>/<kbd>→</kbd> move</span>
+          </div>
+        </section>
+        <article class="question-stage" id="questionStage"></article>
       </section>
     </main>
   </div>
@@ -100,6 +128,7 @@
   </dialog>
 
   <noscript>This app needs JavaScript enabled for search, filters, and review tracking.</noscript>
+  <script src="questions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

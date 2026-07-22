@@ -1155,6 +1155,10 @@ const state = {
   filters: new Set(),
   system: "all",
   progress: loadProgress(),
+  questionProgress: loadQuestionProgress(),
+  view: new URLSearchParams(window.location.search).get("view") === "questions" ? "questions" : "review",
+  questionSystem: "all",
+  questionId: new URLSearchParams(window.location.search).get("q") || questionBank[0]?.id,
   visible: [...cards],
   focusedIndex: -1,
   rapidIndex: 0,
@@ -1173,6 +1177,15 @@ const el = {
   rapidContent: document.querySelector("#rapidContent"),
   rapidCounter: document.querySelector("#rapidCounter"),
   rapidStatus: document.querySelector("#rapidStatus"),
+  reviewView: document.querySelector("#reviewView"),
+  questionView: document.querySelector("#questionView"),
+  questionStage: document.querySelector("#questionStage"),
+  questionPosition: document.querySelector("#questionPosition"),
+  questionScore: document.querySelector("#questionScore"),
+  questionSystem: document.querySelector("#questionSystem"),
+  progressLabel: document.querySelector("#progressLabel"),
+  skipLink: document.querySelector("#skipLink"),
+  reviewHeaderActions: document.querySelector("#reviewHeaderActions"),
   systemSelect: null,
 };
 
@@ -1184,6 +1197,16 @@ function loadProgress() {
 function saveProgress() {
   try { localStorage.setItem("nbme-rapid-review-progress", JSON.stringify(state.progress)); }
   catch { /* The app still works if local storage is unavailable. */ }
+}
+
+function loadQuestionProgress() {
+  try { return JSON.parse(localStorage.getItem("nbme-question-progress") || "{}"); }
+  catch { return {}; }
+}
+
+function saveQuestionProgress() {
+  try { localStorage.setItem("nbme-question-progress", JSON.stringify(state.questionProgress)); }
+  catch { /* The question bank still works if local storage is unavailable. */ }
 }
 
 function plainText(html = "") {
@@ -1261,6 +1284,7 @@ function cardHTML(card, index) {
     </summary>
     <div class="card-body">
       ${cardSections(card)}
+      <div class="practice-link-row"><a class="practice-link" href="?view=questions&q=${card.id}">Practice this concept →</a></div>
       <div class="status-bar"><span>Your review status</span>${statusButtons(card)}</div>
     </div>
   </details>`;
@@ -1278,7 +1302,17 @@ function render() {
 }
 
 function renderProgress() {
+  if (state.view === "questions") {
+    const answered = questionBank.filter(question => state.questionProgress[question.id]?.checked);
+    const correct = answered.filter(question => state.questionProgress[question.id]?.correct).length;
+    el.progressLabel.textContent = "Questions correct";
+    el.known.textContent = `${correct}/${questionBank.length}`;
+    el.progressFill.style.width = `${Math.round((correct / questionBank.length) * 100)}%`;
+    el.questionScore.textContent = `${answered.length} answered · ${correct} correct`;
+    return;
+  }
   const knownCount = cards.filter(card => state.progress[card.id] === "know").length;
+  el.progressLabel.textContent = "Marked know it";
   el.known.textContent = `${knownCount}/${cards.length}`;
   el.progressFill.style.width = `${Math.round((knownCount / cards.length) * 100)}%`;
 }
@@ -1331,6 +1365,10 @@ function setupFilters() {
 }
 
 function setupNavigation() {
+  if (state.view === "questions") {
+    setupQuestionNavigation();
+    return;
+  }
   const groups = [...new Set(cards.map(card => card.system))];
   el.nav.innerHTML = `<h2 class="nav-heading">Topic index</h2><div class="nav-groups">${groups.map((group, groupIndex) => {
     const items = cards.filter(card => card.system === group);
@@ -1348,6 +1386,306 @@ function setupNavigation() {
       if (window.innerWidth <= 760) toggleMobileNav(false);
     });
   });
+}
+
+const questionVisuals = {
+  "two-by-two": {
+    label: "Diagnostic test two-by-two table from the vignette",
+    markup: table(["", "Disease +", "Disease −"], [["Test +", "180", "160"], ["Test −", "20", "640"]])
+  },
+  "enzyme-plot": {
+    label: "Lineweaver-Burk plot with control and inhibitor lines sharing the y-intercept",
+    markup: `<svg viewBox="0 0 520 230" aria-hidden="true"><path class="visual-muted" d="M70 190H480M70 190V24"/><path class="visual-line" d="M112 190L420 50"/><path class="visual-alert" d="M190 190L420 50"/><text x="430" y="48" class="visual-label">same 1/Vmax</text><text x="440" y="210">1/[S]</text><text x="30" y="28">1/v</text><text x="84" y="208">−1/Km</text><text x="185" y="208">shifted</text></svg>`
+  },
+  "acid-base": {
+    label: "Acid-base compensation calculation",
+    markup: `<div class="mini-flow">pH 7.20 → acidemia<br>HCO₃⁻ 12 → primary metabolic acidosis<br>Expected PCO₂ = 1.5(12) + 8 ± 2 = 26 ± 2</div>`
+  },
+  "ecg-block": {
+    label: "Stylized rhythm strip showing progressive PR prolongation and a dropped beat",
+    markup: `<svg viewBox="0 0 720 190" aria-hidden="true"><path class="visual-muted" d="M20 110H700"/><g class="visual-line"><path d="M40 110l12-20 12 20m30 0l0-65 12 115 12-50h46"/><path d="M205 110l12-20 12 20m48 0l0-65 12 115 12-50h46"/><path d="M390 110l12-20 12 20m68 0l0-65 12 115 12-50h46"/><path d="M590 110l12-20 12 20h100"/></g><text x="35" y="165">PR</text><text x="205" y="165">longer PR</text><text x="390" y="165">longest PR</text><text x="585" y="165" class="visual-label">dropped QRS</text></svg>`
+  },
+  "murmur": {
+    label: "Systolic murmur timing diagram",
+    markup: `<svg viewBox="0 0 620 180" aria-hidden="true"><path class="visual-muted" d="M70 115H550M125 45V140M470 45V140"/><path class="visual-alert" d="M125 115Q295 15 470 115"/><text x="105" y="160" class="visual-label">S1</text><text x="450" y="160" class="visual-label">S2</text><text x="235" y="32">crescendo–decrescendo systolic</text></svg>`
+  },
+  "oxygen-curve": {
+    label: "Hemoglobin oxygen dissociation curves with a rightward patient shift",
+    markup: `<svg viewBox="0 0 560 260" aria-hidden="true"><path class="visual-muted" d="M65 220H525M65 220V25"/><path class="visual-muted" d="M70 215C95 205 110 145 145 95S230 45 470 42"/><path class="visual-alert" d="M70 216C125 214 150 175 190 115S300 48 500 44"/><text x="365" y="88">reference</text><text x="390" y="130" class="visual-label">patient</text><text x="450" y="245">PO₂</text><text x="12" y="25">Hb saturation</text></svg>`
+  },
+  "fungal-morphology": {
+    label: "Macrophage containing multiple small intracellular yeasts",
+    markup: `<svg viewBox="0 0 500 240" aria-hidden="true"><path class="visual-tissue" d="M110 120C110 48 185 28 255 48s130 36 126 100-76 78-145 68-126-30-126-96Z"/><ellipse cx="245" cy="126" rx="55" ry="42" fill="#9db6cf" opacity=".55"/><g fill="#b6293b"><circle cx="155" cy="90" r="8"/><circle cx="185" cy="150" r="7"/><circle cx="222" cy="88" r="6"/><circle cx="280" cy="162" r="8"/><circle cx="322" cy="105" r="7"/></g><text x="120" y="232">small yeasts inside a macrophage</text></svg>`
+  },
+  "hbv-serology": {
+    label: "Hepatitis B serology panel",
+    markup: table(["Marker", "Result"], [["HBsAg", "Negative"], ["anti-HBs", "Positive"], ["anti-HBc", "Negative"]])
+  },
+  "sarcomere": {
+    label: "Sarcomere showing Z lines, thin filaments, thick filaments, and the A band",
+    markup: `<svg viewBox="0 0 680 220" aria-hidden="true"><path class="visual-muted" d="M70 40V175M610 40V175"/><path class="visual-line" d="M70 85H300M70 130H300M610 85H380M610 130H380"/><path class="visual-alert" d="M245 70H435M245 145H435"/><path class="visual-muted" d="M245 178H435"/><text x="56" y="198">Z</text><text x="600" y="198">Z</text><text x="300" y="205" class="visual-label">A band</text><text x="94" y="64">thin</text><text x="300" y="58">thick</text></svg>`
+  },
+  "pv-loop": {
+    label: "Pressure-volume loop with a left-shifted end-systolic point after increased contractility",
+    markup: `<svg viewBox="0 0 560 300" aria-hidden="true"><path class="visual-muted" d="M65 250H520M65 250V25"/><path class="visual-line" d="M180 235L180 95Q245 40 410 80L410 235Z"/><path class="visual-alert" d="M130 235L130 80Q230 25 410 80"/><circle cx="180" cy="235" r="6" fill="#175fd3"/><circle cx="130" cy="235" r="6" fill="#b6293b"/><text x="355" y="280">Volume</text><text x="12" y="32">Pressure</text><text x="90" y="220" class="visual-label">ESV ↓</text></svg>`
+  },
+  "tacro-siro": {
+    label: "IL-2 pathway showing calcineurin upstream of IL-2 and mTOR downstream",
+    markup: `<svg viewBox="0 0 720 180" aria-hidden="true"><rect class="visual-fill" x="35" y="55" width="165" height="65" rx="8"/><rect class="visual-fill" x="275" y="55" width="165" height="65" rx="8"/><rect class="visual-tissue" x="515" y="55" width="165" height="65" rx="8"/><path class="visual-line" d="M200 88H270M440 88H510"/><text x="65" y="82" class="visual-label">Calcineurin / NFAT</text><text x="86" y="103">makes IL-2</text><text x="329" y="82" class="visual-label">IL-2 receptor</text><text x="320" y="103">receives signal</text><text x="568" y="82" class="visual-label">mTOR</text><text x="552" y="103">proliferation</text></svg>`
+  },
+  "lysosomal": {
+    label: "Cherry-red macula clue without liver or spleen enlargement",
+    markup: `<svg viewBox="0 0 620 220" aria-hidden="true"><ellipse class="visual-fill" cx="155" cy="105" rx="105" ry="65"/><circle cx="155" cy="105" r="30" fill="#f7d4c8"/><circle cx="155" cy="105" r="12" fill="#b6293b"/><path class="visual-muted" d="M370 45q-35 45 0 95q35-20 70 0q20-60-10-100"/><path class="visual-muted" d="M470 45q35 45 0 95q-35-20-70 0"/><text x="75" y="195" class="visual-label">cherry-red macula</text><text x="370" y="195" class="visual-label">no organomegaly</text></svg>`
+  },
+  "crystals": {
+    label: "Rhomboid crystals aligned parallel to polarized light",
+    markup: `<svg viewBox="0 0 620 210" aria-hidden="true"><path class="visual-muted" d="M40 170L580 45"/><g class="visual-fill"><path d="M140 110l55-22 35 25-55 23Z"/><path d="M285 138l62-25 36 27-62 24Z"/><path d="M395 78l55-22 35 25-55 23Z"/></g><text x="60" y="194">parallel alignment → weak positive birefringence</text></svg>`
+  },
+  "head-ct": {
+    label: "Comparison of biconvex epidural and crescent subdural blood collections",
+    markup: `<svg viewBox="0 0 680 240" aria-hidden="true"><circle class="visual-muted" cx="175" cy="105" r="88"/><path fill="#b6293b" opacity=".75" d="M220 45Q150 105 220 165Q270 105 220 45Z"/><circle class="visual-muted" cx="500" cy="105" r="88"/><path fill="#b6293b" opacity=".75" d="M545 42Q430 105 545 168Q480 105 545 42Z"/><text x="116" y="225" class="visual-label">biconvex</text><text x="450" y="225" class="visual-label">crescent</text></svg>`
+  },
+  "fetal-tracing": {
+    label: "Fetal heart tracing with a deceleration delayed after the uterine contraction",
+    markup: `<svg viewBox="0 0 760 250" aria-hidden="true"><path class="visual-muted" d="M30 90H730M30 205H730"/><path class="visual-line" d="M30 90Q130 20 230 90T430 90T630 90"/><path class="visual-alert" d="M30 175Q165 175 245 220Q325 175 430 175Q565 175 645 220Q710 183 730 175"/><text x="38" y="25" class="visual-label">uterine contractions</text><text x="38" y="155" class="visual-label">fetal heart rate</text><text x="285" y="238">nadir follows contraction peak</text></svg>`
+  },
+  "hyperk-ecg": {
+    label: "Stylized ECG progression from peaked T waves to QRS widening",
+    markup: `<svg viewBox="0 0 720 180" aria-hidden="true"><path class="visual-muted" d="M20 110H700"/><path class="visual-alert" d="M25 110h60l10-15 10 15 15-65 18 105 20-40h90l25-80 25 80h80l10-18 13 18 30-45 35 45h85l20-35 35 35h75"/><text x="185" y="165">peaked T</text><text x="415" y="165">PR/QRS widening</text></svg>`
+  },
+  "pericarditis-ecg": {
+    label: "Stylized diffuse ST elevation and PR depression",
+    markup: `<svg viewBox="0 0 700 180" aria-hidden="true"><path class="visual-muted" d="M20 110H680"/><path class="visual-line" d="M25 110h75l15-25 12 25 16-70 20 112 18-42h50q45-55 120-10h80q45-55 120-10h95"/><text x="245" y="35" class="visual-label">diffuse concave ST elevation</text><text x="60" y="155">PR depression</text></svg>`
+  },
+  "nephron": {
+    label: "Simplified nephron with afferent and efferent arterioles around the glomerulus",
+    markup: `<svg viewBox="0 0 700 250" aria-hidden="true"><circle class="visual-fill" cx="175" cy="85" r="48"/><path class="visual-line" d="M35 85H125M223 85H315"/><path class="visual-muted" d="M175 133q-80 55 0 90q85-30 130-5q70 35 130-20q60-55 150-25"/><text x="30" y="70">afferent</text><text x="238" y="70">efferent</text><text x="135" y="88" class="visual-label">glomerulus</text><text x="340" y="230">tubule → collecting duct</text></svg>`
+  },
+  "granuloma": {
+    label: "Organized macrophage granuloma containing an intracellular pathogen",
+    markup: `<svg viewBox="0 0 560 240" aria-hidden="true"><circle cx="280" cy="120" r="42" fill="#b6293b" opacity=".75"/><g class="visual-tissue"><circle cx="280" cy="55" r="35"/><circle cx="345" cy="82" r="35"/><circle cx="365" cy="145" r="35"/><circle cx="320" cy="190" r="35"/><circle cx="240" cy="190" r="35"/><circle cx="195" cy="145" r="35"/><circle cx="215" cy="82" r="35"/></g><text x="248" y="124" fill="#fff" class="visual-label">TB</text><text x="390" y="70">organized macrophages</text></svg>`
+  },
+  "brachial-plexus": {
+    label: "Simplified upper brachial plexus showing C5 and C6 joining the upper trunk",
+    markup: `<svg viewBox="0 0 700 250" aria-hidden="true"><g class="visual-line"><path d="M55 45H180L270 95H430"/><path d="M55 95H180L270 95"/><path class="visual-muted" d="M55 145H180L270 145H430M55 195H180L270 145"/></g><text x="25" y="50" class="visual-label">C5</text><text x="25" y="100" class="visual-label">C6</text><text x="25" y="150">C7</text><text x="25" y="200">C8–T1</text><text x="275" y="75" class="visual-label">upper trunk</text><text x="448" y="100">shoulder / elbow flexion</text></svg>`
+  },
+  "cord-tracts": {
+    label: "Spinal cord cross-section with ipsilateral dorsal column and corticospinal tracts and contralateral spinothalamic loss",
+    markup: `<svg viewBox="0 0 620 300" aria-hidden="true"><path class="visual-fill" d="M310 30C170 30 110 115 145 225q45 65 165 45q120 20 165-45q35-110-165-195Z"/><path class="visual-alert" d="M310 45V270M180 105q55-35 105-15M175 205q55 35 105 18"/><text x="205" y="72" class="visual-label">dorsal column</text><text x="155" y="115">corticospinal</text><text x="335" y="215">spinothalamic</text><text x="185" y="292">right hemicord lesion</text></svg>`
+  },
+  "brain-territories": {
+    label: "Lateral cerebral hemisphere with the middle cerebral artery territory highlighted",
+    markup: `<svg viewBox="0 0 650 260" aria-hidden="true"><path class="visual-fill" d="M100 150Q80 55 205 35q105-35 220 10q100 20 115 105q-5 80-120 70q-135 35-240 0q-65-15-80-70Z"/><path fill="#b6293b" opacity=".58" d="M180 68q120-55 255 5q85 35 70 100q-80 48-185 20q-110 25-180-25q5-60 40-100Z"/><path class="visual-line" d="M305 210q45-75 160-90"/><text x="305" y="110" fill="#fff" class="visual-label">MCA territory</text><text x="420" y="235">lateral cortex</text></svg>`
+  },
+  "pharyngeal": {
+    label: "Third and fourth pharyngeal pouches pointing to thymus and parathyroid derivatives",
+    markup: `<svg viewBox="0 0 720 250" aria-hidden="true"><path class="visual-muted" d="M90 40q90 80 0 165"/><path class="visual-line" d="M135 95H280M135 155H280"/><rect class="visual-fill" x="300" y="58" width="165" height="68" rx="8"/><rect class="visual-tissue" x="300" y="142" width="165" height="68" rx="8"/><text x="86" y="102" class="visual-label">3rd</text><text x="86" y="162" class="visual-label">4th</text><text x="330" y="85" class="visual-label">thymus</text><text x="322" y="108">inferior parathyroid</text><text x="325" y="170" class="visual-label">superior parathyroid</text><text x="330" y="193">ultimobranchial body</text></svg>`
+  },
+  "etc": {
+    label: "Electron transport chain showing electron flow to oxygen at complex IV",
+    markup: `<svg viewBox="0 0 760 210" aria-hidden="true"><g class="visual-fill"><rect x="50" y="70" width="95" height="65" rx="7"/><rect x="205" y="70" width="95" height="65" rx="7"/><rect x="360" y="70" width="95" height="65" rx="7"/><rect x="515" y="70" width="95" height="65" rx="7"/></g><path class="visual-line" d="M145 102H200M300 102H355M455 102H510M610 102H700"/><text x="78" y="108" class="visual-label">I</text><text x="230" y="108" class="visual-label">II</text><text x="385" y="108" class="visual-label">III</text><text x="540" y="108" class="visual-label">IV</text><text x="660" y="92">O₂</text><text x="650" y="125">H₂O</text></svg>`
+  },
+  "heme-pathway": {
+    label: "Heme synthesis pathway with the two lead-sensitive enzyme steps marked",
+    markup: `<svg viewBox="0 0 760 210" aria-hidden="true"><rect class="visual-fill" x="35" y="75" width="135" height="55" rx="7"/><rect class="visual-fill" x="240" y="75" width="135" height="55" rx="7"/><rect class="visual-tissue" x="445" y="75" width="135" height="55" rx="7"/><path class="visual-line" d="M170 102H235M375 102H440M580 102H700"/><path class="visual-alert" d="M205 55V145M410 55V145"/><text x="68" y="108">ALA</text><text x="258" y="108">porphobilinogen</text><text x="482" y="108">protoporphyrin</text><text x="655" y="108" class="visual-label">heme</text><text x="175" y="32">lead</text><text x="382" y="32">lead</text></svg>`
+  },
+  "urea-cycle": {
+    label: "Urea cycle entry showing carbamoyl phosphate and ornithine forming citrulline",
+    markup: `<svg viewBox="0 0 720 240" aria-hidden="true"><rect class="visual-fill" x="45" y="70" width="170" height="62" rx="8"/><rect class="visual-fill" x="275" y="70" width="150" height="62" rx="8"/><rect class="visual-tissue" x="505" y="70" width="150" height="62" rx="8"/><path class="visual-line" d="M215 101H270M425 101H500"/><path class="visual-alert" d="M450 55V150"/><text x="68" y="96" class="visual-label">carbamoyl phosphate</text><text x="96" y="118">+ ornithine</text><text x="318" y="108">OTC</text><text x="552" y="108" class="visual-label">citrulline</text><text x="430" y="178">block → orotic acid ↑</text></svg>`
+  },
+  "pedigree": {
+    label: "Pedigree showing transmission from an affected mother to all children and no transmission from an affected father",
+    markup: `<svg viewBox="0 0 760 260" aria-hidden="true"><circle cx="180" cy="55" r="25" fill="#b6293b"/><path class="visual-muted" d="M205 55H255M217 55V100M90 100H345"/><g fill="#b6293b"><rect x="78" y="125" width="48" height="48"/><circle cx="180" cy="149" r="24"/><rect x="235" y="125" width="48" height="48"/><circle cx="337" cy="149" r="24"/></g><rect x="520" y="30" width="50" height="50" fill="#b6293b"/><path class="visual-muted" d="M570 55H620M595 55V115M520 115H680"/><rect x="505" y="140" width="44" height="44" fill="#fff" stroke="#8da2b8" stroke-width="2"/><circle cx="600" cy="162" r="22" fill="#fff" stroke="#8da2b8" stroke-width="2"/><rect x="655" y="140" width="44" height="44" fill="#fff" stroke="#8da2b8" stroke-width="2"/><text x="105" y="230" class="visual-label">affected mother → all</text><text x="500" y="230" class="visual-label">affected father → none</text></svg>`
+  },
+  "temporal-lobe": {
+    label: "Lateral brain diagram with the temporal lobe highlighted",
+    markup: `<svg viewBox="0 0 620 250" aria-hidden="true"><path class="visual-fill" d="M90 130Q80 45 210 35q120-25 235 35q75 45 35 115q-95 40-210 20q-120 35-180-75Z"/><path fill="#b6293b" opacity=".68" d="M195 155q120-25 245 5q-65 70-190 42q-70 22-115-2q20-35 60-45Z"/><text x="270" y="190" fill="#fff" class="visual-label">temporal lobe</text></svg>`
+  },
+  "burn-map": {
+    label: "Parkland resuscitation formula and first-eight-hour split",
+    markup: `<div class="mini-flow">4 mL × 70 kg × 40% TBSA = 11,200 mL / 24 h<br>First 8 h from burn time: ½ total<br>Next 16 h: remaining ½</div>`
+  }
+};
+
+function questionVisual(key) {
+  const visual = questionVisuals[key];
+  return visual ? `<figure class="question-visual" role="img" aria-label="${visual.label}">${visual.markup}</figure>` : "";
+}
+
+function setupQuestionNavigation() {
+  const groups = [...new Set(cards.map(card => card.system))];
+  el.nav.innerHTML = `<h2 class="nav-heading">Question index</h2><div class="nav-groups">${groups.map((group, groupIndex) => {
+    const items = cards.filter(card => card.system === group);
+    return `<details class="nav-group" ${groupIndex < 2 ? "open" : ""}><summary>${group}<span class="nav-count">${items.length}</span></summary><ul>${items.map(card => `<li><a href="?view=questions&q=${card.id}" data-question-nav="${card.id}">${card.title}</a></li>`).join("")}</ul></details>`;
+  }).join("")}</div>`;
+
+  el.nav.querySelectorAll("a[data-question-nav]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      state.questionSystem = "all";
+      el.questionSystem.value = "all";
+      goToQuestion(link.dataset.questionNav);
+      if (window.innerWidth <= 760) toggleMobileNav(false);
+    });
+  });
+}
+
+function setupQuestionControls() {
+  const systems = [...new Set(cards.map(card => card.system))];
+  el.questionSystem.innerHTML = `<option value="all">System: All</option>${systems.map(system => `<option value="${system}">${system}</option>`).join("")}`;
+  el.questionSystem.value = state.questionSystem;
+}
+
+function visibleQuestions() {
+  if (state.questionSystem === "all") return questionBank;
+  const ids = new Set(cards.filter(card => card.system === state.questionSystem).map(card => card.id));
+  return questionBank.filter(question => ids.has(question.id));
+}
+
+function currentQuestion() {
+  const visible = visibleQuestions();
+  let question = visible.find(item => item.id === state.questionId);
+  if (!question) {
+    question = visible[0];
+    state.questionId = question?.id;
+  }
+  return question;
+}
+
+function updateQuestionURL() {
+  if (!state.questionId) return;
+  history.replaceState(null, "", `?view=questions&q=${state.questionId}`);
+}
+
+function goToQuestion(id) {
+  if (!questionBank.some(question => question.id === id)) return;
+  state.questionId = id;
+  updateQuestionURL();
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function moveQuestion(direction) {
+  const visible = visibleQuestions();
+  if (!visible.length) return;
+  const currentIndex = Math.max(0, visible.findIndex(question => question.id === state.questionId));
+  const nextIndex = (currentIndex + direction + visible.length) % visible.length;
+  goToQuestion(visible[nextIndex].id);
+}
+
+function questionAnswerHTML(question, card, progress) {
+  if (!progress?.checked) return "";
+  const correctIndex = question.options.findIndex(option => option.correct);
+  const answerText = question.options[correctIndex].text;
+  return `<section class="answer-review" id="answerReview" aria-live="polite">
+    <div class="answer-banner ${progress.correct ? "" : "incorrect"}">${progress.correct ? "Correct." : `Not quite. The best answer is ${String.fromCharCode(65 + correctIndex)}: ${answerText}.`}</div>
+    <ol class="answer-list">${question.options.map((option, index) => `<li class="answer-item ${option.correct ? "is-correct" : ""}"><strong>${String.fromCharCode(65 + index)}</strong><p>${option.correct ? "<strong>Correct — </strong>" : "<strong>Not this — </strong>"}${option.rationale}</p></li>`).join("")}</ol>
+    <div class="answer-evidence">
+      <div class="trap"><span class="fact-label">Common trap</span>${card.trap}</div>
+      <div class="comparison"><span class="fact-label">Key comparison</span>${card.comparison}</div>
+    </div>
+  </section>`;
+}
+
+function renderQuestion() {
+  const question = currentQuestion();
+  if (!question) return;
+  const card = cards.find(item => item.id === question.id);
+  const progress = state.questionProgress[question.id] || {};
+  const visible = visibleQuestions();
+  const index = visible.findIndex(item => item.id === question.id);
+  const hasSelection = Number.isInteger(progress.selected);
+  el.questionPosition.textContent = `Question ${index + 1} of ${visible.length}`;
+  el.questionStage.innerHTML = `<header class="question-header">
+      <div class="question-kicker"><span>${card.system}</span><span>Linked concept · ${card.title}</span></div>
+      <p class="question-stem">${question.stem}</p>
+      ${questionVisual(question.visual)}
+      <p class="question-lead">${question.lead}</p>
+    </header>
+    <form class="question-form" id="questionForm">
+      <fieldset class="question-options" aria-label="Response options">${question.options.map((option, optionIndex) => {
+        const selected = progress.selected === optionIndex;
+        const correct = progress.checked && option.correct;
+        const incorrect = progress.checked && selected && !option.correct;
+        return `<label class="option-choice ${selected ? "selected" : ""} ${correct ? "correct" : ""} ${incorrect ? "incorrect" : ""}">
+          <input type="radio" name="question-option" value="${optionIndex}" ${selected ? "checked" : ""} ${progress.checked ? "disabled" : ""}>
+          <span class="option-letter">${String.fromCharCode(65 + optionIndex)}</span><span class="option-text">${option.text}</span>
+        </label>`;
+      }).join("")}</fieldset>
+      <div class="question-submit-row">
+        <a class="question-link" href="?view=review#${card.id}">Review the rapid-review card</a>
+        ${progress.checked ? `<button class="button button-quiet" id="retryQuestion" type="button">Try again</button>` : `<button class="button button-primary" id="checkAnswer" type="button" ${hasSelection ? "" : "disabled"}>Check answer</button>`}
+      </div>
+      ${questionAnswerHTML(question, card, progress)}
+    </form>
+    <footer class="question-footer">
+      <a class="question-link" href="?view=review#${card.id}">← Back to ${card.title}</a>
+      <div class="question-footer-group"><button class="button button-quiet" id="questionPrev" type="button">← Previous</button><button class="button button-primary" id="questionNext" type="button">Next →</button></div>
+    </footer>`;
+  bindQuestionEvents(question);
+  renderProgress();
+}
+
+function selectQuestionOption(index) {
+  const question = currentQuestion();
+  if (!question || state.questionProgress[question.id]?.checked || !question.options[index]) return;
+  state.questionProgress[question.id] = { selected: index, checked: false, correct: false };
+  saveQuestionProgress();
+  renderQuestion();
+}
+
+function checkCurrentAnswer() {
+  const question = currentQuestion();
+  const progress = question && state.questionProgress[question.id];
+  if (!question || !Number.isInteger(progress?.selected) || progress.checked) return;
+  progress.checked = true;
+  progress.correct = Boolean(question.options[progress.selected]?.correct);
+  saveQuestionProgress();
+  renderQuestion();
+  requestAnimationFrame(() => document.querySelector("#answerReview")?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+}
+
+function bindQuestionEvents(question) {
+  el.questionStage.querySelectorAll('input[name="question-option"]').forEach(input => {
+    input.addEventListener("change", () => selectQuestionOption(Number(input.value)));
+  });
+  document.querySelector("#checkAnswer")?.addEventListener("click", checkCurrentAnswer);
+  document.querySelector("#retryQuestion")?.addEventListener("click", () => {
+    delete state.questionProgress[question.id];
+    saveQuestionProgress();
+    renderQuestion();
+  });
+  document.querySelector("#questionPrev")?.addEventListener("click", () => moveQuestion(-1));
+  document.querySelector("#questionNext")?.addEventListener("click", () => moveQuestion(1));
+}
+
+function activateView() {
+  el.reviewView.hidden = state.view !== "review";
+  el.questionView.hidden = state.view !== "questions";
+  el.reviewHeaderActions.hidden = state.view !== "review";
+  el.skipLink.href = state.view === "questions" ? "#questionStage" : "#cardGrid";
+  el.skipLink.textContent = state.view === "questions" ? "Skip to question" : "Skip to review cards";
+  document.querySelectorAll("[data-view-link]").forEach(link => {
+    const active = link.dataset.viewLink === state.view;
+    link.classList.toggle("active", active);
+    active ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current");
+  });
+  setupNavigation();
+  if (state.view === "questions") {
+    setupQuestionControls();
+    if (!questionBank.some(question => question.id === state.questionId)) state.questionId = questionBank[0].id;
+    updateQuestionURL();
+    renderQuestion();
+  } else {
+    renderProgress();
+    if (window.location.hash) requestAnimationFrame(() => {
+      const target = document.querySelector(window.location.hash);
+      if (target?.classList.contains("topic-card")) {
+        target.open = true;
+        target.scrollIntoView({ block: "start" });
+      }
+    });
+  }
 }
 
 function resetView(focusSearch = true) {
@@ -1414,7 +1752,28 @@ function bindGlobalEvents() {
   document.querySelector("#rapidPrev").addEventListener("click", () => { state.rapidIndex--; renderRapid(); });
   document.querySelector("#rapidNext").addEventListener("click", () => { state.rapidIndex++; renderRapid(); });
   document.querySelector("#mobileNavToggle").addEventListener("click", () => toggleMobileNav());
+  el.questionSystem.addEventListener("change", () => {
+    state.questionSystem = el.questionSystem.value;
+    state.questionId = visibleQuestions()[0]?.id;
+    updateQuestionURL();
+    renderQuestion();
+  });
+  document.querySelector("#randomQuestion").addEventListener("click", () => {
+    const visible = visibleQuestions();
+    if (visible.length < 2) return;
+    const candidates = visible.filter(question => question.id !== state.questionId);
+    goToQuestion(candidates[Math.floor(Math.random() * candidates.length)].id);
+  });
   document.querySelector("#clearProgress").addEventListener("click", () => {
+    if (state.view === "questions") {
+      if (!Object.keys(state.questionProgress).length) return;
+      if (window.confirm("Clear every saved question answer?")) {
+        state.questionProgress = {};
+        saveQuestionProgress();
+        renderQuestion();
+      }
+      return;
+    }
     if (!Object.values(state.progress).some(Boolean)) return;
     if (window.confirm("Clear every saved review status?")) { state.progress = {}; saveProgress(); render(); }
   });
@@ -1424,7 +1783,16 @@ function bindGlobalEvents() {
   });
 
   document.addEventListener("keydown", event => {
-    const typing = /input|textarea|select/i.test(document.activeElement?.tagName || "");
+    const activeElement = document.activeElement;
+    const questionRadio = activeElement?.matches?.('input[name="question-option"]');
+    const typing = /input|textarea|select/i.test(activeElement?.tagName || "") && !questionRadio;
+    if (state.view === "questions" && !typing) {
+      if (/^[1-5]$/.test(event.key)) { event.preventDefault(); selectQuestionOption(Number(event.key) - 1); }
+      else if (event.key === "Enter") { event.preventDefault(); checkCurrentAnswer(); }
+      else if (event.key === "ArrowRight") { event.preventDefault(); moveQuestion(1); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); moveQuestion(-1); }
+      return;
+    }
     if (event.key === "/" && !typing) { event.preventDefault(); el.search.focus(); }
     if (el.rapidDialog.open) {
       if (event.key === "ArrowRight" || event.key.toLowerCase() === "j") { event.preventDefault(); state.rapidIndex++; renderRapid(); }
@@ -1442,6 +1810,6 @@ function bindGlobalEvents() {
 }
 
 setupFilters();
-setupNavigation();
 bindGlobalEvents();
 render();
+activateView();
