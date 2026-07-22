@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private, local NBME and CBSE rapid-review cheat sheet built from personal weak-topic reports.">
+  <title>NBME Rapid Review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#cardGrid">Skip to review cards</a>
+
+  <header class="masthead">
+    <div class="brand-block">
+      <span class="brand-mark" aria-hidden="true">RR</span>
+      <div>
+        <p class="eyebrow">Local study file · report-informed</p>
+        <h1>NBME / CBSE Rapid Review</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="button button-quiet" id="resetFilters" type="button">Reset view</button>
+      <button class="button button-primary" id="rapidModeButton" type="button">Start rapid mode</button>
+    </div>
+  </header>
+
+  <section class="priority-ribbon" aria-labelledby="priorityTitle">
+    <div class="ribbon-label">
+      <span>Review first</span>
+      <strong>Report signal</strong>
+    </div>
+    <div class="ribbon-copy">
+      <h2 id="priorityTitle">Reproductive &amp; endocrine → physiology → anatomy / embryology → genetics / biochemistry → pathology</h2>
+      <p>Form 33 showed the largest gaps in these disciplines. March misses reinforce pituitary/adrenal axes, reproductive neoplasms and pregnancy, GI/liver, hematology, neuro localization, renal inflammation, and clinical study-design traps.</p>
+    </div>
+    <div class="ribbon-score" aria-label="Score report context">
+      <span>Form 33 EPC</span>
+      <strong>66%</strong>
+      <small>93% estimated pass probability at that sitting</small>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Topic navigation">
+      <div class="sidebar-sticky">
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="topicNav">Browse topics</button>
+        <nav id="topicNav"></nav>
+        <div class="progress-panel">
+          <div class="progress-row"><span>Marked know it</span><strong id="knownCount">0</strong></div>
+          <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+          <button class="text-button" id="clearProgress" type="button">Clear saved progress</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="controls" aria-label="Search and filters">
+        <label class="search-wrap" for="searchInput">
+          <span>Search every clue, mechanism, drug, and buzzword</span>
+          <div class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Try “amenorrhea”, “broad-based”, “ADAMTS13”…">
+            <kbd>/</kbd>
+          </div>
+        </label>
+        <div class="filter-row" id="filterRow" aria-label="Priority filters"></div>
+        <div class="results-line" role="status" aria-live="polite">
+          <span id="resultCount">Loading cards…</span>
+          <span class="keyboard-hint"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> open</span>
+        </div>
+      </section>
+
+      <section id="cardGrid" class="card-grid" aria-label="Review cards"></section>
+
+      <section class="empty-state" id="emptyState" hidden>
+        <strong>No cards match this view.</strong>
+        <p>Clear a filter or search a broader term.</p>
+        <button class="button button-primary" type="button" id="emptyReset">Reset view</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="rapidDialog" class="rapid-dialog">
+    <div class="rapid-shell">
+      <header class="rapid-header">
+        <div>
+          <p class="eyebrow">Rapid mode</p>
+          <strong id="rapidCounter">1 / 1</strong>
+        </div>
+        <button class="icon-button" id="closeRapid" type="button" aria-label="Close rapid mode">×</button>
+      </header>
+      <div id="rapidContent" class="rapid-content"></div>
+      <footer class="rapid-footer">
+        <button class="button button-quiet" id="rapidPrev" type="button">← Previous</button>
+        <div class="rapid-status" id="rapidStatus"></div>
+        <button class="button button-primary" id="rapidNext" type="button">Next →</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <noscript>This app needs JavaScript enabled for search, filters, and review tracking.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

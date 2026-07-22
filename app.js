@@ -1,0 +1,1047 @@
+/* NBME / CBSE Rapid Review — local-only, no external dependencies. */
+
+const C = (id, system, title, priority, tags, core, clues, mechanism, comparison, trap, hook, related) => ({ id, system, title, priority, tags, core, clues, mechanism, comparison, trap, hook, related });
+const flow = value => `<div class="mini-flow">${value}</div>`;
+const table = (heads, rows) => `<div class="table-wrap"><table class="mini-table"><tr>${heads.map(x => `<th>${x}</th>`).join("")}</tr>${rows.map(row => `<tr>${row.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`;
+
+const cards = [
+  C("biostats-core", "Biostats & PK", "Biostatistics: the 2×2 table and test traps", "high", ["formula","report","common"],
+    "Start every diagnostic-test question by drawing disease +/− across the columns and test +/− down the rows.",
+    "Screening → sensitivity; confirmation → specificity. Prevalence changes PPV/NPV, not sensitivity/specificity. A confidence interval crossing 1 (ratios) or 0 (differences) is not significant.",
+    "Sensitivity = TP/(TP+FN); specificity = TN/(TN+FP); PPV = TP/(TP+FP); NPV = TN/(TN+FN). RR = risk exposed/risk unexposed. OR = ad/bc. ARR = control risk − treatment risk; NNT = 1/ARR.",
+    table(["Design","Starts with","Main measure"], [["Cohort","Exposure","Incidence, RR"],["Case-control","Disease","Odds ratio"],["Cross-sectional","One time point","Prevalence"],["RCT","Assigned intervention","Causality / efficacy"]]),
+    "A highly sensitive test is useful when negative (SnNout); a highly specific test is useful when positive (SpPin). A low p-value does not measure clinical importance.",
+    "Sensitive catches disease; specific clears the healthy.", "Study design · Trial analysis · Incidence vs prevalence"),
+
+  C("trial-analysis", "Biostats & PK", "Trials: intention-to-treat, noncompliance, and bias", "critical", ["report","common"],
+    "Analyze randomized participants in their assigned groups (intention-to-treat), even if they cross over or stop treatment.",
+    "March misses clustered around interventional design and handling noncompliance. NBME often asks which analysis retains randomization and measures real-world effectiveness.",
+    "Randomization balances confounders; allocation concealment prevents selection bias; blinding limits measurement/performance bias; ITT preserves baseline comparability.",
+    table(["Approach","Answers","Main limitation"], [["Intention-to-treat","Effectiveness of assignment","May dilute efficacy toward null"],["Per-protocol","Efficacy among adherent patients","Selection bias; breaks randomization"]]),
+    "Loss to follow-up is attrition bias; preferential memory is recall bias; systematic outcome measurement differences are observer/detection bias.",
+    "Once randomized, always analyzed where assigned.", "Biostatistics · Ethics · Confounding"),
+
+  C("pharmacokinetics", "Biostats & PK", "Pharmacokinetics: formulas, loading, and steady state", "high", ["formula","drug","common"],
+    "Loading dose depends on Vd; maintenance dose depends on clearance. About 97% of steady state is reached after 5 half-lives.",
+    "Large Vd suggests tissue sequestration/lipophilicity. Low albumin increases free fraction of highly protein-bound drugs. First-order eliminates a constant fraction; zero-order a constant amount.",
+    flow("Loading dose = target Cp × Vd / F<br>Maintenance rate = target Cp × clearance / F<br>t½ = 0.693 × Vd / clearance<br>Clearance = elimination rate / plasma concentration"),
+    table(["Kinetics","Elimination","Classic examples"], [["First-order","Constant fraction/time","Most drugs"],["Zero-order","Constant amount/time","Phenytoin, ethanol, high-dose aspirin"]]),
+    "A loading dose does not shorten half-life; it reaches the target concentration sooner.",
+    "Volume loads; clearance maintains; five halves nearly fills.", "Enzyme kinetics · Protein binding · Renal clearance"),
+
+  C("enzyme-kinetics", "Biostats & PK", "Km / Vmax: competitive vs noncompetitive", "high", ["formula","diagram","common"],
+    "Competitive inhibition raises apparent Km with unchanged Vmax; pure noncompetitive inhibition lowers Vmax with unchanged Km.",
+    "More substrate overcomes competitive inhibition. On Lineweaver-Burk, competitive lines meet at the y-axis; noncompetitive lines meet at the x-axis.",
+    flow("v = Vmax[S] / (Km + [S])<br>Km = [S] at ½Vmax → lower Km means higher affinity<br>Competitive: Km ↑, Vmax ↔<br>Noncompetitive: Km ↔, Vmax ↓"),
+    table(["Inhibitor","Binding","More substrate?"], [["Competitive","Active site, free enzyme","Overcomes"],["Noncompetitive","Allosteric, E or ES","Does not restore Vmax"],["Uncompetitive","ES only","Km ↓ and Vmax ↓"]]),
+    "Potency is not Vmax. Lower Km means greater enzyme affinity; lower EC50 means greater drug potency.",
+    "Competitive shifts right; noncompetitive cuts the ceiling.", "Pharmacokinetics · Dose-response curves"),
+
+  C("nutrition-calories", "GI & Nutrition", "Calories, malnutrition, and refeeding", "high", ["formula","report","common"],
+    "Carbohydrate 4 kcal/g, protein 4, alcohol 7, fat 9. Starvation depletes total-body phosphate even when serum phosphate initially looks normal.",
+    "Refeeding → insulin surge → phosphate, K+, Mg2+ enter cells → arrhythmia, weakness, respiratory failure. Kwashiorkor has edema/fatty liver; marasmus is total calorie wasting without edema.",
+    "Insulin activates cellular uptake and ATP generation, rapidly consuming phosphate. Protein deficiency lowers albumin and apolipoprotein synthesis.",
+    table(["","Marasmus","Kwashiorkor"], [["Deficit","Total calories","Protein > calories"],["Edema","No","Yes"],["Liver","Usually no fatty change","Fatty liver"]]),
+    "Give thiamine before or with glucose in severe malnutrition/alcohol use; monitor and replete phosphate during refeeding.",
+    "4-4-7-9; refeeding drives phosphate inside.", "Vitamins · Alcohol metabolism · Electrolytes"),
+
+  C("receptors", "Pharmacology", "Receptors: Gs, Gi, Gq, channels, and steroid receptors", "high", ["drug","common"],
+    "Gs raises cAMP; Gi lowers cAMP; Gq raises IP3/DAG and intracellular Ca2+. Steroid, thyroid, and vitamin D receptors alter nuclear transcription.",
+    "Gs: β1/β2, D1, H2, V2. Gi: α2, M2, D2. Gq: α1, M1/M3, H1, V1. Receptor tyrosine kinase: insulin, IGF-1, FGF, PDGF, EGF.",
+    flow("Gs → adenylyl cyclase ↑ → cAMP ↑ → PKA<br>Gi → adenylyl cyclase ↓ → cAMP ↓<br>Gq → PLC → IP3 (Ca²⁺) + DAG (PKC)<br>JAK/STAT → cytokines, GH, prolactin, EPO, TPO"),
+    "Ligand-gated ion channels act in milliseconds; GPCRs in seconds; kinase-linked receptors in minutes-hours; intracellular receptors in hours-days.",
+    "Insulin uses receptor tyrosine kinase, not JAK/STAT. GH and prolactin use JAK/STAT.",
+    "Q squeezes: α1, M1, M3, H1, V1 contract or secrete.", "Autonomic drugs · Endocrine feedback · Second messengers"),
+
+  C("acid-base", "Renal & Acid-Base", "Acid-base: arrows, compensation, and mixed disorders", "critical", ["formula","diagram","report","common"],
+    "Name the primary disorder from pH and the variable moving with it; then calculate expected compensation. Compensation never overshoots to the opposite pH.",
+    "Winter: expected PCO2 = 1.5(HCO3−)+8 ±2. AG = Na−(Cl+HCO3). Correct the normal AG upward by ~2.5 per 1 g/dL albumin below 4.",
+    flow("Metabolic acidosis: HCO₃⁻ ↓ → PCO₂ ↓<br>Metabolic alkalosis: HCO₃⁻ ↑ → PCO₂ ↑<br>Respiratory acidosis: PCO₂ ↑ → HCO₃⁻ ↑<br>Respiratory alkalosis: PCO₂ ↓ → HCO₃⁻ ↓"),
+    table(["Respiratory change","Acute HCO3−","Chronic HCO3−"], [["Acidosis, PCO2 +10","+1","+3.5 to 4"],["Alkalosis, PCO2 −10","−2","−4 to 5"]]),
+    "Normal pH does not exclude disease. In AG acidosis, ΔAG > ΔHCO3 suggests concurrent metabolic alkalosis; the reverse suggests normal-gap acidosis.",
+    "ROME: respiratory opposite, metabolic equal—then calculate.", "RTA · Diuretics · Toxic alcohols · Shock"),
+
+  C("diabetes-drugs", "Endocrine & Repro", "Diabetes drugs: mechanism-to-adverse-effect map", "critical", ["drug","report","common"],
+    "Match target to adverse effect: insulin secretagogues cause hypoglycemia; SGLT2 blockade causes glycosuria; GLP-1 drugs slow gastric emptying and reduce appetite.",
+    "Metformin → ↓ hepatic gluconeogenesis, GI upset/B12 deficiency; sulfonylureas close β-cell KATP; TZDs activate PPAR-γ; DPP-4 inhibitors preserve endogenous incretins.",
+    table(["Class","Core effect","Signature concern"], [["Metformin","↓ gluconeogenesis, ↑ sensitivity","Lactic acidosis risk in severe hypoxia/renal failure"],["Sulfonylurea","↑ insulin release","Hypoglycemia, weight gain"],["GLP-1 agonist","↑ glucose-dependent insulin","GI effects; pancreatitis warning"],["SGLT2 inhibitor","↓ proximal glucose uptake","Genital infections, euglycemic DKA"],["TZD","↑ adiponectin/sensitivity","Edema, HF worsening, fractures"]]),
+    "Insulin and sulfonylureas can cause hypoglycemia alone; GLP-1/DPP-4 action is glucose-dependent, and metformin alone rarely causes hypoglycemia.",
+    "SGLT2 inhibitors can produce ketoacidosis with modest glucose. Avoid TZDs in symptomatic heart failure.",
+    "SGLT2 spills sugar; GLP-1 slows stomach; TZD swells.", "Insulin physiology · Hypoglycemia · Adrenal counter-regulation"),
+
+  C("hpg-axis", "Endocrine & Repro", "FSH–LH–GnRH axis: ovaries, testes, and feedback", "critical", ["diagram","report","common"],
+    "GnRH drives FSH/LH. Testes: FSH → Sertoli → inhibin B/ABP; LH → Leydig → testosterone. Ovaries: LH makes theca androgen; FSH drives granulosa aromatase.",
+    "Primary gonadal failure: sex steroids ↓, FSH/LH ↑. Central failure: sex steroids ↓, FSH/LH low or inappropriately normal. Inhibin selectively suppresses FSH.",
+    flow("Pulsatile GnRH → FSH + LH<br>Male: LH → Leydig → testosterone; FSH → Sertoli → ABP + inhibin B + sperm<br>Female: LH → theca androgen → granulosa aromatase (FSH) → estrogen"),
+    "Kallmann: low GnRH + anosmia → low FSH/LH. Turner: streak ovaries → high FSH/LH. Androgen insensitivity: XY, testes, high testosterone, absent uterus from AMH.",
+    "Continuous GnRH agonist suppresses the axis after an initial flare; pulsatile GnRH stimulates it.",
+    "LH makes androgen; FSH helps finish the product.", "Amenorrhea · CAH · Leuprolide · Infertility"),
+
+  C("amenorrhea", "Endocrine & Repro", "Amenorrhea: compact decision flow", "critical", ["diagram","report","common"],
+    "First rule out pregnancy. Then use TSH, prolactin, and FSH to locate the problem.",
+    "Galactorrhea/headache/visual change → prolactin/pituitary. Hot flashes and vaginal dryness with high FSH → ovarian insufficiency. Exercise, low weight, stress with low-normal FSH → hypothalamic.",
+    flow("Amenorrhea → β-hCG first<br>├─ positive → pregnancy pathway<br>└─ negative → TSH + prolactin<br>&nbsp;&nbsp;&nbsp;├─ abnormal → treat/evaluate cause<br>&nbsp;&nbsp;&nbsp;└─ normal → FSH<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ high → primary ovarian failure<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ low/normal → hypothalamus/pituitary"),
+    "PCOS usually has hyperandrogenism, chronic anovulation, and estrogen present; functional hypothalamic amenorrhea has low GnRH and low estrogen.",
+    "A progesterone-withdrawal bleed means estrogen is present and the outflow tract works; it suggests chronic anovulation, not ovarian failure.",
+    "Pregnancy first; prolactin/thyroid next; FSH localizes.", "HPG axis · Pituitary · PCOS · Müllerian anomalies"),
+
+  C("meiosis-arrest", "Endocrine & Repro", "Oocyte meiosis arrest and follicle timing", "high", ["diagram","common"],
+    "Primary oocytes arrest in prophase I before birth. The ovulated secondary oocyte arrests in metaphase II until fertilization.",
+    "The LH surge completes meiosis I just before ovulation. Fertilization triggers completion of meiosis II and extrusion of the second polar body.",
+    flow("Fetal life: oogonium → primary oocyte [PROPHASE I arrest]<br>LH surge: completes meiosis I → secondary oocyte + polar body<br>Ovulation: secondary oocyte [METAPHASE II arrest]<br>Fertilization: completes meiosis II → ovum"),
+    "Spermatogenesis begins at puberty and produces four functional gametes; oogenesis begins before birth and produces one ovum plus polar bodies.",
+    "The cell released at ovulation is a secondary oocyte—not an ovum—and has not finished meiosis II.",
+    "Prophase before birth; metaphase until sperm.", "Nondisjunction · Fertilization · HPG axis"),
+
+  C("repro-drugs", "Endocrine & Repro", "Leuprolide, clomiphene, PDE5 drugs, and oxybutynin", "critical", ["drug","diagram","common"],
+    "Leuprolide is a GnRH agonist: pulsatile stimulates, continuous suppresses after flare. Clomiphene blocks estrogen feedback to raise FSH/LH and induce ovulation.",
+    "PDE5 inhibitors preserve cGMP in corpus cavernosum. Oxybutynin is an M3 antagonist that relaxes detrusor for urge incontinence/overactive bladder.",
+    flow("Sexual stimulation → parasympathetic NO → guanylyl cyclase → cGMP<br>→ smooth-muscle relaxation → arterial inflow + venous compression → erection<br>PDE5 breaks cGMP; sildenafil/tadalafil inhibit PDE5"),
+    table(["Drug","Use","High-yield issue"], [["Leuprolide continuous","Prostate cancer, fibroids, endometriosis","Initial flare; hypogonadism"],["Clomiphene","Ovulation induction","Hot flashes, multiple gestation"],["PDE5 inhibitor","ED, PAH","Hypotension; never with nitrates"],["Oxybutynin","Urge incontinence","Dry, blurry, retention"]]),
+    "PDE5 inhibitors require endogenous NO/sexual stimulation; they do not initiate erection. α-blockers, not oxybutynin, help BPH outlet obstruction.",
+    "NO makes cGMP; PDE5 takes it away.", "Incontinence · HPG axis · Autonomic receptors"),
+
+  C("pituitary-patterns", "Endocrine & Repro", "Pituitary patterns: prolactin, acromegaly, and water balance", "critical", ["report","common"],
+    "A pituitary mass can cause hormone excess and stalk-effect hyperprolactinemia, then compress the optic chiasm to cause bitemporal hemianopia.",
+    "Prolactinoma → galactorrhea, amenorrhea, low libido; dopamine agonist treats. Acromegaly → enlarged hands/jaw, glucose intolerance; screen IGF-1, confirm failure of GH suppression after oral glucose.",
+    "Dopamine tonically inhibits prolactin; prolactin inhibits GnRH. ADH acts at V2 (Gs) to insert aquaporin-2; central DI responds to desmopressin, nephrogenic DI does not.",
+    table(["Water disorder","Serum Na","Urine"], [["SIADH","Low, euvolemic","Inappropriately concentrated"],["Central DI","High","Dilute → concentrates with DDAVP"],["Nephrogenic DI","High","Stays dilute after DDAVP"]]),
+    "A mild-moderate prolactin rise with a large nonfunctioning mass may be stalk effect; very high prolactin favors prolactinoma.",
+    "Dopamine puts prolactin down; prolactin puts GnRH down.", "Amenorrhea · ADH · Visual pathways"),
+
+  C("thyroid-drugs", "Endocrine & Repro", "Thyroid drugs and thyroid storm sequence", "high", ["drug","common"],
+    "Methimazole blocks thyroid peroxidase. PTU also blocks peripheral T4→T3 and is preferred in first trimester and thyroid storm.",
+    "Thionamides: agranulocytosis. PTU: severe hepatotoxicity. Methimazole: teratogenicity (aplasia cutis, choanal/esophageal atresia). Levothyroxine is synthetic T4.",
+    flow("Thyroid storm: β-blocker → thionamide → iodine ≥1 hour later → glucocorticoid<br>Iodine after synthesis blockade prevents iodine from becoming new hormone."),
+    "Radioactive iodine ablates thyroid but is contraindicated in pregnancy. Iodide acutely blocks hormone release and organification but escapes over time.",
+    "Giving iodide before a thionamide can provide substrate for new hormone synthesis.",
+    "PTU blocks production and peripheral conversion.", "Thyroid anatomy · Graves · Pregnancy"),
+
+  C("adrenal-cah", "Endocrine & Repro", "Congenital adrenal hyperplasia: 21, 11, and 17", "critical", ["diagram","report","common"],
+    "All CAH lowers cortisol → ACTH rises → adrenal hyperplasia. Blood pressure and androgen direction identify the enzyme defect.",
+    "21 deficiency: salt wasting, hypotension, hyperK, virilization. 11β deficiency: hypertension from DOC + virilization. 17α deficiency: hypertension + low sex steroids/sexual infantilism.",
+    table(["Defect","BP/K+","Androgens","Marker"], [["21-hydroxylase","↓ BP, ↑ K","↑","17-hydroxyprogesterone ↑"],["11β-hydroxylase","↑ BP, ↓ K","↑","11-deoxycorticosterone ↑"],["17α-hydroxylase","↑ BP, ↓ K","↓","Corticosterone/DOC ↑"]]),
+    "Primary adrenal insufficiency: ACTH high with hyperpigmentation/hyperK. Secondary: ACTH low, no hyperpigmentation, aldosterone mostly preserved.",
+    "Both 11 and 17 cause hypertension; androgens separate them—high in 11, low in 17.",
+    "11 and 17 raise pressure; 21 loses salt.", "Adrenal insufficiency · HPG axis · Ambiguous genitalia"),
+
+  C("men-syndromes", "Endocrine & Repro", "MEN1, MEN2A, and MEN2B", "high", ["diagram","common","report"],
+    "MEN1 is the 3 Ps; MEN2 syndromes are RET-driven medullary thyroid cancer plus pheochromocytoma.",
+    "MEN1: parathyroid, pituitary, pancreatic endocrine tumors. MEN2A: medullary thyroid + pheo + parathyroid. MEN2B: medullary thyroid + pheo + mucosal neuromas/marfanoid habitus.",
+    flow("MEN1 — MEN1 tumor suppressor (menin), AD<br>MEN2A — RET proto-oncogene, AD: MTC + pheo + parathyroid<br>MEN2B — RET proto-oncogene, AD: MTC + pheo + mucosal neuromas"),
+    "MEN1 is tumor-suppressor loss (two-hit logic); MEN2 is an activating proto-oncogene mutation.",
+    "Rule out/treat pheochromocytoma before thyroid surgery to avoid catecholamine crisis.",
+    "2A adds parathyroid; 2B has bumps (neuromas).", "Cancer genes · Pheochromocytoma · Thyroid cancer"),
+
+  C("repro-cancers", "Endocrine & Repro", "Breast, ovarian, endometrial, and prostate cancer clues", "critical", ["report","common"],
+    "Unopposed estrogen drives endometrial hyperplasia/cancer; BRCA1/2 impair homologous recombination; prostate cancer classically creates osteoblastic bone metastases.",
+    "Breast peau d’orange → dermal lymphatic obstruction; nipple eczema → Paget. Ovarian epithelial cancer → bloating/ascites, CA-125 monitoring. Prostate → hard irregular nodule, axial bone pain.",
+    "ER/PR and HER2 guide breast therapy. Endometrioid endometrial cancer often follows PTEN/mismatch pathway; serous is p53-associated and estrogen-independent.",
+    table(["Cancer","Association","Key test/marker use"], [["Breast","BRCA, prolonged estrogen","ER/PR/HER2 guide treatment"],["Ovarian epithelial","BRCA, nulliparity","CA-125 follow-up, not screening"],["Endometrial","Unopposed estrogen, obesity","Postmenopausal bleeding → biopsy"],["Prostate","Age, family history","PSA is not diagnostic alone"]]),
+    "Tumor markers generally monitor disease; they do not replace tissue diagnosis. Prostate metastases are blastic, while many others are lytic.",
+    "Breast to nodes, ovary to peritoneum, prostate builds bone.", "Cancer genes · Tumor markers · Reproductive anatomy"),
+
+  C("pregnancy-patterns", "Endocrine & Repro", "Pregnancy, labor, puerperium, and newborn traps", "critical", ["report","common"],
+    "Late-pregnancy bleeding: painful + tender/rigid uterus suggests abruption; painless suggests previa. Postpartum hemorrhage is most often uterine atony.",
+    "Preeclampsia: new HTN after 20 weeks plus proteinuria or end-organ dysfunction. Magnesium prevents/treats seizures; severe disease requires delivery. Postpartum fever + uterine tenderness/foul lochia → endometritis.",
+    "Pregnancy increases plasma volume more than RBC mass, GFR, minute ventilation, and hypercoagulability. Fetal circulation bypasses liver/lungs through ductus venosus, foramen ovale, and ductus arteriosus.",
+    table(["Bleeding","Pain","Uterus / clue"], [["Placenta previa","Painless","Soft; no digital exam until located"],["Abruption","Painful","Tender/rigid; fetal distress"],["Uterine rupture","Sudden pain","Loss of fetal station"]]),
+    "For atony: massage/oxytocin first; avoid methylergonovine in HTN and carboprost in asthma.",
+    "Previa painless; abruption aches; atony is boggy.", "Reproductive anatomy · Drug contraindications · Neonatal circulation"),
+
+  C("incontinence", "Endocrine & Repro", "Urinary incontinence: identify and treat", "high", ["drug","common"],
+    "Stress leaks with pressure; urge has involuntary detrusor contraction; overflow has retention/high postvoid residual; functional is an access/cognition problem.",
+    "Cough/sneeze → stress. Sudden urge/frequency → urge. Dribbling, weak stream, distended bladder → overflow. Normal tract but cannot reach toilet → functional.",
+    table(["Type","First-line","Next options"], [["Stress","Pelvic floor training","Pessary/sling"],["Urge","Bladder training","Oxybutynin or β3 agonist"],["Overflow","Catheterize / relieve obstruction","α1 blocker for BPH"],["Functional","Scheduled toileting/access","Treat mobility/cognition barrier"]]),
+    "Detrusor contracts via parasympathetic M3; internal neck/sphincter contracts via α1; external sphincter uses pudendal somatic control.",
+    "Antimuscarinics can worsen retention, glaucoma, constipation, and confusion in older adults.",
+    "Stress supports; urge trains/calms; overflow empties.", "Oxybutynin · Pelvic anatomy · Autonomics"),
+
+  C("thyroid-anatomy", "Anatomy & Embryology", "Thyroid surgery: vessels and laryngeal nerves", "critical", ["report","common","diagram"],
+    "Superior thyroid artery travels near the external superior laryngeal nerve; inferior thyroid artery crosses near the recurrent laryngeal nerve.",
+    "External superior laryngeal injury → weak/high-pitch difficulty (cricothyroid). Recurrent laryngeal injury → hoarseness; bilateral injury can obstruct the airway.",
+    flow("Superior thyroid artery ↔ external superior laryngeal nerve<br>Inferior thyroid artery ↔ recurrent laryngeal nerve<br>RLN: all intrinsic laryngeal muscles except cricothyroid + sensation below cords"),
+    "Right recurrent nerve loops under subclavian artery; left loops under aortic arch near ligamentum arteriosum.",
+    "Internal superior laryngeal supplies sensation above cords; external branch supplies cricothyroid motor.",
+    "Superior artery—external nerve; inferior artery—recurrent nerve.", "Pharyngeal arches · Thyroid drugs · Mediastinal masses"),
+
+  C("autonomic-agonists", "Pharmacology", "Dobutamine and albuterol: β1 vs β2", "high", ["drug","common"],
+    "Dobutamine is mainly β1: contractility and cardiac output rise. Albuterol is short-acting β2: bronchodilation plus tremor, tachycardia, and hypokalemia.",
+    "Dobutamine stress test or acute low-output systolic failure. Albuterol rescues acute bronchospasm; overuse signals poor asthma control.",
+    "β1/β2 are Gs → cAMP. In heart, cAMP raises Ca2+ and inotropy; in smooth muscle, PKA inhibits MLCK. β2 activates Na/K ATPase, shifting K into cells.",
+    "Dobutamine raises pulse/contractility and can provoke arrhythmia. Phenylephrine is α1 and raises afterload with reflex bradycardia.",
+    "β2 agonists lower serum potassium by shifting it intracellularly; they do not remove total-body K.",
+    "β1 beats; β2 breathes—and brings K inside.", "Receptors · Shock · Asthma"),
+
+  C("cholinergic-drugs", "Pharmacology", "Cholinergic drugs and organophosphate rescue", "high", ["drug","common"],
+    "Donepezil/neostigmine inhibit AChE; bethanechol/pilocarpine directly stimulate muscarinic receptors; pralidoxime reactivates AChE before aging.",
+    "Donepezil: Alzheimer symptoms. Neostigmine: myasthenia/reversal. Bethanechol: retention/ileus. Pilocarpine: glaucoma/xerostomia. Organophosphate: wet signs + weakness/fasciculations.",
+    flow("Organophosphate → irreversible AChE inhibition<br>Atropine → blocks muscarinic secretions/bradycardia<br>Pralidoxime → regenerates AChE + treats nicotinic weakness if early"),
+    "Atropine does not reverse nicotinic paralysis; pralidoxime does. Physostigmine crosses BBB and may reverse severe central antimuscarinic toxicity in selected cases.",
+    "Give atropine repeatedly until secretions dry; pupils are not the endpoint.",
+    "Atropine dries; pralidoxime revives the enzyme.", "Autonomic receptors · Toxidromes · Myasthenia"),
+
+  C("sedatives-ssri", "Pharmacology", "SSRIs, benzodiazepines, and barbiturates", "high", ["drug","common","report"],
+    "SSRIs inhibit SERT. Benzodiazepines increase GABA-A channel-opening frequency; barbiturates increase duration.",
+    "SSRI early GI/sexual effects; serotonin syndrome has agitation, clonus/hyperreflexia, fever. Benzos treat withdrawal/seizures; flumazenil can precipitate seizures. Barbiturates induce CYP450.",
+    "GABA-A is a ligand-gated Cl− channel. SSRIs raise synaptic serotonin immediately, but downstream adaptation explains delayed response.",
+    table(["","Benzodiazepines","Barbiturates"], [["GABA-A","Opening frequency ↑","Opening duration ↑"],["Safety","Ceiling without co-ingestants","More respiratory depression"],["Antidote","Flumazenil (selected)","Supportive"]]),
+    "Serotonin syndrome has clonus/hyperreflexia and rapid onset; NMS has lead-pipe rigidity, hyporeflexia, and slower onset after dopamine blockade.",
+    "Benzos frequent; barbs endure.", "Mood disorders · Substance withdrawal · Toxidromes"),
+
+  C("toxidromes", "Pharmacology", "Overdose and toxidromes: rescue at a glance", "high", ["drug","common","report"],
+    "Treat the patient first: airway, breathing, circulation, glucose, temperature, ECG. Then match pupil, skin, bowel, and neuromuscular clues.",
+    "Opioid: pinpoint + respiratory depression → naloxone. Acetaminophen: hepatic injury → N-acetylcysteine. Salicylate: tinnitus + mixed respiratory alkalosis/AG acidosis → alkalinize. TCA: wide QRS → bicarbonate.",
+    table(["Toxin","Clue","Key treatment"], [["Methanol/ethylene glycol","Vision / renal crystals + gaps","Fomepizole ± dialysis"],["CO","Headache, normal PaO2","100% oxygen"],["Cyanide","Lactic acidosis, smoke","Hydroxocobalamin"],["Iron","GI bleed, AG acidosis, shock","Deferoxamine"],["Lead","Neuropathy, basophilic stippling","Succimer/EDTA ± dimercaprol"]]),
+    "Anticholinergic is dry/hot/retaining; sympathomimetic is sweaty, hypertensive, hyperthermic with active bowel sounds.",
+    "Pulse oximetry can look normal in CO poisoning. A normal acetaminophen level drawn too early does not rule out toxicity.",
+    "Pinpoint + slow breathing: naloxone now.", "Acid-base · Heavy metals · Cholinergic drugs"),
+
+  C("antiparasitics", "Pharmacology", "Permethrin, ivermectin, albendazole, and hookworms", "high", ["drug","micro","common"],
+    "Permethrin prolongs parasite Na+ channel activation; ivermectin opens glutamate-gated Cl− channels; albendazole blocks microtubules and glucose uptake.",
+    "Scabies → nocturnal pruritus/finger-web burrows: topical permethrin and treat contacts. Strongyloides/onchocerciasis → ivermectin. Neurocysticercosis/echinococcus → albendazole with condition-specific adjuncts.",
+    "Hookworms Ancylostoma and Necator penetrate skin → lung migration → swallowed adults attach to bowel → chronic blood loss and iron-deficiency anemia.",
+    "Necator has cutting plates; Ancylostoma has teeth. Strongyloides can autoinfect and cause hyperinfection with glucocorticoids.",
+    "Before immunosuppression in an exposed patient, consider Strongyloides screening/treatment; hyperinfection can be fatal.",
+    "Itchy feet to iron defeat: hookworm drinks blood.", "Eosinophilia · Iron deficiency · Parasite drugs"),
+
+  C("antivirals", "Pharmacology", "Acyclovir vs ganciclovir; BK and JC viruses", "high", ["drug","micro","common"],
+    "Acyclovir is activated by viral thymidine kinase and targets HSV/VZV DNA polymerase. Ganciclovir is activated by CMV UL97 kinase and treats CMV.",
+    "Acyclovir: crystal nephropathy/neurotoxicity; resistance via thymidine kinase or polymerase. Ganciclovir: myelosuppression; CMV resistance often UL97 mutation.",
+    "Both are guanosine analogs that inhibit viral DNA synthesis. Foscarnet directly inhibits viral polymerase without phosphorylation but causes nephrotoxicity/electrolyte abnormalities.",
+    "BK polyomavirus → transplant nephropathy/hemorrhagic cystitis. JC polyomavirus → PML with nonenhancing white-matter lesions and focal deficits in immunosuppression.",
+    "BK is the kidney/transplant virus; JC is CNS/PML. Reducing immunosuppression is central for BK.",
+    "BK breaks kidney; JC scrambles CNS.", "Transplant drugs · Viral structure · Immunodeficiency"),
+
+  C("chemotherapy", "Pharmacology", "Chemotherapy: paclitaxel and signature toxicities", "high", ["drug","common"],
+    "Paclitaxel hyperstabilizes microtubules and prevents depolymerization, arresting M phase. Vinca alkaloids prevent microtubule polymerization.",
+    "Cyclophosphamide → hemorrhagic cystitis (mesna). Doxorubicin → cardiomyopathy (dexrazoxane). Bleomycin → pulmonary fibrosis. Cisplatin → nephro/oto/neurotoxicity. Methotrexate → folate blockade (leucovorin).",
+    table(["Phase","Drugs"], [["S phase","Antimetabolites, topoisomerase inhibitors"],["M phase","Vinca alkaloids, taxanes"],["Cell-cycle nonspecific","Alkylators, platinum, anthracyclines"]]),
+    "Bortezomib inhibits the 26S proteasome → toxic protein accumulation; used in multiple myeloma/mantle cell with neuropathy and zoster reactivation.",
+    "Taxanes stabilize; vincas prevent assembly. Both disrupt mitosis in opposite microtubule directions.",
+    "Taxol freezes the tracks; vinca prevents tracks.", "Cancer genes · Lymphoma · Drug toxicities"),
+
+  C("transplant-drugs", "Pharmacology", "Calcineurin, mTOR, rituximab, and CD8 killing", "high", ["drug","micro","common"],
+    "Cyclosporine/tacrolimus inhibit calcineurin → NFAT/IL-2 transcription falls. Sirolimus blocks mTOR response to IL-2. Rituximab targets CD20 B cells.",
+    "Calcineurin inhibitors: nephrotoxicity, HTN, tremor; cyclosporine also gingival hyperplasia/hirsutism, tacrolimus diabetes. Sirolimus: pancytopenia, hyperlipidemia, poor healing but less nephrotoxic.",
+    "CD8 cells recognize antigen on MHC I and induce apoptosis via perforin/granzyme or Fas-FasL. NK cells kill low-MHC-I cells and mediate ADCC via CD16.",
+    table(["Drug","Target","Signature"], [["Cyclosporine","Cyclophilin→calcineurin","Gums + hair + kidneys"],["Tacrolimus","FKBP→calcineurin","Diabetes + kidneys"],["Sirolimus","FKBP→mTOR","Myelosuppression, lipids"],["Rituximab","CD20","HBV reactivation, PML risk"]]),
+    "Sirolimus and tacrolimus both bind FKBP, but sirolimus blocks mTOR while tacrolimus blocks calcineurin.",
+    "Calcineurin writes IL-2; mTOR responds to IL-2.", "GVHD · T-cell signaling · Bortezomib"),
+
+  C("lipid-drugs", "Cardio & Pulm", "Lipid-lowering drugs", "critical", ["drug","report","common"],
+    "Statins lower LDL most; fibrates lower triglycerides most. Ezetimibe blocks intestinal cholesterol uptake; PCSK9 inhibition increases LDL-receptor recycling.",
+    "Statins inhibit HMG-CoA reductase → liver upregulates LDL receptors; myopathy/transaminases, teratogenic. Fibrates activate PPAR-α → lipoprotein lipase; gallstones/myopathy.",
+    table(["Class","Main lipid","Key adverse effect"], [["Statin","LDL ↓↓↓","Myopathy, liver enzymes"],["Fibrate","TG ↓↓↓, HDL ↑","Gallstones, myopathy"],["Niacin","HDL ↑, TG ↓","Flushing, glucose, gout"],["Bile resin","LDL ↓","GI, drug/vitamin binding"],["Ezetimibe","LDL ↓","Transaminases"]]),
+    "Severe triglycerides raise pancreatitis risk; LDL drives atherosclerotic risk.",
+    "Gemfibrozil plus a statin markedly raises myopathy risk. Bile-acid resins can raise triglycerides.",
+    "Statins strike LDL; fibrates fight triglycerides.", "Atherosclerosis · Pancreatitis · Dyslipidemia"),
+
+  C("diuretics-ace", "Renal & Acid-Base", "Nephron drug map and ACE inhibitors", "critical", ["drug","diagram","report","common"],
+    "Know the transporter, electrolyte pattern, and acid-base effect. ACE inhibitors dilate the efferent arteriole and can sharply lower GFR in bilateral renal artery stenosis.",
+    "Loop: NKCC, hypocalcemia. Thiazide: NCC, hypercalcemia. K-sparing: ENaC/aldosterone, hyperK. Acetazolamide: proximal carbonic anhydrase, normal-gap acidosis.",
+    flow("PCT: acetazolamide / SGLT2 inhibitors<br>TAL: loop → NKCC blocked → Ca²⁺/Mg²⁺ loss<br>DCT: thiazide → NCC blocked → Ca²⁺ retained<br>Collecting duct: amiloride (ENaC); spironolactone (aldosterone)<br>ACEi → Ang II ↓ → efferent dilation → GFR pressure ↓"),
+    table(["Drug","K+","Acid-base","Classic issue"], [["Loop/thiazide","↓","Alkalosis","Ototoxic/gout vs glucose/lipids"],["K-sparing","↑","Acidosis","Gynecomastia with spirono"],["Acetazolamide","↓","Acidosis","Stones, paresthesias"]]),
+    "Creatinine rise after ACEi in renal artery stenosis reflects loss of Ang II-mediated efferent constriction. ACEi are teratogenic and cause angioedema/hyperK.",
+    "Loops lose calcium; thiazides tighten calcium; ACE opens efferent.", "RTA · Calcium stones · Heart failure"),
+
+  C("shock", "Cardio & Pulm", "Shock hemodynamics", "critical", ["formula","diagram","report","common"],
+    "Classify shock by cardiac output, SVR, filling pressure, and skin. Early septic shock is warm with low SVR and high/normal CO.",
+    "Hypovolemic: flat neck veins. Cardiogenic: JVD + crackles. Obstructive: JVD with clear lungs in tamponade/PE; tension PTX adds absent breath sounds. Distributive: warm/bounding early.",
+    table(["Shock","CO","SVR","PCWP"], [["Hypovolemic","↓","↑","↓"],["Cardiogenic","↓","↑","↑"],["Obstructive","↓","↑","Variable"],["Septic, early","↑","↓","↓/normal"],["Neurogenic","↓","↓","↓"]]),
+    "MAP ≈ CO × SVR; CO = HR × SV. Oxygen delivery depends on CO and arterial oxygen content.",
+    "PCWP estimates left atrial pressure, not systemic volume directly. Septic shock can become cold/low-output late.",
+    "Warm shock means vessels are wide.", "JVP · Heart failure · Acid-base · Dobutamine"),
+
+  C("cardiac-conduction", "Cardio & Pulm", "Conduction, AV blocks, and ECG intervals", "critical", ["diagram","report","common"],
+    "Purkinje fibers conduct fastest; AV node conducts slowest and creates PR delay. Increasing block is read from P-to-QRS behavior.",
+    "1°: PR >200 ms, every P conducts. Mobitz I: progressive PR lengthening then drop. Mobitz II: fixed PR with dropped QRS. 3°: P and QRS dissociated.",
+    flow("SA node → atria → AV node [slowest] → His → bundles → Purkinje [fastest]<br>PR = atrial depolarization + AV delay<br>QRS = ventricular depolarization<br>QT = ventricular depolarization + repolarization"),
+    table(["Block","Site","Risk"], [["Mobitz I","AV node","Often benign/transient"],["Mobitz II","His-Purkinje","Progresses; pacemaker"],["Third degree","Complete dissociation","Pacemaker"]]),
+    "Dropped QRS after progressively longer PR is Wenckebach. Fixed PR around dropped beats indicates Mobitz II.",
+    "Longer, longer, drop = Wenckebach; fixed then drop = Mobitz II.", "Antiarrhythmics · Syncope · Ischemia"),
+
+  C("murmurs", "Cardio & Pulm", "Murmurs: timing, radiation, and maneuvers", "critical", ["diagram","common","report"],
+    "Right-sided murmurs increase with inspiration. Handgrip raises afterload and increases MR/AR/VSD while decreasing HCM and usually AS.",
+    "AS: crescendo-decrescendo RUSB → carotids, delayed pulse. MR: holosystolic apex → axilla. AR: early diastolic + wide pulse pressure. MS: opening snap + rumble. HCM: harsh LSB, no carotid radiation.",
+    table(["Maneuver","Preload","HCM","MVP click"], [["Valsalva/stand","↓","Louder","Earlier"],["Squat/leg raise","↑","Softer","Later"],["Handgrip","Afterload ↑","Softer","MR/AR/VSD louder"]]),
+    "Systolic stenosis is semilunar (AS/PS); systolic regurgitation is AV valves (MR/TR). Diastolic murmurs reverse this and are always pathologic.",
+    "HCM gets louder when the ventricle is emptier; AS generally softens with Valsalva. Inspiration increases right-sided flow.",
+    "Empty ventricle exaggerates HCM.", "HCM · JVP · Pressure-volume loops"),
+
+  C("hcm-cardiomyopathy", "Cardio & Pulm", "Cardiomyopathies and HCM", "critical", ["report","common"],
+    "HCM is usually AD sarcomere mutation causing asymmetric septal hypertrophy, diastolic dysfunction, and dynamic outflow obstruction.",
+    "Young athlete syncope/sudden death; murmur louder standing/Valsalva. Dilated → eccentric dilation/systolic failure. Restrictive → stiff ventricles, biatrial enlargement, preserved EF early.",
+    table(["Type","Function","Classic cause"], [["Dilated","Systolic, EF ↓","Alcohol, doxorubicin, viral, pregnancy"],["Hypertrophic","Diastolic, EF normal/↑","β-myosin/MYBPC3"],["Restrictive","Diastolic, EF preserved early","Amyloid, iron, sarcoid"]]),
+    "Treat symptomatic HCM with β-blocker or non-DHP calcium-channel blocker; avoid dehydration and strong preload/afterload reduction.",
+    "HCM is dynamic; fixed AS radiates to carotids and has delayed pulses. Physiologic athletic hypertrophy lacks myofiber disarray.",
+    "HCM hates an empty chamber.", "Murmurs · Sarcomere · Sudden death"),
+
+  C("heart-failure-jvp", "Cardio & Pulm", "Heart failure, JVP waves, and cor pulmonale", "critical", ["diagram","report","common"],
+    "Left failure backs into lungs; right failure backs into systemic veins. Chronic lung disease can cause pulmonary HTN → RV hypertrophy/failure (cor pulmonale) with loud P2.",
+    "HFrEF: reduced EF, S3, dilated ventricle. HFpEF: preserved EF, stiff ventricle, S4. Cor pulmonale: JVD, edema, RV heave, loud P2; chronic bronchitis can drive it.",
+    flow("JVP: a = atrial contraction; c = tricuspid bulge; x = atrial relaxation<br>v = venous filling; y = ventricular filling<br>Absent a: AF · Cannon a: AV dissociation · Large v: TR"),
+    "Tamponade: prominent x but blunted y. Constrictive pericarditis: prominent x and y with Kussmaul sign. TR: giant v waves.",
+    "Loud P2 reflects pulmonary hypertension, not left-sided aortic closure. Cor pulmonale is RV disease caused by pulmonary pathology.",
+    "Lungs squeeze the right heart; P2 gets loud.", "Shock · Murmurs · AV blocks"),
+
+  C("pulmonary-patterns", "Cardio & Pulm", "Obstructive lung disease and respiratory patterns", "critical", ["report","common"],
+    "Obstruction lowers FEV1/FVC; restriction preserves or raises it. DLCO separates emphysema (low) from asthma/chronic bronchitis (usually normal/high).",
+    "Asthma: reversible wheeze/eosinophils. Emphysema: hyperinflation, low DLCO. Chronic bronchitis: productive cough, hypoxemia, cor pulmonale. Bronchiectasis: recurrent purulent infection/hemoptysis.",
+    "V/Q mismatch is the most common hypoxemia mechanism and improves with oxygen; shunt responds poorly. Diffusion limitation improves with oxygen.",
+    table(["Disease","FEV1/FVC","TLC","DLCO"], [["Emphysema","↓","↑","↓"],["Asthma","↓","↑/normal","Normal/↑"],["Fibrosis","Normal/↑","↓","↓"]]),
+    "Widened A-a gradient occurs with V/Q mismatch, diffusion impairment, and shunt—not pure hypoventilation.",
+    "Obstruction cannot get air out; restriction cannot get volume in.", "Albuterol · Cor pulmonale · Oxygen curve"),
+
+  C("rta", "Renal & Acid-Base", "Renal tubular acidosis I, II, and IV", "critical", ["diagram","report","common"],
+    "All cause normal-anion-gap metabolic acidosis. Potassium and urine pH localize the defect.",
+    "Type I distal: cannot secrete H+, urine pH >5.5, low K, stones. Type II proximal: cannot reabsorb HCO3−, low K, urine eventually <5.5. Type IV: low aldosterone/action, high K.",
+    table(["Type","Defect","K+","Urine pH","Classic"], [["I distal","H+ secretion","↓",">5.5","Stones, Sjögren, amphotericin"],["II proximal","HCO3− uptake","↓","<5.5 after steady state","Fanconi, acetazolamide"],["IV","Aldosterone ↓/resistance","↑","Usually <5.5","Diabetes, ACEi, K-sparing"]]),
+    "Diarrhea also causes normal-gap acidosis but kidneys increase NH4+ → negative urine anion gap; RTA often has positive urine anion gap.",
+    "Type IV is the only hyperkalemic RTA. Type II urine can become acidic after plasma bicarbonate falls.",
+    "One cannot acidify; two loses bicarb; four holds potassium.", "Acid-base · Diuretics · Kidney stones"),
+
+  C("nephritic-nephrotic", "Renal & Acid-Base", "Nephritic vs nephrotic: sediment and complement", "critical", ["report","common"],
+    "Nephritic = inflamed glomerulus with hematuria/RBC casts, HTN, azotemia. Nephrotic = >3.5 g/day protein, edema, hypoalbuminemia, hyperlipidemia/lipid casts.",
+    "Low complement: post-strep, MPGN, lupus. Normal complement: IgA, anti-GBM, ANCA. Nephrotic loses antithrombin III and immunoglobulins → thrombosis/infection.",
+    table(["Pattern","Classic diseases","EM/IF clue"], [["Nephritic, low C","PSGN, lupus, MPGN","Humps / full house / tram-track"],["Nephritic, normal C","IgA, anti-GBM, ANCA","Mesangial / linear / pauci-immune"],["Nephrotic","MCD, FSGS, membranous, diabetic","Effacement; spikes; nodules"]]),
+    "PSGN follows skin/pharynx after weeks; IgA occurs within days of URI. Goodpasture has linear IF and pulmonary hemorrhage.",
+    "RBC casts localize bleeding to glomeruli; WBC casts suggest interstitial nephritis or pyelonephritis.",
+    "Nephritic bleeds; nephrotic leaks protein and clots.", "Vasculitis · Complement · Renal pathology"),
+
+  C("renal-injury", "Renal & Acid-Base", "AKI, interstitial nephritis, and urine clues", "critical", ["report","common"],
+    "Prerenal kidneys avidly retain sodium; ATN cannot. Acute interstitial nephritis is a hypersensitivity pattern after drugs/infection.",
+    "Prerenal: BUN/Cr >20, FeNa <1%, hyaline. ATN: muddy brown, FeNa >2%. AIN: fever/rash/eosinophilia, pyuria/WBC casts after β-lactams, NSAIDs, PPIs.",
+    flow("FeNa = (Urine Na × Plasma Cr) / (Plasma Na × Urine Cr) × 100<br>FeUrea <35% supports prerenal physiology when diuretics confound FeNa."),
+    "Pyelonephritis has fever/flank pain and WBC casts with bacteriuria. AIN may have sterile pyuria/eosinophils and drug timing.",
+    "NSAID-associated AIN may lack fever-rash-eosinophilia. Urinary eosinophils are neither sensitive nor specific.",
+    "Muddy brown = dead tubules; WBC casts = inflamed interstitium.", "Diuretics · Renal pathology · Drug reactions"),
+
+  C("kidney-stones", "Renal & Acid-Base", "Kidney stones: shape, pH, and associations", "high", ["diagram","common"],
+    "Urine pH and crystal shape narrow the stone. Calcium oxalate is most common; struvite/calcium phosphate favor alkaline urine; uric acid/cystine favor acidic.",
+    "Ca oxalate: envelope/dumbbell, radiopaque, ethylene glycol/Crohn. Struvite: coffin lid/staghorn, urease+. Uric acid: rhomboid/rosette, radiolucent. Cystine: hexagons.",
+    table(["Stone","Urine","Prevent/treat"], [["Calcium","Variable; radiopaque","Fluids, low Na, thiazide, citrate"],["Struvite","Alkaline","Remove + treat infection"],["Uric acid","Acidic","Alkalinize ± allopurinol"],["Cystine","Acidic","Fluids, alkalinize, tiopronin"]]),
+    "Calcium phosphate occurs with distal RTA; oxalate rises with fat malabsorption because fatty acids bind calcium, freeing oxalate for absorption.",
+    "Uric acid stones are radiolucent on plain film but visible on noncontrast CT.",
+    "Coffins love base; diamonds and hexagons love acid.", "RTA · Crohn disease · Hyperparathyroidism"),
+
+  C("adpkd", "Renal & Acid-Base", "ADPKD and renal cyst associations", "high", ["report","common"],
+    "ADPKD causes bilateral renal cysts, HTN, hematuria, progressive failure, hepatic cysts, berry aneurysms, and mitral valve prolapse.",
+    "Adult with family history, enlarged kidneys, early HTN; sudden severe headache suggests subarachnoid hemorrhage from berry aneurysm.",
+    "PKD1 (chromosome 16) or PKD2 (chromosome 4) affects polycystin/primary-cilium signaling; autosomal dominant inheritance.",
+    "ARPKD presents in childhood with enlarged kidneys and congenital hepatic fibrosis/portal HTN; acquired dialysis cysts raise RCC risk.",
+    "Aneurysm screening is especially considered with personal/family aneurysm history or high-risk occupation—not automatically for every patient.",
+    "Adult cystic kidneys travel with liver cysts and berry aneurysms.", "Inheritance · Subarachnoid hemorrhage · Hypertension"),
+
+  C("oxygen-curve", "Cardio & Pulm", "Oxygen dissociation curve and anemia compensation", "high", ["diagram","formula","common"],
+    "Right shift lowers affinity and unloads oxygen: ↑H+, CO2, temperature, and 2,3-BPG. Left shift does the opposite.",
+    "Chronic anemia/high altitude increase 2,3-BPG → right shift. HbF, CO, alkalosis, hypothermia, and low 2,3-BPG shift left.",
+    flow("RIGHT: CO₂, Acid, 2,3-DPG, Exercise, Temperature ↑<br>LEFT: HbF, CO, methemoglobin, alkalosis, hypothermia"),
+    "CO poisoning lowers oxygen content and shifts remaining sites left; PaO2 can be normal. Methemoglobinemia gives chocolate blood and pulse-ox near 85%.",
+    "Anemia lowers oxygen content but often leaves PaO2 and saturation normal. 2,3-BPG rise is compensation—not the mechanism of anemia of chronic disease.",
+    "Right releases; left locks.", "AOCD · Pulmonary physiology · CO poisoning"),
+
+  C("anemia-patterns", "Heme & Onc", "Anemia: iron studies, hemolysis, and thalassemia", "critical", ["report","common"],
+    "Classify by MCV, then reticulocyte response. Hemolysis raises retics, LDH, indirect bilirubin and lowers haptoglobin.",
+    "Iron deficiency: ferritin ↓, TIBC ↑. Anemia of chronic disease: hepcidin ↑, iron ↓, TIBC ↓, ferritin ↑. Extravascular hemolysis → splenomegaly; intravascular → hemoglobinuria.",
+    table(["Microcytic cause","Ferritin","TIBC","Clue"], [["Iron deficiency","↓","↑","High RDW, pencil cells"],["Chronic disease","↑","↓","Inflammation/hepcidin"],["Thalassemia","Normal/↑","Normal","Target cells; RBC count preserved"],["Sideroblastic","↑","Normal","Ring sideroblasts, iron overload"]]),
+    "β-thal major: severe after HbF falls, marrow expansion/crew-cut, HbA ↓/absent. α-thal deletion severity: 1 silent, 2 trait, 3 HbH, 4 hydrops.",
+    "Thalassemia has marked microcytosis with relatively preserved RBC count; iron deficiency usually has high RDW and low ferritin.",
+    "Ferritin falls in iron deficiency; rises behind hepcidin in inflammation.", "Oxygen curve · Heme synthesis · Hookworm"),
+
+  C("coagulation-ttp", "Heme & Onc", "Coagulation, vWF disease, TTP, and DIC", "critical", ["report","common"],
+    "Primary hemostasis is platelet plug; secondary is fibrin. TTP is severe ADAMTS13 deficiency → large vWF multimers → platelet-rich microthrombi.",
+    "TTP: thrombocytopenia + microangiopathic hemolysis ± neuro, renal, fever; PT/PTT usually normal; treat urgent plasma exchange. vWD: mucosal bleeding, prolonged bleeding time ± PTT.",
+    table(["Disorder","Platelets","PT/PTT","Clue"], [["ITP","↓","Normal/normal","Isolated platelets; large platelets"],["TTP","↓","Normal/normal","Schistocytes, ADAMTS13"],["DIC","↓","↑/↑","D-dimer ↑, fibrinogen ↓"],["Hemophilia","Normal","Normal/↑ PTT","Deep tissue/hemarthrosis"]]),
+    "Mixing study corrects a factor deficiency but not an inhibitor. vWF stabilizes factor VIII, so PTT can be prolonged.",
+    "Do not transfuse platelets routinely in TTP unless life-threatening bleeding; it can feed microthrombosis.",
+    "TTP shreds cells with normal PT/PTT.", "Hemolysis · Endothelial injury · Platelet drugs"),
+
+  C("heme-neoplasms", "Heme & Onc", "Leukemia, lymphoma, and JAK2 patterns", "critical", ["report","common"],
+    "Use age, cell lineage, translocation, and smear clue. JAK2 is common in myeloproliferative neoplasms; tear-drop cells/dry tap suggest myelofibrosis.",
+    "Follicular lymphoma: t(14;18) BCL2, painless nodes. Mantle: t(11;14) cyclin D1, older man. CML: t(9;22) BCR-ABL, low LAP. Multiple myeloma: CRAB + monoclonal spike.",
+    table(["Entity","Genetic clue","Stem clue"], [["Follicular","BCL2 t(14;18)","Indolent waxing nodes"],["Mantle","Cyclin D1 t(11;14)","Lymphomatoid polyposis"],["Burkitt","MYC t(8;14)","Starry sky, jaw/abdomen"],["Myelofibrosis","JAK2","Tear drops, dry tap, massive spleen"]]),
+    "Bortezomib treats myeloma and mantle. Acute leukemias have blasts; APL t(15;17) risks DIC and responds to ATRA/arsenic.",
+    "t(11;14) is mantle; Ewing bone tumor is t(11;22). Do not swap them.",
+    "18 follicular; 14 mantle; 22 Ewing.", "Chemotherapy · Cancer genes · Anemia"),
+
+  C("cancer-genes-markers", "Heme & Onc", "Cancer genes and tumor markers", "high", ["report","common"],
+    "Proto-oncogene activation needs one hit; tumor-suppressor loss generally needs two. Tumor markers usually monitor response/recurrence, not screen or diagnose alone.",
+    "APC → FAP/colon; mismatch genes → Lynch; KRAS drives colon/pancreas/lung; p53 → Li-Fraumeni; RET → MEN2; BRCA → breast/ovary/prostate/pancreas; VHL → clear-cell RCC/hemangioblastoma.",
+    table(["Marker","High-yield associations"], [["AFP","HCC, yolk sac, nonseminomatous germ cell"],["β-hCG","Choriocarcinoma, hydatidiform mole, some germ-cell"],["CEA","Colon/pancreas monitoring"],["CA 19-9","Pancreatic/biliary monitoring"],["CA-125","Epithelial ovarian monitoring"],["PSA","Prostate tissue marker; not cancer-specific"]]),
+    "APC mutation is early in adenoma-carcinoma sequence; KRAS promotes growth; p53 loss supports malignant transformation. Lynch is microsatellite instability without polyposis.",
+    "CA 19-9 does not screen the general population for pancreatic cancer; use markers in context.",
+    "Genes explain risk; markers mostly track disease.", "MEN · Reproductive cancers · Colon cancer"),
+
+  C("bone-tumors", "Heme & Onc", "Ewing sarcoma and bone lesion clues", "high", ["report","common"],
+    "Ewing is a malignant small round blue-cell tumor with t(11;22), usually diaphyseal, producing onion-skin periosteal reaction.",
+    "Child/adolescent with fever, localized pain/swelling, elevated inflammatory markers can mimic osteomyelitis. Osteosarcoma is metaphyseal, sunburst/Codman triangle.",
+    table(["Lesion","Age/site","Image clue"], [["Ewing","Child; diaphysis","Onion skin"],["Osteosarcoma","Teen; metaphysis near knee","Sunburst/Codman"],["Giant cell","20–40; epiphysis","Soap bubble"],["Chondrosarcoma","Older; pelvis/axial","Rings and arcs"]]),
+    "Ewing fusion EWSR1-FLI1 creates an abnormal transcription factor. Prostate metastases are osteoblastic; renal/thyroid/lung metastases often lytic.",
+    "Fever does not exclude cancer; Ewing often resembles infection.",
+    "Ewing: eleven-twenty-two, onion layers down the shaft.", "Cancer genes · Prostate cancer · MSK pain"),
+
+  C("bacteria-map", "Microbiology", "Gram-positive / Gram-negative bacteria map", "high", ["micro","diagram","common"],
+    "First split by Gram stain and shape, then catalase, coagulase, hemolysis, oxidase, lactose, and special growth clues.",
+    "G+ cocci: Staph catalase+, Strep/Enterococcus catalase−. G− diplococci: Neisseria/Moraxella. G− rods: enterics, Pseudomonas, H. influenzae, others.",
+    table(["Branch","Key organisms","Fast discriminator"], [["G+ cocci clusters","S. aureus, epidermidis, saprophyticus","Coagulase; novobiocin"],["G+ cocci chains","Strep, Enterococcus","Hemolysis; optochin/bacitracin"],["G+ rods","Bacillus, Clostridium, Listeria, Coryne","Spore/oxygen/motility"],["G− lactose+ rods","E coli, Klebsiella, Enterobacter","Pink MacConkey"],["G− non-lactose","Salmonella, Shigella, Pseudomonas","H2S/oxidase"]]),
+    "Acid-fast Mycobacteria and wall-less Mycoplasma do not follow routine Gram logic. Intracellular organisms can stain poorly.",
+    "Do not call all oxidase-positive G− rods Pseudomonas; use pigment, grape odor, non-lactose fermentation, and clinical setting.",
+    "Stain → shape → one decisive test.", "Virulence · Antibiotics · Culture media"),
+
+  C("bacterial-virulence", "Microbiology", "Bacterial virulence factors and toxin logic", "high", ["micro","report","common"],
+    "Exotoxins are secreted proteins with specific targets; endotoxin is lipid A of Gram-negative LPS and triggers systemic innate inflammation.",
+    "Capsules resist phagocytosis; IgA protease helps mucosal colonization; protein A binds Fc of IgG; M protein blocks opsonization; coagulase walls off S. aureus.",
+    table(["Toxin","Target","Effect"], [["Diphtheria / Pseudomonas exotoxin A","EF-2","Protein synthesis stops"],["Cholera / ETEC LT","Gs locked on","cAMP ↑, watery diarrhea"],["Pertussis","Gi disabled","cAMP ↑"],["Shiga / EHEC","60S rRNA","Protein synthesis stops"],["Botulinum / tetanus","SNARE","Flaccid / spastic paralysis"]]),
+    "LPS binds LBP then CD14/TLR4 on macrophages → NF-κB → TNF, IL-1, IL-6, tissue factor, NO.",
+    "EHEC Shiga-like toxin can cause HUS; antibiotics may increase toxin release and are generally avoided in suspected EHEC.",
+    "Endotoxin ignites; exotoxin targets.", "E. coli · Cytokines · Septic shock"),
+
+  C("ecoli-neisseria", "Microbiology", "E. coli LPS and Neisseria Waterhouse–Friderichsen", "critical", ["micro","report","common"],
+    "Gram-negative LPS activates TLR4/CD14 macrophage signaling; fulminant meningococcemia can cause DIC, shock, and bilateral adrenal hemorrhage.",
+    "Meningococcus: fever, petechiae/purpura, meningitis, rapid shock. Waterhouse–Friderichsen → adrenal failure with refractory hypotension. Close contacts need prophylaxis.",
+    "TLR4 → MyD88/TRIF → NF-κB/interferon pathways → TNF/IL-1/IL-6, endothelial activation, tissue factor, vasodilation, capillary leak.",
+    "N. meningitidis ferments maltose and glucose; N. gonorrhoeae only glucose. Terminal complement deficiency predisposes recurrent Neisseria.",
+    "Do not wait for meningismus if purpura and shock suggest meningococcemia; give immediate empiric therapy.",
+    "Purpura + shock + adrenal bleed = meningococcus.", "Complement · Shock · LPS"),
+
+  C("viruses-genetics", "Microbiology", "DNA/RNA viruses, reassortment, and influenza", "high", ["micro","diagram","common"],
+    "Most DNA viruses replicate in the nucleus; poxvirus replicates in cytoplasm. Most RNA viruses replicate in cytoplasm; orthomyxovirus and retrovirus use the nucleus.",
+    "Segmented RNA viruses can reassort. Influenza A antigenic shift = reassortment of segments in a co-infected host; drift = point mutation in HA/NA.",
+    flow("Segmented = BOAR: Bunya, Orthomyxo, Arena, Reo<br>Negative-sense RNA generally carries RNA-dependent RNA polymerase<br>Positive-sense RNA genome can act as mRNA"),
+    "Influenza A H1N2 notation names hemagglutinin and neuraminidase. Shift can cause pandemics; drift causes seasonal epidemics and affects A and B.",
+    "Recombination and reassortment are not synonyms: reassortment swaps whole genome segments.",
+    "A segmented virus can shuffle the deck.", "HIV · Parainfluenza · Viral antivirals"),
+
+  C("hiv-drugs", "Microbiology", "HIV drug classes and stage-specific targets", "high", ["micro","drug","common"],
+    "ART combines drugs from ≥2 active classes, commonly 2 NRTIs plus an integrase inhibitor. Know the life-cycle target and signature toxicity.",
+    "NRTIs terminate DNA; NNRTIs allosterically inhibit reverse transcriptase; protease inhibitors prevent maturation; integrase inhibitors prevent genome integration; entry drugs block CCR5 or gp41.",
+    table(["Class","Examples","Signature"], [["NRTI","Tenofovir, emtricitabine, abacavir","Mitochondrial effects; tenofovir kidney/bone; abacavir HLA-B*57:01"],["NNRTI","Efavirenz, rilpivirine","CYP interactions; rash/CNS"],["Protease inhibitor","Darunavir, atazanavir","Metabolic syndrome; jaundice with atazanavir"],["Integrase inhibitor","Dolutegravir, bictegravir","Cation chelation; weight gain"],["Entry","Maraviroc, enfuvirtide","CCR5 tropism / injection reaction"]]),
+    "HIV gp120 binds CD4 then CCR5 (early macrophage-tropic) or CXCR4 (later T-cell-tropic); gp41 mediates fusion.",
+    "Abacavir hypersensitivity is linked to HLA-B*57:01; do not rechallenge after a reaction.",
+    "Nukes stop DNA, integrase stops insertion, protease stops maturation.", "Immunodeficiency · Opportunistic infection · Viral genetics"),
+
+  C("fungi", "Microbiology", "Systemic fungi: morphology you can picture", "critical", ["micro","diagram","report","common"],
+    "Dimorphic fungi are mold in the cold and yeast in tissue, except Coccidioides forms spherules in tissue.",
+    "Blastomyces: broad-based budding, skin/bone/lung. Histoplasma: small intracellular yeast in macrophages, Ohio/Mississippi, bird/bat. Coccidioides: Southwest, spherules. Paracoccidioides: captain’s wheel.",
+    table(["Fungus","Tissue form","Classic setting"], [["Blastomyces","Broad-based bud","Great Lakes; skin/bone"],["Histoplasma","Narrow buds in macrophages","Caves/birds; mediastinal nodes"],["Coccidioides","Spherules with endospores","Desert; erythema nodosum"],["Cryptococcus","Encapsulated narrow bud","AIDS meningitis; pigeon"],["Aspergillus","Septate acute-angle hyphae","Neutropenia; vessels"]]),
+    "Mucor/Rhizopus has broad nonseptate right-angle hyphae, classically DKA, invading vessels/sinuses.",
+    "Coccidioides is not a budding yeast in tissue. Histoplasma hides inside macrophages.",
+    "Blasto broad; cocci spheres; histo hides.", "Granulomas · Immunodeficiency · Antifungals"),
+
+  C("pelvic-infections", "Microbiology", "Pelvic inflammatory disease and reproductive infections", "high", ["micro","report","common"],
+    "PID is usually polymicrobial ascending infection, commonly initiated by Chlamydia or gonorrhea; diagnose clinically and treat early to prevent infertility/ectopic pregnancy.",
+    "Lower abdominal pain + cervical motion/uterine/adnexal tenderness. Fitz-Hugh–Curtis → RUQ pain/violin-string adhesions. Tubo-ovarian abscess can complicate severe disease.",
+    "Inflammation/scarring of fallopian tubes impairs ovum transport. Candida causes vulvovaginitis but is not a typical cause of ascending PID; Trichomonas causes frothy malodorous vaginitis.",
+    table(["Vaginitis","pH","Clue"], [["Candida","Normal ≤4.5","Pruritus, thick white, pseudohyphae"],["BV"," >4.5","Clue cells, fishy, no inflammation"],["Trichomonas",">4.5","Motile flagellates, strawberry cervix"]]),
+    "A negative cervical NAAT does not exclude upper-tract PID. Pregnancy and severe illness lower the threshold for inpatient management.",
+    "Cervical motion pain means treat the upper tract early.", "Reproductive anatomy · Infertility · Ectopic pregnancy"),
+
+  C("croup", "Microbiology", "Parainfluenza and croup", "high", ["micro","common"],
+    "Parainfluenza is the classic croup cause: barking cough, inspiratory stridor, hoarseness, and steeple sign.",
+    "Age 6 months–3 years, prodromal URI, worse at night. Treat dexamethasone; add nebulized epinephrine for moderate/severe stridor.",
+    "Subglottic inflammation narrows the airway. Parainfluenza is enveloped, negative-sense, nonsegmented RNA paramyxovirus.",
+    "Epiglottitis: toxic, drooling, tripod, muffled voice—secure airway and avoid agitation. Bacterial tracheitis: toxic with high fever/purulent secretions.",
+    "Croup is the syndrome; parainfluenza is the common cause. Thumbprint sign indicates epiglottitis.",
+    "Bark + stridor + steeple = croup.", "RNA viruses · Pediatric airway · Epiglottitis"),
+
+  C("cytokines", "Immunology", "Cytokines: source-to-action map", "critical", ["micro","diagram","common"],
+    "Anchor cytokines to jobs: IL-1 fever, IL-2 T-cell growth, IL-4 IgE/Th2, IL-5 eosinophils/IgA, IL-6 acute phase, IL-8 neutrophil chemotaxis, IL-10 brake, IL-12 Th1, IFN-γ macrophage activation.",
+    "TNF-α drives cachexia, endothelial activation, granuloma maintenance, septic shock. TNF-β (lymphotoxin) is made by lymphocytes and supports cytotoxic/inflammatory signaling.",
+    table(["Cytokine","Source","Action"], [["IL-1","Macrophage","Fever, endothelium"],["IL-2","T cells","T-cell proliferation; Treg survival"],["IL-4","Th2","IgE, Th2"],["IL-5","Th2","Eosinophils, IgA"],["IL-12","Macrophage/DC","Th1, NK → IFN-γ"],["IFN-γ","Th1/NK","Macrophage activation, MHC"],["TGF-β","Treg/many","Immune suppression, fibrosis, IgA"]]),
+    "Type I interferons IFN-α/β create antiviral state and increase MHC I. IFN-γ is type II and activates macrophages.",
+    "Do not confuse IL-8 neutrophil chemotaxis with IL-5 eosinophils.",
+    "12 calls 1; γ fires the macrophage.", "TB granuloma · LPS · Immunodeficiency"),
+
+  C("tb-granuloma", "Immunology", "TB granuloma: macrophage–Th1 loop", "critical", ["micro","diagram","common"],
+    "Macrophage IL-12 drives Th1/NK; IFN-γ activates macrophages; TNF maintains granuloma structure.",
+    "IL-12 receptor deficiency → low IFN-γ and disseminated mycobacteria. IFN-γ receptor deficiency cannot respond. Anti-TNF therapy can reactivate latent TB.",
+    flow("Macrophage ingests TB → IL-12 → Th1/NK<br>Th1/NK → IFN-γ → activated macrophage → epithelioid histiocytes / giant cells<br>TNF-α maintains granuloma"),
+    "Caseating granulomas suggest TB/fungi; noncaseating suggest sarcoid, Crohn, beryllium, foreign body—but morphology is not perfectly specific.",
+    "Anergic/immunosuppressed patients may not form robust granulomas or positive skin tests.",
+    "IL-12 asks; IFN-γ activates; TNF walls it in.", "Cytokines · Mycobacteria · Anti-TNF drugs"),
+
+  C("immunodeficiencies", "Immunology", "Immunodeficiencies: organism-pattern map", "critical", ["micro","report","common"],
+    "Recurrent organism type localizes the defect: encapsulated bacteria → antibody/complement; viral/fungal/opportunistic → T cell; catalase+ deep infection → phagocytes.",
+    "CGD: NADPH oxidase defect, catalase+ infections, abnormal DHR and negative NBT. Hyper-IgM: CD40L defect, no isotype switching, high IgM/low others. SCID: severe early infections, absent thymic shadow.",
+    table(["Defect","Clue","Organisms"], [["Bruton","No mature B cells/tonsils","Encapsulated, enteroviruses, Giardia"],["DiGeorge","Absent thymus, low Ca","Viral/fungal; 22q11"],["CGD","Granulomas, DHR abnormal","S. aureus, Serratia, Burkholderia, Nocardia, Aspergillus"],["C5-9","Normal immune tests otherwise","Neisseria"],["IL-12/IFN-γ axis","Disseminated infection","Mycobacteria, Salmonella"]]),
+    "NK-cell defects predispose herpesviruses. Leukocyte adhesion deficiency causes delayed cord separation, no pus, neutrophilia.",
+    "NBT is negative in CGD because superoxide production is defective; DHR flow cytometry is the modern test.",
+    "Capsules need antibodies; catalase needs oxidative burst.", "Cytokines · Complement · TLR4"),
+
+  C("hypersensitivity", "Immunology", "Hypersensitivity I–IV, Arthus, and serum sickness", "high", ["micro","common"],
+    "I = IgE immediate; II = antibody against fixed antigen/receptor; III = immune-complex deposition; IV = T-cell delayed.",
+    "Arthus: local type III after antigen injection → painful edema/necrosis in hours. Serum sickness: systemic type III → fever, urticaria, arthralgia, proteinuria, low complement 1–2 weeks after foreign antigen/drug.",
+    table(["Type","Effector","Examples"], [["I","IgE, mast cell","Anaphylaxis, asthma"],["II","IgG/IgM vs cell/receptor","AIHA, Goodpasture, Graves, MG"],["III","Immune complexes","SLE, PSGN, Arthus, serum sickness"],["IV","T cells","Contact dermatitis, TB test, type 1 DM"]]),
+    "Type II receptor disease may stimulate (Graves) or block (myasthenia), not simply destroy cells.",
+    "Arthus is local; serum sickness is systemic. Both consume complement.",
+    "One allergy, two targets, three complexes, four T cells.", "Complement · Autoantibodies · Drug reactions"),
+
+  C("autoantibodies", "Immunology", "Autoantibodies: fastest useful associations", "high", ["report","common"],
+    "Use antibodies as probability-shifters in the right phenotype, not standalone diagnoses.",
+    "Antihistone → drug-induced lupus; anti-dsDNA → lupus nephritis/activity; anti-Smith → SLE specific; anti-TPO → autoimmune thyroid; antimitochondrial → PBC; anti-Jo-1 → inflammatory myopathy/ILD.",
+    table(["Antibody","Disease / clue"], [["c-ANCA / PR3","GPA: ENT-lung-kidney"],["p-ANCA / MPO","MPA, EGPA; also UC/PSC association"],["Anti-GBM","Goodpasture: lung + kidney"],["Anticentromere","Limited systemic sclerosis"],["Anti-Scl-70","Diffuse sclerosis/ILD"],["Anti-CCP","Rheumatoid arthritis, specific"]]),
+    "Cryoglobulinemia can cause palpable purpura, arthralgia, neuropathy, low C4, and MPGN; mixed types are linked to hepatitis C.",
+    "A positive antibody without the matching syndrome can mislead; interpret pretest probability.",
+    "Mitochondria: PBC; histone: drug lupus; Jo-1: muscle + lung.", "Vasculitis · Thyroid · PBC"),
+
+  C("vasculitis", "Immunology", "Vasculitis and livedo reticularis", "critical", ["report","common"],
+    "Size + organ pattern localizes vasculitis. Livedo reticularis is a netlike violaceous pattern from disturbed cutaneous blood flow, not a diagnosis by itself.",
+    "Large: GCA/Takayasu. Medium: PAN (renal/mesenteric, no glomerulonephritis, HBV), Kawasaki. Small: ANCA vasculitis, IgA, cryoglobulinemia, hypersensitivity.",
+    table(["Disease","Signature"], [["GPA","ENT + cavitary lung + RPGN, c-ANCA"],["MPA","Pulmonary-renal, no granulomas, p-ANCA"],["EGPA","Asthma + eosinophils + neuropathy"],["PAN","Mesenteric/renal aneurysms, spares lungs"],["IgA vasculitis","Palpable purpura + abdomen + joints + kidney"]]),
+    "Livedo can accompany PAN, antiphospholipid syndrome, cholesterol emboli, cryoglobulinemia, or cold exposure.",
+    "PAN affects renal arteries and causes HTN but typically spares glomeruli; pulmonary involvement points away from PAN.",
+    "ENT-lung-kidney = GPA; asthma-eosinophils = EGPA.", "ANCA · Cryoglobulins · Renal sediment"),
+
+  C("transplant-gvhd", "Immunology", "Transplant rejection and graft-versus-host disease", "high", ["micro","drug","common"],
+    "Rejection is recipient immune system attacking graft. GVHD is immunocompetent donor T cells attacking an immunocompromised recipient.",
+    "GVHD after hematopoietic transplant: rash, diarrhea, jaundice/liver injury. Hyperacute rejection: minutes, preformed antibodies/thrombosis. Acute: days-months, T cells ± antibodies. Chronic: fibrosis/vascular narrowing.",
+    table(["Process","Attacker","Targets"], [["Rejection","Recipient immune cells","Transplanted graft"],["GVHD","Donor T cells","Recipient skin, GI, liver"],["Graft-versus-leukemia","Donor immune cells","Residual malignant cells"]]),
+    "MHC I is on all nucleated cells for CD8; MHC II is on professional APCs for CD4. Superantigens cross-link MHC II and TCR outside peptide groove → massive cytokine release.",
+    "A solid-organ graft usually does not contain enough immunocompetent cells to cause classic GVHD; marrow transplant does.",
+    "Rejection: host hits graft. GVHD: graft hits host.", "MHC · CD8 killing · Immunosuppressants"),
+
+  C("hbv-serology", "Microbiology", "Hepatitis B serology", "high", ["micro","diagram","common"],
+    "HBsAg means current infection; anti-HBs means immunity; anti-HBc means prior/ongoing natural exposure and is absent after vaccination alone.",
+    "IgM anti-HBc marks acute infection/window; IgG anti-HBc persists after natural infection. HBeAg and HBV DNA reflect higher replication/infectivity.",
+    table(["State","HBsAg","Anti-HBs","Anti-HBc"], [["Acute","+","−","IgM +"],["Window","−","−","IgM +"],["Chronic","+","−","IgG +"],["Recovered","−","+","IgG +"],["Vaccinated","−","+","−"]]),
+    "HBV is a partially double-stranded DNA virus that replicates through an RNA intermediate using reverse transcriptase.",
+    "The window is not truly marker-free: IgM anti-HBc is positive.",
+    "Core antibody means the person met the real virus.", "Hepatitis · Viral genetics · Cryoglobulinemia"),
+
+  C("ibd-celiac-diverticular", "GI & Nutrition", "Crohn vs UC vs celiac vs diverticular disease", "critical", ["report","common"],
+    "Crohn is transmural/skip anywhere mouth-to-anus; UC is continuous mucosal disease starting at rectum; celiac is immune villous atrophy; diverticulosis is acquired mucosal outpouching.",
+    "Crohn: fistula, stricture, creeping fat, noncaseating granuloma, B12/bile salt loss. UC: bloody diarrhea, toxic megacolon, PSC, colon cancer. Celiac: dermatitis herpetiformis, iron deficiency, anti-tTG IgA.",
+    table(["Feature","Crohn","UC","Celiac"], [["Location","Terminal ileum common; skip","Colon, rectum; continuous","Proximal small bowel"],["Depth","Transmural","Mucosa/submucosa","Villous mucosa"],["Smoking","Worsens","Often protective association","No defining link"],["Cancer","Colon if colonic","Colon risk with duration/extent","Enteropathy T-cell lymphoma"]]),
+    "Diverticulosis causes painless bleeding; diverticulitis causes LLQ pain/fever. Celiac D-xylose is low because mucosa is diseased; pancreatic insufficiency leaves it normal.",
+    "p-ANCA/ASCA are associations, not definitive tests. Granulomas are helpful in Crohn but often absent.",
+    "Crohn crawls through the wall; UC stays superficial and continuous.", "Malabsorption · PSC/PBC · Kidney stones"),
+
+  C("liver-biliary", "GI & Nutrition", "Liver and biliary patterns: PBC, NAFLD, and Murphy sign", "critical", ["report","common"],
+    "Cholestatic disease raises alkaline phosphatase more than AST/ALT. PBC is autoimmune destruction of intrahepatic bile ducts with antimitochondrial antibodies.",
+    "PBC: middle-aged woman, pruritus, fatigue, xanthelasma; treat ursodiol. Acute cholecystitis: RUQ pain/fever, inspiratory arrest with palpation (Murphy), gallbladder wall thickening.",
+    "NAFLD links insulin resistance to steatosis → steatohepatitis/fibrosis. Mallory-Denk bodies are damaged keratin aggregates seen in alcoholic hepatitis and NASH, not exclusive to alcohol.",
+    table(["Disease","Duct level","Association"], [["PBC","Intrahepatic small ducts","AMA, other autoimmune disease"],["PSC","Intra/extrahepatic","UC, p-ANCA; beading"],["Choledocholithiasis","Common bile duct","Jaundice/pancreatitis"],["Cholangitis","Infected obstruction","Fever + RUQ pain + jaundice"]]),
+    "A positive Murphy sign supports cholecystitis, but ultrasound is first-line; HIDA helps when ultrasound is equivocal.",
+    "PBC is petite ducts in women; PSC is sclerosing ducts with UC.", "Autoantibodies · Gallstones · IBD"),
+
+  C("gi-anatomy", "GI & Nutrition", "GI/liver anatomy and foregut–midgut–hindgut", "critical", ["report","diagram","common"],
+    "Gut divisions predict arterial supply, pain referral, and rotation. Portal blood reaches liver through portal vein; hepatic arteries bring oxygenated blood; hepatic veins drain to IVC.",
+    "Foregut → celiac, epigastric pain. Midgut → SMA, periumbilical. Hindgut → IMA, suprapubic/LLQ. Portal triad: bile duct, hepatic artery, portal vein.",
+    table(["Division","Extent","Artery","Pain"], [["Foregut","Esophagus → proximal duodenum + liver/pancreas/spleen","Celiac","Epigastric"],["Midgut","Distal duodenum → proximal 2/3 transverse colon","SMA","Periumbilical"],["Hindgut","Distal 1/3 transverse → upper anal canal","IMA","Suprapubic"]]),
+    "Midgut rotates 270° counterclockwise around SMA. Pringle maneuver compresses hepatoduodenal ligament triad; persistent bleeding suggests hepatic veins/IVC.",
+    "The spleen is a foregut derivative supplied by celiac but drains to portal system via splenic vein; it is not part of the portal triad.",
+    "Celiac-SMA-IMA maps epigastric-bellybutton-low belly.", "Embryology · Liver disease · Mesenteric ischemia"),
+
+  C("cf-malabsorption", "GI & Nutrition", "Cystic fibrosis, fat malabsorption, and D-xylose", "high", ["report","common"],
+    "CFTR dysfunction causes dehydrated secretions: recurrent lung infections, pancreatic insufficiency/fat malabsorption, meconium ileus, and male infertility.",
+    "Steatorrhea + fat-soluble vitamin deficiency; give pancreatic enzymes and vitamins. D-xylose is absorbed without pancreatic enzymes: low in mucosal disease, normal in pancreatic insufficiency.",
+    table(["Cause","D-xylose","Typical clue"], [["Celiac / damaged mucosa","Low blood/urine","Villous atrophy"],["Pancreatic insufficiency / CF","Normal","Low fecal elastase"],["Bacterial overgrowth","Low","Improves after antibiotics"]]),
+    "CFTR is a cAMP-regulated chloride channel. Sweat ducts fail to reabsorb chloride/sodium, while airway secretions become dehydrated.",
+    "A normal D-xylose test does not mean fat absorption is normal; it points away from mucosal failure.",
+    "D-xylose bypasses the pancreas.", "Vitamins · Bronchiectasis · Kidney stones"),
+
+  C("pancreatitis", "GI & Nutrition", "Acute pancreatitis, saponification, and CA 19-9", "high", ["report","common"],
+    "Acute pancreatitis requires 2 of 3: typical epigastric pain, lipase/amylase ≥3× normal, or compatible imaging. Lipase is more specific.",
+    "Fat necrosis releases fatty acids that bind calcium → chalky saponification and hypocalcemia. Common causes include gallstones, alcohol, high TG, drugs, ERCP.",
+    "Pancreatic enzymes activate prematurely → autodigestion, inflammation, capillary leak. Severe disease can cause shock, ARDS, renal failure, DIC.",
+    "Pancreatic adenocarcinoma: painless jaundice if head, migratory thrombophlebitis, weight loss. CA 19-9 can monitor but is not a screening test.",
+    "Do not diagnose severity from enzyme height; lipase magnitude does not track tissue destruction.",
+    "Fat gets digested, binds calcium, and turns chalky.", "Gallstones · Lipid drugs · Tumor markers"),
+
+  C("vitamins-rickets", "GI & Nutrition", "Vitamins and rickets: deficiency signatures", "critical", ["report","common"],
+    "Rickets/osteomalacia is defective mineralization, commonly from vitamin D deficiency: Ca/PO4 low-normal, PTH high, alkaline phosphatase high.",
+    "A: night blindness/dry eyes. D: bone/mineral. E: hemolysis/neuropathy. K: bleeding, PT rises first. B1: Wernicke/beriberi. B3: pellagra. B6: neuropathy/sideroblastic. B9/B12: megaloblastic; B12 adds neuro.",
+    table(["Deficiency","Clue","Toxicity pearl"], [["A","Night blindness, Bitot spots","Teratogenic, pseudotumor cerebri"],["D","Rickets/osteomalacia","Hypercalcemia"],["E","Hemolysis, ataxia","Bleeding tendency"],["K","Bleeding, PT ↑","Warfarin reversal"],["B1","Confusion, ataxia, eyes","Give before glucose"],["B12","Neuro + megaloblastic","Methylmalonic acid ↑"]]),
+    "Vitamin D raises intestinal Ca/PO4 absorption. PTH raises calcium but wastes phosphate; chronic secondary hyperparathyroidism worsens mineral loss.",
+    "Both folate and B12 raise homocysteine; only B12 raises methylmalonic acid and causes neurologic deficits.",
+    "D mineralizes; K coagulates; E protects membranes.", "Malabsorption · Nutrition · Bone metabolism"),
+
+  C("brachial-plexus", "Neuro & MSK", "Brachial plexus and classic injuries", "critical", ["report","diagram","common"],
+    "Roots C5–T1 → trunks → divisions → cords → terminal branches. Use movement loss and sensory patch to localize.",
+    "Erb C5-6: waiter's tip, birth/traction. Klumpke C8-T1: claw hand, possible Horner. Long thoracic: winged scapula. Radial: wrist drop. Median: thenar/recurrent and carpal tunnel. Ulnar: interossei/claw.",
+    flow("C5-6 → upper trunk → musculocutaneous/axillary bias<br>C7 → middle trunk → radial contributions<br>C8-T1 → lower trunk → median/ulnar bias<br>Cords named around axillary artery: lateral, posterior, medial"),
+    "Axillary nerve injury at surgical neck → deltoid weakness and lateral shoulder numbness. Radial injury at humeral shaft → wrist drop with triceps often spared.",
+    "Ulnar claw is more pronounced with distal lesion; a proximal lesion also weakens FDP, reducing clawing (ulnar paradox).",
+    "Roots make trunks, trunks split, cords hug the artery.", "Fractures · Peripheral nerves · Thoracic outlet"),
+
+  C("lower-limb-nerves", "Neuro & MSK", "Lower-limb fractures, foot drop, and sural sensation", "critical", ["report","common"],
+    "Common fibular nerve injury at fibular neck causes foot drop (loss dorsiflexion/eversion); deep fibular sensory loss is first dorsal web space. Sural nerve is sensory to posterolateral leg/lateral foot.",
+    "Posterior hip dislocation → sciatic. Fibular neck fracture → common fibular. Medial malleolus/tarsal tunnel → tibial. Pelvic surgery → obturator. Femoral neck/pelvis → femoral possible.",
+    table(["Nerve","Motor","Sensory patch"], [["Deep fibular","Dorsiflex / toe extend","First web space"],["Superficial fibular","Evert","Dorsum of foot"],["Tibial","Plantarflex / toe flex","Sole"],["Sural","None","Lateral foot"],["Femoral","Knee extend","Anterior thigh + medial leg"]]),
+    "L5 radiculopathy can also cause foot drop but may weaken inversion (tibialis posterior); isolated common fibular injury usually preserves inversion.",
+    "Foot drop is not the deep fibular nerve alone if eversion is also weak; common fibular is the parent lesion.",
+    "First web = deep fibular; lateral foot = sural.", "Brachial plexus · Radiculopathy · Fractures"),
+
+  C("spinal-cord", "Neuro & MSK", "Spinal cord tracts and lesion patterns", "critical", ["report","diagram","common"],
+    "Dorsal columns ascend ipsilaterally and cross in medulla; corticospinal crosses in medulla; spinothalamic crosses within 1–2 spinal levels.",
+    "Brown-Séquard: ipsilateral weakness/vibration loss below + contralateral pain/temp loss starting 1–2 levels below. Central cord/syrinx: bilateral suspended pain/temp loss.",
+    table(["Tract","Carries","Cord lesion"], [["Dorsal column","Vibration, proprioception, fine touch","Ipsilateral loss"],["Lateral corticospinal","Voluntary motor","Ipsilateral UMN below"],["Spinothalamic","Pain, temperature","Contralateral loss after crossing"]]),
+    "Anterior spinal artery syndrome spares dorsal columns; subacute combined degeneration (B12) hits dorsal columns and corticospinal tracts.",
+    "LMN signs occur at the lesion level from anterior horn/root injury even when UMN signs appear below.",
+    "Pain crosses early; position crosses in the medulla.", "B12 · Neuroanatomy · Trauma"),
+
+  C("stroke-localization", "Neuro & MSK", "Stroke vascular territories", "critical", ["report","diagram","common"],
+    "ACA affects leg; MCA affects face/arm and language/neglect; PCA affects vision. Brainstem crossed findings combine ipsilateral cranial nerve with contralateral body deficits.",
+    "Dominant MCA → aphasia; nondominant → neglect. Lenticulostriate lacunes → pure motor/internal capsule. PCA → contralateral homonymous hemianopia, often macular sparing.",
+    table(["Artery","Territory","Classic deficit"], [["ACA","Medial frontal/parietal","Contralateral leg; abulia, incontinence"],["MCA","Lateral hemisphere","Face/arm; aphasia or neglect"],["PCA","Occipital/inferomedial temporal","Visual field loss"],["PICA","Lateral medulla","Dysphagia, hoarse, ipsi face/contra body pain"],["AICA","Lateral pons","Facial paralysis, hearing, lacrimation"]]),
+    "The cortical homunculus places leg medial and face/arm lateral. Internal capsule lesions create dense pure motor deficits.",
+    "Aphasia is dominant cortex, not dysarthria. Visual neglect is usually nondominant parietal cortex.",
+    "ACA ankle; MCA mouth/hand; PCA picture.", "Cranial nerves · Brainstem · AV blocks"),
+
+  C("cranial-nerves", "Neuro & MSK", "Cranial nerves and the brainstem rule of 4", "critical", ["report","diagram","common"],
+    "Localize cranial-nerve palsies by nucleus level and neighboring long tracts. Midbrain has III/IV; pons V–VIII; medulla IX–XII.",
+    "CN III palsy: down/out ± blown pupil. VI: cannot abduct. VII LMN: whole ipsilateral face; UMN: contralateral lower face. IX/X: dysphagia/hoarseness, uvula points away from lesion. XII: tongue points toward LMN lesion.",
+    flow("Rule of 4 (brainstem):<br>Midline motor: corticospinal, medial lemniscus, MLF, motor CN nuclei III/IV/VI/XII<br>Lateral sensory/autonomic: spinocerebellar, spinothalamic, trigeminal sensory, sympathetic<br>Motor nuclei dividing evenly into 12 are medial; others lateral"),
+    "PICA lateral medulla: nucleus ambiguus, Horner, ataxia, ipsi face/contra body pain. AICA lateral pons adds facial paralysis and hearing/vestibular signs.",
+    "A cortical facial lesion usually spares forehead due to bilateral innervation; a facial nucleus/nerve lesion does not.",
+    "3-4 midbrain, 5-8 pons, 9-12 medulla.", "Stroke · Pharyngeal arches · Brainstem tracts"),
+
+  C("neurodevelopment-sma", "Anatomy & Embryology", "Neurodevelopment and spinal muscular atrophy", "critical", ["report","common"],
+    "Prosencephalon divides into telencephalon (cerebral hemispheres, lateral ventricles) and diencephalon (thalamus/hypothalamus, third ventricle).",
+    "Mesencephalon stays midbrain/aqueduct. Rhombencephalon → metencephalon (pons/cerebellum, upper fourth) + myelencephalon (medulla, lower fourth). SMA1: SMN1 deletion → anterior horn loss, hypotonia, tongue fasciculations, no sensory loss.",
+    table(["Vesicle","Adult derivatives","Ventricle"], [["Telencephalon","Cortex, basal ganglia","Lateral"],["Diencephalon","Thalamus, hypothalamus, retina","Third"],["Mesencephalon","Midbrain","Aqueduct"],["Metencephalon","Pons, cerebellum","Fourth"],["Myelencephalon","Medulla","Fourth"]]),
+    "Neural tube forms CNS; neural crest forms PNS ganglia, Schwann cells, melanocytes, adrenal medulla, craniofacial structures.",
+    "SMA is lower motor neuron disease with preserved sensation/cognition; botulism/myasthenia affect transmission rather than anterior horn cells.",
+    "Telen makes the cerebrum; SMA deletes the motor neuron survival signal.", "Spinal cord · Genetics · Embryology"),
+
+  C("sarcomere", "Neuro & MSK", "Sarcomere: bands, shortening, and muscle physiology", "high", ["diagram","common"],
+    "During contraction, thin filaments slide toward M line: I band and H zone shorten; A band length stays constant.",
+    "A band = entire thick filament length. I band = thin only. H zone = thick only. Z discs bound sarcomere; M line anchors thick filaments.",
+    flow("Z |---- thin ----[ thick overlap ]---- thin ----| Z<br>I band ↓ · H zone ↓ · sarcomere ↓<br>A band ↔ · filament lengths ↔"),
+    "Skeletal muscle Ca2+ binds troponin C; smooth muscle Ca2+-calmodulin activates MLCK. Cardiac Ca-induced Ca release depends on extracellular Ca entry.",
+    "Contraction does not shorten actin or myosin filaments; it increases overlap.",
+    "I and H hide; A always stays.", "HCM · Calcium signaling · Muscle disorders"),
+
+  C("uterus-pelvis", "Anatomy & Embryology", "Uterus, pelvis, and femoral route to the heart", "critical", ["report","diagram","common"],
+    "The uterine artery crosses over the ureter near the cervix (‘water under the bridge’). Ovarian vessels travel in suspensory ligament; ovarian ligament connects ovary to uterus.",
+    "Broad ligament is a peritoneal fold; cardinal ligament supports cervix and carries uterine vessels; uterosacral supports posteriorly. Lymph: ovaries to para-aortic, uterus varies by region.",
+    flow("Femoral venous catheter → femoral vein → external iliac → common iliac → IVC → right atrium<br>Femoral arterial catheter → external iliac → common iliac → aorta → left heart/coronaries retrograde"),
+    "Femoral NAVEL lateral-to-medial: nerve, artery, vein, empty space, lymphatics. The femoral nerve lies outside the femoral sheath.",
+    "At hysterectomy, uterine artery ligation risks ureter injury; at ovarian vessel ligation, the ureter is also nearby.",
+    "Water (ureter) runs under the uterine bridge.", "Incontinence · Pregnancy · Pelvic vessels"),
+
+  C("pharyngeal-arches", "Anatomy & Embryology", "Pharyngeal arches and pouches", "critical", ["report","diagram","common"],
+    "Each arch carries a cranial nerve, cartilage, muscle group, and artery. Pouches are endodermal internal derivatives.",
+    "Arch 1 CN V2/V3 mastication; 2 CN VII facial expression/stapes; 3 CN IX stylopharyngeus; 4 CN X superior laryngeal pharyngeal/laryngeal muscles; 6 CN X recurrent laryngeal intrinsic larynx.",
+    table(["Pouch","Derivative"], [["1","Middle ear + auditory tube"],["2","Palatine tonsil epithelium"],["3","Inferior parathyroids + thymus"],["4","Superior parathyroids + ultimobranchial body/C cells"]]),
+    "Third pouch descends farther with thymus, so it becomes inferior parathyroids. DiGeorge 22q11 disrupts 3rd/4th pouches → thymic aplasia and hypocalcemia.",
+    "Recurrent laryngeal is arch 6; superior laryngeal is arch 4.",
+    "Chew 1, smile 2, stylopharyngeus 3, swallow 4, speak 6.", "Thyroid anatomy · Cranial nerves · Neural crest"),
+
+  C("tca-etc", "Biochem & Genetics", "TCA cycle and oxidative phosphorylation", "critical", ["formula","diagram","report","common"],
+    "TCA oxidizes acetyl-CoA in mitochondrial matrix to 3 NADH, 1 FADH2, and 1 GTP per turn. ETC uses electron energy to pump protons; O2 is final acceptor.",
+    "NADH enters complex I; FADH2 from succinate dehydrogenase enters complex II. Complexes I, III, IV pump H+; II does not. ATP synthase is complex V.",
+    flow("NADH → I → CoQ → III → cytochrome c → IV → O₂<br>FADH₂ → II → CoQ → III → cyt c → IV → O₂<br>H+ gradient → V (ATP synthase)"),
+    table(["Site","Inhibitor / effect"], [["I","Rotenone, amytal"],["III","Antimycin A"],["IV","Cyanide, CO, azide"],["V","Oligomycin"],["Uncouple","DNP, high-dose salicylate, thermogenin: heat ↑, ATP ↓"]]),
+    "Uncouplers increase oxygen consumption and heat while lowering ATP; ETC inhibitors lower oxygen consumption.",
+    "One-three-four pump; two is only a doorway.", "Cyanide · TCA · Mitochondrial disease"),
+
+  C("heme-synthesis", "Biochem & Genetics", "Heme synthesis and porphyria/lead blocks", "high", ["diagram","report","common"],
+    "First and last heme steps are mitochondrial; middle steps cytosolic. ALA synthase is rate-limiting and requires B6.",
+    "Lead inhibits ALA dehydratase and ferrochelatase → abdominal pain, neuropathy, microcytic anemia, basophilic stippling, elevated zinc protoporphyrin.",
+    flow("Mito: glycine + succinyl-CoA --ALA synthase/B6→ ALA<br>Cytosol: ALA --ALA dehydratase→ porphobilinogen → ...<br>Mito: protoporphyrin --ferrochelatase + Fe→ heme"),
+    "Acute intermittent porphyria: porphobilinogen deaminase deficiency → abdominal pain, neuropathy, psychiatric symptoms, dark urine, no photosensitivity; treat hemin + glucose.",
+    "B6 deficiency (isoniazid) impairs ALA synthase and can cause sideroblastic anemia; lead blocks two later enzymes.",
+    "Lead blocks dehydratase and ferrochelatase.", "Anemia · Heavy metals · Vitamins"),
+
+  C("urea-cycle", "Biochem & Genetics", "Urea cycle and hyperammonemia", "critical", ["diagram","report","common"],
+    "The urea cycle detoxifies ammonia in liver; first two steps are mitochondrial. OTC deficiency is X-linked and raises orotic acid.",
+    "Hyperammonemia → vomiting, lethargy, cerebral edema, respiratory alkalosis. OTC: low BUN, high glutamine, high urine orotic acid, no megaloblastic anemia.",
+    flow("NH₃ + CO₂ --CPS I (+N-acetylglutamate)→ carbamoyl phosphate<br>+ ornithine --OTC→ citrulline → argininosuccinate → arginine → urea + ornithine"),
+    "OTC deficiency shunts carbamoyl phosphate to pyrimidine synthesis → orotic acid. UMP synthase deficiency also raises orotic acid but causes megaloblastic anemia without hyperammonemia.",
+    "CPS I deficiency has low orotic acid; OTC has high orotic acid.",
+    "OTC overflows to orotic acid.", "Genetics · Liver failure · Pyrimidines"),
+
+  C("alcohol-metabolism", "Biochem & Genetics", "Alcohol metabolism and the NADH trap", "high", ["diagram","common"],
+    "Alcohol dehydrogenase converts ethanol → acetaldehyde; aldehyde dehydrogenase converts acetaldehyde → acetate. Both produce NADH.",
+    "High NADH drives pyruvate→lactate, oxaloacetate→malate, and DHAP→glycerol-3-P → lactic acidosis, fasting hypoglycemia, fatty liver.",
+    flow("Ethanol --alcohol DH/NAD+→ acetaldehyde --aldehyde DH/NAD+→ acetate<br>NADH/NAD+ ↑ → gluconeogenesis ↓ + TG synthesis ↑"),
+    "Fomepizole inhibits alcohol dehydrogenase for methanol/ethylene glycol. Disulfiram inhibits aldehyde dehydrogenase → acetaldehyde symptoms.",
+    "Acute alcohol raises NADH; chronic use also induces CYP2E1, increasing acetaminophen toxic metabolite risk, especially with fasting.",
+    "Alcohol makes NADH high: lactate, low glucose, fatty liver.", "Nutrition · Toxidromes · Liver disease"),
+
+  C("genetics-patterns", "Biochem & Genetics", "Genetics: inheritance, trinucleotide repeats, and transport defects", "critical", ["report","common"],
+    "Identify pedigree pattern, penetrance, anticipation, imprinting, and the molecular defect category (enzyme, receptor, channel, structural protein, transport).",
+    "AD: vertical/male-to-male possible. X-linked: no male-to-male. Mitochondrial: affected mother transmits to all. Anticipation worsens with repeat expansion.",
+    table(["Repeat","Disease","Clue"], [["CAG","Huntington, spinocerebellar ataxias","Polyglutamine; paternal anticipation in Huntington"],["CGG","Fragile X","Methylation; maternal expansion"],["CTG","Myotonic dystrophy","Myotonia, cataracts, frontal balding"],["GAA","Friedreich ataxia","Frataxin, cardiomyopathy"],["GCG","Oculopharyngeal dystrophy","Ptosis/dysphagia"]]),
+    "CF is a chloride-channel trafficking/function defect; familial hypercholesterolemia is LDL receptor pathway; Marfan is fibrillin structural protein; most inborn metabolic disorders are enzymes.",
+    "A new dominant cancer syndrome may be a proto-oncogene (RET) or tumor suppressor (APC); inheritance alone does not tell mechanism.",
+    "No father-to-son means think X-linked; only mothers transmit mitochondria.", "Cancer genes · ADPKD · NF1/NF2"),
+
+  C("nf1-nf2", "Biochem & Genetics", "NF1 vs NF2", "high", ["report","common"],
+    "NF1 is neurofibromin/RAS tumor suppressor on chromosome 17; NF2 is merlin tumor suppressor on chromosome 22.",
+    "NF1: café-au-lait, axillary freckling, neurofibromas, Lisch nodules, optic glioma, pheochromocytoma. NF2: bilateral vestibular schwannomas, meningiomas, ependymomas, cataracts.",
+    table(["","NF1","NF2"], [["Chromosome","17","22"],["Protein","Neurofibromin","Merlin"],["Hallmark","Neurofibromas + pigment","Bilateral vestibular schwannomas"],["Eye","Lisch nodules/optic glioma","Juvenile cataracts"]]),
+    "Both are autosomal dominant tumor-suppressor syndromes with variable expression and second-hit tumor formation.",
+    "A vestibular schwannoma causes hearing/balance symptoms; bilateral disease strongly suggests NF2.",
+    "One has spots and neurofibromas; two has two acoustic tumors.", "Tumor suppressors · Cranial nerves · Pheochromocytoma"),
+
+  C("behavioral-patterns", "Behavior & Ethics", "Mood, somatic symptoms, and substance-use patterns", "critical", ["report","common"],
+    "Distinguish symptom pattern, duration, impairment, and intent. Somatic symptom disorders are not consciously produced; factitious and malingering are.",
+    "Major depression ≥2 weeks with depressed mood/anhedonia plus SIGECAPS. Mania ≥1 week or hospitalization; hypomania ≥4 days without marked impairment. Somatic symptom disorder = excessive response to symptoms; illness anxiety = fear with minimal symptoms.",
+    table(["Condition","Intentional?","Motivation"], [["Somatic symptom","No","Distress around real symptoms"],["Illness anxiety","No","Fear of disease"],["Conversion","No","Neurologic symptom incompatible with disease"],["Factitious","Yes","Sick role; no external gain"],["Malingering","Yes","External gain"]]),
+    "Alcohol withdrawal: tremor/autonomic symptoms hours; seizures 12–48 h; delirium tremens 48–96 h. Benzodiazepines are first-line for severe withdrawal.",
+    "Do not equate normal tests with malingering; intent is the distinction and is hard to prove.",
+    "Factitious wants the role; malingering wants a reward.", "SSRIs · Toxidromes · Patient communication"),
+
+  C("communication-ethics", "Behavior & Ethics", "Patient communication, interpreters, and decisions", "critical", ["report","common"],
+    "Start with open-ended listening, acknowledge emotion, ask permission before information, then use plain language and teach-back. Capacity is decision-specific and can fluctuate.",
+    "Use a trained medical interpreter, address the patient directly, and use short segments. A capable adult may refuse treatment. Surrogates use substituted judgment, then best interest.",
+    table(["Situation","Best next move"], [["Emotion/anger","Name and validate before facts"],["Nonadherence","Ask barriers nonjudgmentally"],["Limited English","Professional interpreter"],["Bad news","Warning shot, small chunks, pause"],["No capacity","Advance directive → proxy → surrogate hierarchy"]]),
+    "Capacity requires communicating a choice, understanding, appreciation, and reasoning. Competence is a legal determination.",
+    "Family should not routinely interpret. Do not lead with persuasion before understanding the patient's goals/barriers.",
+    "Listen, name emotion, ask, explain, teach back.", "Research ethics · Mood disorders · Shared decisions"),
+
+  C("left-shift", "Heme & Onc", "Left shift, reactive lymphocytes, and quick smear language", "high", ["micro","common"],
+    "A left shift means increased immature neutrophil forms (bands and earlier granulocytes), usually from acute infection/inflammation or marrow stress.",
+    "Toxic granulation/Döhle bodies support reactive neutrophilia. Reactive/atypical lymphocytes in EBV are activated CD8 T cells responding to infected B cells.",
+    "Leukemoid reaction has high LAP and mature/reactive cells; CML has low LAP, basophilia, and BCR-ABL t(9;22).",
+    "Atypical lymphocytes are not the EBV-infected B cells; they are the responding cytotoxic T cells.",
+    "The word left refers to earlier cells on the maturation timeline, not a physical side of the smear.",
+    "Bands march left; EBV makes CD8 cells look big.", "Cytokines · CML · EBV"),
+
+  C("antimicrobials", "Pharmacology", "Antibiotic and antifungal mechanism map", "high", ["drug","micro","common"],
+    "Sort antibiotics by target: wall, 30S, 50S, DNA/RNA, folate, or membrane. Antifungals exploit ergosterol or fungal cell-wall glucan.",
+    "β-lactams inhibit PBPs/transpeptidation. Vancomycin binds D-Ala-D-Ala. Aminoglycosides cause 30S misreading; tetracyclines block tRNA at 30S. Macrolides/clinda block 50S translocation; linezolid blocks initiation.",
+    table(["Target","Drug groups","Signature toxicity"], [["Cell wall","β-lactams, vanco","Allergy; vanco kidney/red man"],["30S","Aminoglycosides, tetracyclines","Oto/nephro; teeth/photosensitivity"],["50S","Macrolide, clinda, linezolid","QT; C difficile; serotonin/marrow"],["DNA/RNA","Fluoroquinolone, metronidazole, rifampin","Tendon/QT; disulfiram; orange/CYP"],["Ergosterol","Amphotericin, azoles","Nephro/K-Mg loss; CYP/liver"],["β-glucan wall","Echinocandins","Liver/histamine"]]),
+    "Amphotericin binds ergosterol and forms pores; azoles inhibit 14α-demethylase; terbinafine inhibits squalene epoxidase; echinocandins inhibit β-1,3-glucan synthesis.",
+    "Aminoglycosides require oxygen-dependent uptake, so they do not work against anaerobes. Daptomycin cannot treat pneumonia because surfactant inactivates it.",
+    "Walls, ribosomes, genes, membranes—name the target first.", "Bacteria map · Fungi · Drug toxicities"),
+
+  C("pressure-volume", "Cardio & Pulm", "Pressure-volume loops and contractility", "critical", ["formula","diagram","report","common"],
+    "Width is stroke volume; rightmost point is EDV; leftmost is ESV. Contractility changes ESV; preload changes EDV; afterload changes the pressure needed to eject.",
+    "Preload ↑ → EDV and SV ↑. Afterload ↑ → ESV ↑ and SV ↓. Contractility ↑ → ESV ↓ and SV/EF ↑. Compliance ↓ raises diastolic pressure at a given volume.",
+    table(["Change","EDV","ESV","SV"], [["Preload ↑","↑","↔","↑"],["Afterload ↑","↔","↑","↓"],["Contractility ↑","↔","↓","↑"],["Compliance ↓","Often ↓","Variable","↓"]]),
+    "AS raises LV systolic pressure; AR removes isovolumetric relaxation and expands volume; MR removes true isovolumetric contraction/relaxation with regurgitant volume.",
+    "Ejection fraction can be preserved in HFpEF despite low filling and low stroke volume.",
+    "Preload fills right; afterload leaves more behind; contractility empties left.", "Murmurs · HCM · Shock"),
+
+  C("cell-injury", "Heme & Onc", "Pathology: cell injury, necrosis, and calcification", "critical", ["report","common"],
+    "Reversible injury causes cell swelling/fatty change; irreversible injury follows membrane failure, severe mitochondrial dysfunction, and nuclear breakdown.",
+    "Coagulative necrosis: ischemia in solid organs except brain. Liquefactive: brain infarct/abscess. Caseous: TB/fungi. Fat: pancreatitis/trauma. Fibrinoid: immune vascular injury. Gangrene is a clinical pattern.",
+    table(["Nuclear change","Meaning"], [["Pyknosis","Shrink/darken"],["Karyorrhexis","Fragment"],["Karyolysis","Fade/dissolve"]]),
+    "Dystrophic calcification occurs in damaged tissue with normal serum Ca (atheroma, old valves); metastatic calcification occurs in normal tissue with hypercalcemia/phosphatemia.",
+    "Apoptosis is programmed, membrane-contained, and usually noninflammatory; necrosis spills contents and inflames.",
+    "Solid infarct coagulates; brain liquefies; calcium in dead tissue is dystrophic.", "Pancreatitis · Granulomas · Ischemia"),
+
+  C("pathology-patterns", "Heme & Onc", "Pathology image words: amyloid, granulomas, and inclusions", "high", ["report","common"],
+    "Translate image language into mechanism: extracellular amorphous eosinophilic material suggests amyloid; epithelioid histiocytes/giant cells suggest granuloma; inclusions localize accumulated material.",
+    "Amyloid: Congo red with apple-green birefringence, β-pleated sheet. Councilman bodies: apoptotic hepatocytes. Mallory-Denk: keratin in alcoholic/NASH liver. Psammoma bodies: laminated calcifications.",
+    table(["Pattern","Association"], [["Caseating granuloma","TB, systemic fungi"],["Noncaseating granuloma","Sarcoid, Crohn, beryllium"],["Psammoma body","Papillary thyroid/serous ovary/meningioma/mesothelioma"],["Reed-Sternberg","Hodgkin lymphoma"],["Auer rod","Myeloid blast / APL"]]),
+    "Fatty change is triglyceride accumulation, classically liver/heart. Hypertrophy increases cell size; hyperplasia increases cell number; metaplasia is reversible lineage adaptation.",
+    "A descriptive pathology phrase is evidence, not the entire diagnosis—pair it with age, organ, and clinical behavior.",
+    "Name material, location, stain, then disease.", "Cell injury · Liver disease · Heme neoplasms"),
+];
+
+const filterDefinitions = [
+  { id: "critical", label: "Critical / Review First" },
+  { id: "report", label: "Weakness From My Reports" },
+  { id: "common", label: "Common NBME Pattern" },
+  { id: "formula", label: "Formula / Diagram" },
+  { id: "drug", label: "Drug" },
+  { id: "micro", label: "Micro / Immunology" },
+  { id: "again", label: "Review again" },
+  { id: "confusing", label: "Still confusing" },
+];
+
+const badgeLabels = {
+  report: "From reports", common: "NBME pattern", formula: "Formula", diagram: "Diagram",
+  drug: "Drug", micro: "Micro / immune", critical: "Review first", high: "High yield"
+};
+
+const state = {
+  search: "",
+  filters: new Set(),
+  system: "all",
+  progress: loadProgress(),
+  visible: [...cards],
+  focusedIndex: -1,
+  rapidIndex: 0,
+};
+
+const el = {
+  grid: document.querySelector("#cardGrid"),
+  nav: document.querySelector("#topicNav"),
+  search: document.querySelector("#searchInput"),
+  filterRow: document.querySelector("#filterRow"),
+  count: document.querySelector("#resultCount"),
+  empty: document.querySelector("#emptyState"),
+  known: document.querySelector("#knownCount"),
+  progressFill: document.querySelector("#progressFill"),
+  rapidDialog: document.querySelector("#rapidDialog"),
+  rapidContent: document.querySelector("#rapidContent"),
+  rapidCounter: document.querySelector("#rapidCounter"),
+  rapidStatus: document.querySelector("#rapidStatus"),
+  systemSelect: null,
+};
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem("nbme-rapid-review-progress") || "{}"); }
+  catch { return {}; }
+}
+
+function saveProgress() {
+  try { localStorage.setItem("nbme-rapid-review-progress", JSON.stringify(state.progress)); }
+  catch { /* The app still works if local storage is unavailable. */ }
+}
+
+function plainText(html = "") {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  return (tmp.textContent || "").toLowerCase();
+}
+
+function cardSearchText(card) {
+  return [card.title, card.system, card.core, card.clues, card.mechanism, card.comparison, card.trap, card.hook, card.related, ...card.tags]
+    .map(plainText).join(" ");
+}
+
+function cardMatches(card) {
+  const query = state.search.trim().toLowerCase();
+  if (query && !cardSearchText(card).includes(query)) return false;
+  if (state.system !== "all" && card.system !== state.system) return false;
+
+  for (const filter of state.filters) {
+    if (filter === "critical" && card.priority !== "critical") return false;
+    else if (filter === "formula" && !card.tags.some(t => t === "formula" || t === "diagram")) return false;
+    else if (filter === "again" && state.progress[card.id] !== "again") return false;
+    else if (filter === "confusing" && state.progress[card.id] !== "confusing") return false;
+    else if (!["critical", "formula", "again", "confusing"].includes(filter) && !card.tags.includes(filter)) return false;
+  }
+  return true;
+}
+
+function priorityBadge(card) {
+  const cls = card.priority === "critical" ? "badge-critical" : "";
+  return `<span class="badge ${cls}">${badgeLabels[card.priority]}</span>`;
+}
+
+function tagBadges(card) {
+  return card.tags.slice(0, 3).map(tag => {
+    const cssTag = tag === "diagram" ? "formula" : tag;
+    return `<span class="badge badge-${cssTag}">${badgeLabels[tag] || tag}</span>`;
+  }).join("");
+}
+
+function statusButtons(card, compact = false) {
+  const current = state.progress[card.id] || "";
+  const buttons = [
+    ["know", compact ? "Know" : "Know it"],
+    ["again", compact ? "Again" : "Review again"],
+    ["confusing", compact ? "Confusing" : "Still confusing"]
+  ];
+  return buttons.map(([value, label]) => `<button type="button" class="status-button ${current === value ? "selected" : ""}" data-card-id="${card.id}" data-status="${value}" aria-pressed="${current === value}">${label}</button>`).join("");
+}
+
+function cardSections(card) {
+  return `<div class="card-sections">
+    <div class="fact fact-wide"><span class="fact-label">Core rule</span><p><strong>${card.core}</strong></p></div>
+    <div class="fact"><span class="fact-label">NBME stem clues</span><p>${card.clues}</p></div>
+    <div class="fact"><span class="fact-label">Key mechanism</span>${card.mechanism}</div>
+    <div class="fact fact-wide"><span class="fact-label">Most important comparison</span>${card.comparison}</div>
+    <div class="fact"><span class="fact-label">Common trap</span><div class="trap">${card.trap}</div></div>
+    <div class="fact"><span class="fact-label">Memory hook</span><div class="hook">${card.hook}</div></div>
+    <div class="fact fact-wide"><span class="fact-label">Closely related</span><p class="related">${card.related}</p></div>
+  </div>`;
+}
+
+function cardHTML(card, index) {
+  return `<details class="topic-card" id="${card.id}" data-priority="${card.priority}" data-visible-index="${index}">
+    <summary>
+      <div class="card-topline">
+        <div>
+          <span class="card-code">${card.system}</span>
+          <h2 class="card-title">${card.title}</h2>
+          <p class="card-core-preview">${card.core}</p>
+        </div>
+        <span class="summary-icon" aria-hidden="true">+</span>
+      </div>
+      <div class="badge-row">${priorityBadge(card)}${tagBadges(card)}</div>
+    </summary>
+    <div class="card-body">
+      ${cardSections(card)}
+      <div class="status-bar"><span>Your review status</span>${statusButtons(card)}</div>
+    </div>
+  </details>`;
+}
+
+function render() {
+  state.visible = cards.filter(cardMatches);
+  state.focusedIndex = -1;
+  el.grid.innerHTML = state.visible.map(cardHTML).join("");
+  el.count.textContent = `${state.visible.length} of ${cards.length} cards shown`;
+  el.empty.hidden = state.visible.length > 0;
+  el.grid.hidden = state.visible.length === 0;
+  renderProgress();
+  bindStatusButtons(el.grid);
+}
+
+function renderProgress() {
+  const knownCount = cards.filter(card => state.progress[card.id] === "know").length;
+  el.known.textContent = `${knownCount}/${cards.length}`;
+  el.progressFill.style.width = `${Math.round((knownCount / cards.length) * 100)}%`;
+}
+
+function bindStatusButtons(root) {
+  root.querySelectorAll(".status-button").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      setStatus(button.dataset.cardId, button.dataset.status);
+    });
+  });
+}
+
+function setStatus(cardId, status) {
+  state.progress[cardId] = state.progress[cardId] === status ? "" : status;
+  saveProgress();
+  renderProgress();
+
+  document.querySelectorAll(`.status-button[data-card-id="${cardId}"]`).forEach(button => {
+    const selected = state.progress[cardId] === button.dataset.status;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  if (state.filters.has("again") || state.filters.has("confusing")) render();
+  if (el.rapidDialog.open) renderRapid();
+}
+
+function setupFilters() {
+  el.filterRow.innerHTML = filterDefinitions.map(filter => `<button type="button" class="filter-chip" data-filter="${filter.id}" aria-pressed="false">${filter.label}</button>`).join("");
+  const systems = [...new Set(cards.map(card => card.system))];
+  const select = document.createElement("select");
+  select.className = "filter-chip system-select";
+  select.setAttribute("aria-label", "Filter by system");
+  select.innerHTML = `<option value="all">System: All</option>${systems.map(system => `<option value="${system}">${system}</option>`).join("")}`;
+  el.filterRow.append(select);
+  el.systemSelect = select;
+
+  el.filterRow.querySelectorAll("button[data-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      state.filters.has(filter) ? state.filters.delete(filter) : state.filters.add(filter);
+      button.classList.toggle("active", state.filters.has(filter));
+      button.setAttribute("aria-pressed", String(state.filters.has(filter)));
+      render();
+    });
+  });
+  select.addEventListener("change", () => { state.system = select.value; render(); });
+}
+
+function setupNavigation() {
+  const groups = [...new Set(cards.map(card => card.system))];
+  el.nav.innerHTML = `<h2 class="nav-heading">Topic index</h2><div class="nav-groups">${groups.map((group, groupIndex) => {
+    const items = cards.filter(card => card.system === group);
+    return `<details class="nav-group" ${groupIndex < 2 ? "open" : ""}><summary>${group}<span class="nav-count">${items.length}</span></summary><ul>${items.map(card => `<li><a href="#${card.id}" data-card-link="${card.id}">${card.title}</a></li>`).join("")}</ul></details>`;
+  }).join("")}</div>`;
+
+  el.nav.querySelectorAll("a[data-card-link]").forEach(link => {
+    link.addEventListener("click", event => {
+      const id = link.dataset.cardLink;
+      if (!state.visible.some(card => card.id === id)) resetView(false);
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+      if (window.innerWidth <= 760) toggleMobileNav(false);
+    });
+  });
+}
+
+function resetView(focusSearch = true) {
+  state.search = "";
+  state.filters.clear();
+  state.system = "all";
+  el.search.value = "";
+  el.filterRow.querySelectorAll("button[data-filter]").forEach(button => {
+    button.classList.remove("active");
+    button.setAttribute("aria-pressed", "false");
+  });
+  if (el.systemSelect) el.systemSelect.value = "all";
+  render();
+  if (focusSearch) el.search.focus();
+}
+
+function startRapid() {
+  if (!state.visible.length) return;
+  state.rapidIndex = 0;
+  renderRapid();
+  el.rapidDialog.showModal();
+}
+
+function renderRapid() {
+  if (!state.visible.length) { el.rapidDialog.close(); return; }
+  state.rapidIndex = (state.rapidIndex + state.visible.length) % state.visible.length;
+  const card = state.visible[state.rapidIndex];
+  el.rapidCounter.textContent = `${state.rapidIndex + 1} / ${state.visible.length}`;
+  el.rapidContent.innerHTML = `<div class="badge-row">${priorityBadge(card)}${tagBadges(card)}</div><p class="card-code">${card.system}</p><h2>${card.title}</h2>${cardSections(card)}`;
+  el.rapidStatus.innerHTML = statusButtons(card, true);
+  bindStatusButtons(el.rapidStatus);
+  document.querySelector("#rapidPrev").disabled = state.visible.length < 2;
+  document.querySelector("#rapidNext").disabled = state.visible.length < 2;
+  el.rapidContent.scrollTop = 0;
+}
+
+function moveFocus(direction) {
+  if (!state.visible.length || el.rapidDialog.open) return;
+  const cardEls = [...el.grid.querySelectorAll(".topic-card")];
+  cardEls.forEach(card => card.classList.remove("focused"));
+  state.focusedIndex = (state.focusedIndex + direction + cardEls.length) % cardEls.length;
+  const target = cardEls[state.focusedIndex];
+  target.classList.add("focused");
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function toggleMobileNav(force) {
+  const button = document.querySelector("#mobileNavToggle");
+  const open = force ?? button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(open));
+  el.nav.classList.toggle("mobile-open", open);
+}
+
+function bindGlobalEvents() {
+  let searchTimer;
+  el.search.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { state.search = el.search.value; render(); }, 40);
+  });
+  document.querySelector("#resetFilters").addEventListener("click", () => resetView());
+  document.querySelector("#emptyReset").addEventListener("click", () => resetView());
+  document.querySelector("#rapidModeButton").addEventListener("click", startRapid);
+  document.querySelector("#closeRapid").addEventListener("click", () => el.rapidDialog.close());
+  document.querySelector("#rapidPrev").addEventListener("click", () => { state.rapidIndex--; renderRapid(); });
+  document.querySelector("#rapidNext").addEventListener("click", () => { state.rapidIndex++; renderRapid(); });
+  document.querySelector("#mobileNavToggle").addEventListener("click", () => toggleMobileNav());
+  document.querySelector("#clearProgress").addEventListener("click", () => {
+    if (!Object.values(state.progress).some(Boolean)) return;
+    if (window.confirm("Clear every saved review status?")) { state.progress = {}; saveProgress(); render(); }
+  });
+
+  el.rapidDialog.addEventListener("click", event => {
+    if (event.target === el.rapidDialog) el.rapidDialog.close();
+  });
+
+  document.addEventListener("keydown", event => {
+    const typing = /input|textarea|select/i.test(document.activeElement?.tagName || "");
+    if (event.key === "/" && !typing) { event.preventDefault(); el.search.focus(); }
+    if (el.rapidDialog.open) {
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "j") { event.preventDefault(); state.rapidIndex++; renderRapid(); }
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "k") { event.preventDefault(); state.rapidIndex--; renderRapid(); }
+      return;
+    }
+    if (!typing && event.key.toLowerCase() === "j") { event.preventDefault(); moveFocus(1); }
+    if (!typing && event.key.toLowerCase() === "k") { event.preventDefault(); moveFocus(-1); }
+    if (!typing && event.key === "Enter" && state.focusedIndex >= 0) {
+      event.preventDefault();
+      const target = el.grid.querySelectorAll(".topic-card")[state.focusedIndex];
+      if (target) target.open = !target.open;
+    }
+  });
+}
+
+setupFilters();
+setupNavigation();
+bindGlobalEvents();
+render();
