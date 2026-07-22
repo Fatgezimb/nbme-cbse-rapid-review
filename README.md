@@ -20,25 +20,27 @@ No install, npm command, login, database, or internet connection is required.
 
 ## What is included
 
-- 141 condensed review cards covering every distinct item from the supplied weak-topic list and the remaining report gaps.
-- 141 original single-best-answer practice questions—one for every review card—with five choices, a keyed answer, and an explanation for every distractor.
+- 180 condensed review cards covering every distinct item from the supplied weak-topic lists, the two score reports, and the last-second CBSE checklist.
+- 180 original single-best-answer practice questions—one for every review card—with five choices, a keyed answer, and an explanation for every distractor.
 - Report-weighted “Review First” content for reproductive/endocrine, physiology, anatomy/embryology, genetics/biochemistry, pathology, GI/multisystem, and question-level miss clusters.
 - Instant full-text search across names, mechanisms, stem clues, comparisons, traps, and memory hooks.
 - Priority, report, NBME-pattern, formula/diagram, drug, micro/immunology, review-status, and system filters.
 - Collapsible cards, compact comparison tables, arrow diagrams, and rapid one-card mode.
 - Direct links between each rapid-review concept and its matching question.
-- Selected inline diagrams for calculations, curves, tracings, morphology, and visual comparisons.
-- Local review and question tracking: **Know it**, **Review again**, **Still confusing**, answered count, and correct count.
+- 42 original inline diagrams for calculations, curves, tracings, morphology, anatomy, and visual comparisons. No Anki or commercial-source images are republished.
+- Local review and question tracking: **Keep**, **Again**, **Confusing**, answered count, and correct count.
+- Optional auto-move after a rating, enabled by default and independently controlled for review cards and questions.
 
 Progress is stored only in that browser using `localStorage`. Clearing the browser's site data clears progress.
 
 ## Shortcuts
 
 - `/` focuses search.
-- `J` / `K` moves through visible cards.
+- Any arrow key moves through visible cards; `J` also moves forward.
 - `Enter` opens or closes the selected card.
-- In rapid mode, `J` / `K` or the left/right arrows change cards.
-- In Question Bank, `1`–`5` selects an answer, `Enter` checks it, and the left/right arrows change questions.
+- `K`, `A`, and `C` mark **Keep**, **Again**, or **Confusing** in both study modes. With auto-move on, the next item opens automatically.
+- In rapid mode, all arrow keys change cards.
+- In Question Bank, `1`–`5` selects an answer, `Enter` checks it, and all arrow keys change questions.
 
 ## Report basis
 
@@ -56,6 +58,10 @@ This is an exam-review aid, not clinical guidance. High-risk tables were cross-c
 - [NCBI Bookshelf: Oral Antidiabetic Medications](https://www.ncbi.nlm.nih.gov/books/NBK482386/)
 - [NCBI Bookshelf: Calcineurin Inhibitors](https://www.ncbi.nlm.nih.gov/books/NBK558995/)
 - [NCBI Bookshelf: Lysosomal Storage Disease](https://www.ncbi.nlm.nih.gov/books/NBK563270/)
+- [NCBI Bookshelf: Acute Promyelocytic Leukemia](https://www.ncbi.nlm.nih.gov/books/NBK459352/)
+- [NCBI Bookshelf: Thrombotic Thrombocytopenic Purpura](https://www.ncbi.nlm.nih.gov/books/NBK430721/)
+- [NCBI Bookshelf: Visual Pathway](https://www.ncbi.nlm.nih.gov/books/NBK553189/)
+- [CDC: Developmental Milestones](https://www.cdc.gov/ncbddd/actearly/milestones/index.html)
 - [CDC Pink Book: Meningococcal Disease](https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-14-meningococcal-disease.html)
 - [USMLE: Step 1 Formats & Questions](https://www.usmle.org/exam-resources/step-1-materials/step-1-test-question-formats)
 

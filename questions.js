@@ -719,5 +719,200 @@ const questionBank = [
   makeQuestion("contraception-teratogens",
     "A woman taking lisinopril discovers she is 8 weeks pregnant.",
     "Which fetal complication is most associated with continued exposure later in pregnancy?",
-    [["Renal failure with oligohydramnios", "ACE inhibitors disrupt the fetal renin-angiotensin system and can cause renal dysgenesis and oligohydramnios.", true], ["Ebstein anomaly", "This association is classically linked to lithium."], ["Neural-tube defect", "Valproate and folate antagonism are major neural-tube risks."], ["Nasal hypoplasia with stippled epiphyses", "This is fetal warfarin syndrome."], ["Craniofacial, cardiac, and thymic malformations", "This pattern is associated with isotretinoin."]])
+    [["Renal failure with oligohydramnios", "ACE inhibitors disrupt the fetal renin-angiotensin system and can cause renal dysgenesis and oligohydramnios.", true], ["Ebstein anomaly", "This association is classically linked to lithium."], ["Neural-tube defect", "Valproate and folate antagonism are major neural-tube risks."], ["Nasal hypoplasia with stippled epiphyses", "This is fetal warfarin syndrome."], ["Craniofacial, cardiac, and thymic malformations", "This pattern is associated with isotretinoin."]]),
+
+  makeQuestion("virus-structure-map",
+    "An RNA virus has a segmented genome, a helical nucleocapsid, and an envelope. Its replication includes an essential nuclear step.",
+    "Which virus family best fits these properties?",
+    [["Orthomyxoviridae", "Influenza viruses are enveloped, helical, segmented negative-sense RNA viruses with nuclear replication steps.", true], ["Reoviridae", "Reoviruses are segmented double-stranded RNA viruses but are naked and replicate in the cytoplasm."], ["Picornaviridae", "Picornaviruses are naked, positive-sense RNA viruses with an unsegmented genome."], ["Parvoviridae", "Parvovirus is a naked single-stranded DNA virus."], ["Poxviridae", "Poxviruses are enveloped DNA viruses that replicate in the cytoplasm, not segmented RNA viruses."]], "virus-map"),
+
+  makeQuestion("bacteria-visual-map",
+    "A blood culture shows purple spherical organisms arranged in grape-like clusters. The isolate is catalase positive.",
+    "Which next test most efficiently separates the major pathogenic organisms in this visual bucket?",
+    [["Coagulase test", "Coagulase separates S aureus from the coagulase-negative staphylococci after Gram-positive clusters and catalase positivity are established.", true], ["Optochin sensitivity", "Optochin separates alpha-hemolytic streptococci, which are catalase-negative chains or pairs."], ["Oxidase test", "Oxidase is especially useful for organisms such as Neisseria and Pseudomonas, not staphylococci."], ["Acid-fast stain", "Acid-fast staining detects mycolic-acid-rich mycobacteria, which do not appear as Gram-positive cocci in clusters."], ["Urease breath test", "This detects H pylori infection and does not distinguish staphylococcal species."]], "bacteria-map"),
+
+  makeQuestion("rbc-morphology",
+    "A patient has anemia, jaundice, splenomegaly, an increased MCHC, and numerous spherocytes. Direct antiglobulin testing is negative.",
+    "Which diagnosis is most likely?",
+    [["Hereditary spherocytosis", "Membrane-cytoskeleton loss causes DAT-negative spherocytes, splenic hemolysis, and often an increased MCHC.", true], ["Warm autoimmune hemolytic anemia", "Warm AIHA also produces spherocytes but should have a positive direct antiglobulin test."], ["G6PD deficiency", "G6PD deficiency produces bite cells and Heinz bodies after oxidative stress."], ["Thrombotic thrombocytopenic purpura", "TTP produces schistocytes with thrombocytopenia rather than isolated spherocytes."], ["Beta-thalassemia minor", "Thalassemia causes microcytosis and target cells, not this membrane-loss pattern."]], "rbc-smear"),
+
+  makeQuestion("thalassemia",
+    "An asymptomatic adult has hemoglobin 11 g/dL, MCV 61 fL, a normal ferritin, and an RBC count above the reference range. Hemoglobin electrophoresis shows increased HbA2.",
+    "Which diagnosis is most likely?",
+    [["Beta-thalassemia minor", "Marked microcytosis with a relatively high RBC count, normal iron, and HbA2 elevation is classic for beta-thalassemia trait.", true], ["Alpha-thalassemia trait", "Alpha trait can cause this CBC pattern, but electrophoresis is often normal rather than showing elevated HbA2."], ["Iron-deficiency anemia", "Iron deficiency lowers ferritin and usually does not raise HbA2."], ["Anemia of chronic inflammation", "This usually causes milder microcytosis with low serum iron and low TIBC, not a high RBC count and HbA2."], ["Sideroblastic anemia", "Sideroblastic anemia often has increased iron stores and ring sideroblasts, not the characteristic HbA2 shift."]]),
+
+  makeQuestion("acute-leukemias",
+    "A patient presents with gingival bleeding, bruising, thrombocytopenia, low fibrinogen, and circulating abnormal promyelocytes containing multiple Auer rods.",
+    "Which treatment should be started immediately while cytogenetic confirmation is pending?",
+    [["All-trans retinoic acid", "Suspected APL with DIC is an emergency; ATRA overcomes the PML-RARA differentiation block and should not await final confirmation.", true], ["Imatinib", "Imatinib targets BCR-ABL and is central to CML, not the t(15;17) APL emergency."], ["Rituximab", "Rituximab targets CD20-positive B cells and does not differentiate promyelocytes."], ["Methotrexate alone", "Methotrexate is used in several malignancies but is not the immediate disease-specific rescue for APL-associated DIC."], ["Platelet transfusion as sole treatment", "Blood-product support may be needed, but it does not treat the malignant driver and cannot replace immediate ATRA."]]),
+
+  makeQuestion("multiple-myeloma",
+    "An older adult has back pain, anemia, renal insufficiency, a high protein gap, and multiple punched-out skull lesions.",
+    "Which mechanism most directly produces the bone lesions?",
+    [["Osteoclast activation with relative osteoblast suppression", "Myeloma cells alter cytokine signaling to activate osteoclasts and suppress osteoblasts, producing lytic lesions.", true], ["Osteoblast activation by tumor-derived endothelin", "This is more characteristic of osteoblastic prostate metastases."], ["Defective type I collagen formation", "This causes osteogenesis imperfecta, not an acquired monoclonal-protein syndrome."], ["Excess unmineralized osteoid from vitamin D deficiency", "This causes osteomalacia with diffuse demineralization rather than punched-out lesions."], ["Subperiosteal bone resorption from PTH alone", "Hyperparathyroidism can cause bone resorption, but the monoclonal protein and marrow findings identify myeloma."]]),
+
+  makeQuestion("hus-vs-ttp",
+    "A child develops pallor, oliguria, thrombocytopenia, and schistocytes several days after bloody diarrhea from undercooked beef. PT and PTT are normal.",
+    "Which management is most appropriate?",
+    [["Supportive care with careful renal and fluid management", "Typical Shiga toxin-associated HUS is treated primarily with supportive care, including dialysis if needed.", true], ["Immediate plasma exchange for presumed TTP", "Plasma exchange is lifesaving for TTP, but the diarrhea-predominant pediatric renal syndrome fits typical HUS."], ["Broad-spectrum antibiotics to eliminate toxin production", "Antibiotics and antimotility drugs may worsen toxin release in classic enterohemorrhagic infection and are not routine HUS therapy."], ["High-dose factor VIII replacement", "Factor VIII replacement treats hemophilia A, which causes deep bleeding without MAHA."], ["Vitamin K administration", "Vitamin K corrects deficiency-related factor impairment; this patient has normal coagulation times and platelet microthrombi."]]),
+
+  makeQuestion("bleeding-disorders",
+    "A patient has recurrent hemarthroses and an isolated prolonged PTT. A 1:1 mixing study immediately corrects the PTT.",
+    "Which abnormality is most likely?",
+    [["Factor VIII deficiency", "Deep bleeding, isolated PTT prolongation, and correction with mixing support an intrinsic-pathway factor deficiency such as hemophilia A.", true], ["Factor VIII inhibitor", "An inhibitor typically prevents sustained correction on mixing, sometimes after incubation."], ["Lupus anticoagulant", "Lupus anticoagulant usually fails to correct and is more associated with thrombosis than hemarthroses."], ["Platelet GPIIb/IIIa deficiency", "Glanzmann thrombasthenia causes mucosal bleeding with normal PT and PTT."], ["Factor VII deficiency", "Factor VII deficiency prolongs PT, not isolated PTT."]]),
+
+  makeQuestion("cyanotic-heart-defects",
+    "A cyanotic child with tetralogy of Fallot becomes intensely blue and tachypneic while crying. Squatting improves the episode.",
+    "Which hemodynamic change explains the improvement?",
+    [["Increased systemic vascular resistance reduces right-to-left shunting", "Squatting raises SVR, which directs more right-ventricular blood toward the pulmonary circulation instead of across the VSD.", true], ["Decreased systemic vascular resistance increases left-ventricular output", "Lower SVR would favor more right-to-left shunting and worsen cyanosis."], ["Decreased venous return eliminates the ventricular septal defect", "The structural VSD remains; reduced preload is not the beneficial mechanism."], ["Closure of the ductus arteriosus increases pulmonary flow", "Ductal closure does not explain immediate squatting relief and may be harmful in duct-dependent lesions."], ["Increased pulmonary vascular resistance improves oxygenation", "Higher pulmonary resistance reduces pulmonary flow and generally worsens right-to-left shunting."]], "cyanotic-circuits"),
+
+  makeQuestion("restrictive-cardiomyopathy",
+    "A patient has progressive right-sided congestion, biatrial enlargement, thick-appearing ventricular walls, preserved ejection fraction, and very low ECG voltage.",
+    "Which process best explains these findings?",
+    [["Myocardial amyloid infiltration", "Amyloid causes a stiff restrictive ventricle; apparent wall thickening with low ECG voltage is a classic mismatch.", true], ["Asymmetric septal hypertrophy", "Hypertrophic cardiomyopathy can thicken walls but usually produces increased voltage and a dynamic outflow pattern."], ["Chronic volume overload", "Volume overload more often dilates chambers rather than causing a nondilated stiff ventricle with low voltage."], ["Acute viral myocarditis", "Myocarditis can cause systolic dysfunction and dilation but does not classically produce this infiltrative mismatch."], ["Isolated pericardial inflammation", "Acute pericarditis causes pleuritic pain and diffuse ECG changes, not chronic biatrial enlargement from stiff myocardium."]]),
+
+  makeQuestion("lipid-disorders",
+    "A child has recurrent pancreatitis, eruptive xanthomas, creamy plasma, and extremely elevated fasting triglycerides without premature atherosclerosis.",
+    "Which defect is most likely?",
+    [["Lipoprotein lipase deficiency", "Failure to clear chylomicron triglyceride produces severe hypertriglyceridemia, eruptive xanthomas, and pancreatitis.", true], ["LDL receptor deficiency", "Familial hypercholesterolemia produces tendon xanthomas and premature atherosclerosis from high LDL."], ["Apolipoprotein E2 homozygosity", "Dysbetalipoproteinemia causes remnant accumulation and palmar/tuberoeruptive xanthomas, usually later in life."], ["ABCA1 deficiency", "Tangier disease causes very low HDL, orange tonsils, and neuropathy."], ["HMG-CoA reductase deficiency", "This is not the classic inherited cause of isolated chylomicron accumulation."]]),
+
+  makeQuestion("renal-physiology",
+    "A freely filtered substance has a renal clearance of 180 mL/min when the measured GFR is 120 mL/min.",
+    "Which renal handling must be occurring?",
+    [["Net tubular secretion", "Clearance above GFR means more substance appears in urine than filtration alone supplies, so net secretion occurs.", true], ["Net tubular reabsorption", "Reabsorption would lower clearance below GFR."], ["Complete protein binding", "Strong protein binding would reduce filtration and generally lower clearance unless offset by secretion."], ["No filtration at the glomerulus", "A freely filtered substance enters Bowman space; absent filtration contradicts the premise."], ["Urine flow must equal GFR", "Clearance is a virtual plasma volume and does not require urine flow to match GFR."]], "nephron-clearance"),
+
+  makeQuestion("renal-vasculitis",
+    "An adult has chronic sinusitis, hemoptysis, cavitary lung nodules, rapidly progressive glomerulonephritis, and PR3-ANCA positivity.",
+    "Which renal biopsy pattern is most likely?",
+    [["Crescentic pauci-immune glomerulonephritis", "GPA causes a PR3-ANCA-associated pauci-immune necrotizing crescentic glomerulonephritis.", true], ["Linear IgG deposition along the GBM", "Linear IgG suggests anti-GBM disease, which lacks granulomatous ENT disease."], ["Mesangial IgA deposition", "IgA nephropathy causes episodic hematuria often after mucosal infection but not this pulmonary-ENT vasculitis."], ["Full-house granular immune deposits", "Full-house staining is characteristic of lupus nephritis."], ["Subepithelial humps with low complement", "This pattern supports postinfectious glomerulonephritis rather than ANCA vasculitis."]]),
+
+  makeQuestion("hyperparathyroidism",
+    "A patient with longstanding chronic kidney disease develops marked parathyroid hyperplasia. Years later, calcium is high, phosphate is high, and PTH remains extremely elevated despite medical control of phosphate.",
+    "Which diagnosis best explains the current state?",
+    [["Tertiary hyperparathyroidism", "Longstanding secondary stimulation can produce autonomous PTH secretion, causing hypercalcemia despite CKD-associated hyperphosphatemia.", true], ["Primary hyperparathyroidism", "Primary disease usually lowers phosphate through renal wasting when kidney function allows and is not defined by longstanding CKD stimulation."], ["Secondary hyperparathyroidism", "Secondary CKD hyperparathyroidism usually has low or normal calcium rather than autonomous hypercalcemia."], ["Familial hypocalciuric hypercalcemia", "FHH is a lifelong calcium-sensing disorder with low urine calcium, not acquired gland autonomy after CKD."], ["Hypoparathyroidism", "Hypoparathyroidism causes low PTH and hypocalcemia."]]),
+
+  makeQuestion("vasopressin-disorders",
+    "A patient taking lithium has polyuria, hypernatremia, and very dilute urine. Desmopressin produces little change in urine osmolality.",
+    "Which treatment most directly targets this drug-induced disorder?",
+    [["Amiloride", "Amiloride blocks ENaC-mediated lithium entry into collecting-duct cells and is useful for lithium-induced nephrogenic DI.", true], ["More desmopressin", "Poor response already localizes nephrogenic rather than central DI."], ["Tolvaptan", "V2 antagonists promote free-water excretion and are used in selected SIADH states, which would worsen DI."], ["Hypertonic saline", "The patient is hypernatremic and water-depleted; hypertonic saline would worsen the disturbance."], ["Acetazolamide", "Acetazolamide causes bicarbonate diuresis and is not the targeted therapy for lithium entry."]]),
+
+  makeQuestion("early-embryogenesis",
+    "A teratogenic exposure occurs during the fourth week after fertilization.",
+    "Which developmental process is at greatest risk?",
+    [["Major structural organ formation", "Weeks 3–8 are the core organogenesis window and carry the greatest risk of major structural malformations.", true], ["An all-or-none loss without malformation", "The classic all-or-none period is earlier, before organogenesis."], ["Completion of implantation", "Implantation begins around day 6–7, well before week 4."], ["Formation of the bilaminar disc only", "The bilaminar disc is the week-2 stage; gastrulation has already created three layers by week 3."], ["Only functional growth impairment", "Later fetal exposures more often affect growth/function, whereas week 4 is highly vulnerable to structural defects."]], "embryo-timeline"),
+
+  makeQuestion("visual-pathways",
+    "A right temporal-lobe mass compresses Meyer loop.",
+    "Which visual-field defect is expected?",
+    [["Left superior homonymous quadrantanopia", "Right temporal optic radiations carry the left superior visual field, producing a contralateral pie-in-the-sky defect.", true], ["Right superior monocular quadrantanopia", "Postchiasmal lesions cause homonymous defects involving the same side of the visual field in both eyes."], ["Left inferior homonymous quadrantanopia", "Inferior-field defects follow parietal optic-radiation lesions, not Meyer loop."], ["Bitemporal hemianopia", "This localizes to the optic chiasm."], ["Right monocular blindness", "This requires a right optic-nerve lesion before the chiasm."]], "visual-field"),
+
+  makeQuestion("ocular-motor-palsies",
+    "A patient develops sudden painful diplopia, ptosis, a down-and-out eye, and a dilated nonreactive pupil.",
+    "Which lesion must be urgently excluded?",
+    [["Posterior communicating artery aneurysm", "A compressive pupil-involving CN III palsy is a classic presentation of a PCom aneurysm.", true], ["Diabetic microvascular ischemia", "Diabetic third-nerve palsy often spares the superficial parasympathetic pupillary fibers."], ["Trochlear nerve injury", "CN IV palsy causes vertical diplopia worse looking down and in without ptosis or a dilated pupil."], ["Abducens nerve injury", "CN VI palsy prevents abduction but does not cause down-and-out eye, ptosis, or mydriasis."], ["Optic neuritis", "Optic neuritis causes painful visual loss and an afferent pupillary defect, not ophthalmoplegia with ptosis."]], "ocular-motor"),
+
+  makeQuestion("multiple-sclerosis",
+    "A young adult has a prior episode of painful monocular vision loss and now has diplopia. On left gaze, the right eye fails to adduct and the left eye has abducting nystagmus.",
+    "Which structure is affected in the current episode?",
+    [["Right medial longitudinal fasciculus", "A right INO causes impaired right-eye adduction with nystagmus of the abducting left eye; MS is a classic cause in young adults.", true], ["Right oculomotor nerve", "CN III palsy also affects ptosis, pupil, and multiple movements rather than producing isolated INO."], ["Left abducens nerve", "A left CN VI palsy would prevent left-eye abduction instead of causing abducting nystagmus."], ["Optic chiasm", "Chiasmal disease produces bitemporal visual loss, not conjugate-gaze discoordination."], ["Cerebellar vermis", "Vermis lesions cause truncal ataxia rather than this internuclear eye-movement pattern."]]),
+
+  makeQuestion("neurocutaneous-syndromes",
+    "A child has seizures, hypopigmented ash-leaf macules, facial angiofibromas, and a renal angiomyolipoma.",
+    "Which signaling pathway is abnormally activated?",
+    [["mTOR", "Loss of TSC1 or TSC2 removes inhibition of mTOR, producing hamartomas in multiple organs.", true], ["RAS through loss of neurofibromin", "This is the mechanism of NF1, which causes café-au-lait macules and neurofibromas."], ["HIF degradation", "VHL loss prevents HIF degradation and causes hemangioblastomas and clear-cell RCC."], ["RET tyrosine kinase", "Activating RET mutations cause MEN2 syndromes."], ["Mismatch repair", "Mismatch-repair defects cause Lynch syndrome, not this hamartoma and skin pattern."]]),
+
+  makeQuestion("incomplete-cord-syndromes",
+    "A knife injury damages the right half of the spinal cord at T10. Below the lesion there is right leg weakness and loss of vibration; pain and temperature are lost on the left beginning a few levels lower.",
+    "Which syndrome is present?",
+    [["Brown-Séquard syndrome", "A hemicord lesion causes ipsilateral corticospinal/dorsal-column loss and contralateral spinothalamic loss below.", true], ["Anterior cord syndrome", "Anterior cord syndrome causes bilateral motor and pain-temperature loss with dorsal-column sparing."], ["Central cord syndrome", "Central lesions preferentially affect crossing pain-temperature fibers and often upper limbs more than lower limbs."], ["Posterior cord syndrome", "Posterior cord disease primarily impairs vibration/proprioception without the crossed hemicord pattern."], ["Cauda equina syndrome", "Cauda equina produces peripheral root deficits, saddle anesthesia, and areflexia rather than long-tract hemicord signs."]], "cord-cross-section"),
+
+  makeQuestion("brain-tumors",
+    "A middle-aged adult has new focal seizures. MRI shows a well-circumscribed extra-axial mass attached to the dura with a dural tail.",
+    "Which histologic finding is most likely?",
+    [["Whorled cells with psammoma bodies", "This is the classic histology of a meningioma, a dural-based extra-axial tumor.", true], ["Pseudopalisading necrosis", "This characterizes glioblastoma, an infiltrative intra-axial tumor that may cross the corpus callosum."], ["Fried-egg cells and chicken-wire vessels", "This describes oligodendroglioma, typically an intra-axial frontal-lobe tumor."], ["Antoni A and B areas with Verocay bodies", "This describes schwannoma, often at the cerebellopontine angle when vestibular."], ["Perivascular pseudorosettes", "These suggest ependymoma, often near the fourth ventricle in children."]]),
+
+  makeQuestion("sleep-disorders",
+    "A student has irresistible daytime sleep attacks and brief knee buckling triggered by laughter while remaining fully conscious.",
+    "Loss of which neuronal product is most associated with this disorder?",
+    [["Orexin", "Narcolepsy with cataplexy is associated with loss of orexin-producing lateral hypothalamic neurons.", true], ["Dopamine from substantia nigra", "Nigrostriatal dopamine loss causes parkinsonism, not emotion-triggered cataplexy."], ["Acetylcholine from nucleus basalis", "Loss of basal forebrain cholinergic neurons is associated with Alzheimer disease."], ["Serotonin from raphe nuclei", "Serotonergic systems influence sleep but are not the signature missing peptide in narcolepsy."], ["Histamine from mast cells", "Central histaminergic wakefulness arises from the tuberomammillary nucleus, but narcolepsy is classically tied to orexin loss."]]),
+
+  makeQuestion("peripheral-demyelination",
+    "A patient develops rapidly progressive ascending weakness and areflexia two weeks after gastroenteritis. Sensation is mildly abnormal, and heart rate fluctuates widely.",
+    "Which next assessment is most urgent?",
+    [["Serial forced vital capacity", "GBS can cause rapid neuromuscular respiratory failure; bedside respiratory mechanics and autonomic monitoring are urgent.", true], ["Serum creatine kinase", "CK may help in myopathy, but the areflexic postinfectious neuropathy threatens ventilation regardless of CK."], ["Brain MRI with contrast", "The pattern is peripheral and does not require brain imaging before respiratory assessment."], ["Muscle biopsy", "Biopsy is not first-line for a demyelinating polyradiculoneuropathy."], ["Wait for albuminocytologic dissociation", "CSF protein may rise after a week, but treatment and respiratory monitoring must not wait for confirmation."]]),
+
+  makeQuestion("dementia-patterns",
+    "An older adult has progressive cognitive decline with recurrent detailed visual hallucinations, fluctuating attention, parkinsonism, and dream enactment during sleep.",
+    "Which diagnosis is most likely?",
+    [["Dementia with Lewy bodies", "Early hallucinations, fluctuation, parkinsonism, and REM behavior disorder form the classic Lewy-body pattern.", true], ["Alzheimer disease", "Alzheimer disease usually begins with progressive episodic-memory impairment rather than this early quartet."], ["Vascular dementia", "Vascular dementia often declines stepwise with focal neurologic signs."], ["Frontotemporal dementia", "Frontotemporal disease begins with behavior, executive, or language changes, often at a younger age."], ["Normal-pressure hydrocephalus", "NPH features gait dysfunction, urinary incontinence, and cognitive slowing with ventriculomegaly."]]),
+
+  makeQuestion("upper-limb-fracture-nerves",
+    "After a midshaft humeral fracture, a patient cannot extend the wrist or fingers and has sensory loss in the dorsal first web space. Elbow extension is largely preserved.",
+    "Which nerve is injured?",
+    [["Radial nerve in the spiral groove", "The radial nerve contacts the midshaft in the spiral groove; distal injury causes wrist drop while proximal triceps branches may be spared.", true], ["Axillary nerve", "Axillary injury follows surgical-neck fracture and causes weak shoulder abduction with lateral-shoulder numbness."], ["Ulnar nerve", "Ulnar injury affects finger abduction/adduction and sensation in the medial 1.5 digits."], ["Median nerve", "Median injury affects thenar function, lateral-digit sensation, and possibly the OK sign."], ["Musculocutaneous nerve", "Musculocutaneous injury weakens elbow flexion and causes lateral forearm sensory loss."]], "nerve-fractures"),
+
+  makeQuestion("defense-mechanisms",
+    "A resident angry after being criticized by an attending remains polite at work, then goes home and yells at a family member over a minor issue.",
+    "Which defense mechanism is illustrated?",
+    [["Displacement", "The emotion is redirected from a threatening target to a safer substitute.", true], ["Projection", "Projection attributes one's own unacceptable impulse to someone else."], ["Reaction formation", "Reaction formation transforms an impulse into exaggerated opposite behavior."], ["Sublimation", "Sublimation channels an impulse into a socially constructive activity."], ["Suppression", "Suppression is a conscious decision to postpone thinking about distressing material."]]),
+
+  makeQuestion("psychosis-diagnosis",
+    "A patient has hallucinations, delusions, and functional decline for 8 months. Several major depressive episodes occurred during the illness, but records document a 3-week period of psychosis when no mood symptoms were present. Mood episodes occupied most of the total course.",
+    "Which diagnosis is most likely?",
+    [["Schizoaffective disorder", "Independent psychosis for at least 2 weeks plus major mood episodes during most of the illness supports schizoaffective disorder.", true], ["Major depressive disorder with psychotic features", "In mood disorder with psychotic features, psychosis occurs only during mood episodes."], ["Schizophrenia", "Schizophrenia can include mood symptoms, but mood episodes are present for a minority rather than most of the total illness."], ["Schizophreniform disorder", "Schizophreniform lasts 1–6 months, shorter than this 8-month course."], ["Brief psychotic disorder", "Brief psychotic disorder lasts less than 1 month with full return to baseline."]]),
+
+  makeQuestion("mood-disorders",
+    "A patient has 5 days of elevated energy, decreased need for sleep, pressured speech, and increased goal-directed activity. The change is noticeable but causes no marked impairment, hospitalization, or psychosis. The patient also has prior major depressive episodes.",
+    "Which diagnosis is most likely?",
+    [["Bipolar II disorder", "A hypomanic episode lasting at least 4 days plus major depression and no history of mania defines bipolar II disorder.", true], ["Bipolar I disorder", "Bipolar I requires a manic episode with marked impairment, hospitalization, psychosis, or the usual 1-week duration."], ["Cyclothymic disorder", "Cyclothymia involves chronic fluctuating subthreshold symptoms rather than full major depressive episodes."], ["Major depressive disorder", "The presence of hypomania changes the diagnosis from unipolar major depression."], ["Schizoaffective disorder", "No psychosis independent of mood symptoms is described."]]),
+
+  makeQuestion("lithium",
+    "A patient stable on lithium starts hydrochlorothiazide and later develops coarse tremor, ataxia, vomiting, and confusion.",
+    "Which mechanism most directly increased the lithium level?",
+    [["Increased proximal sodium and lithium reabsorption after volume contraction", "Thiazide-associated sodium loss leads the proximal tubule to reclaim more sodium and lithium, reducing lithium clearance.", true], ["Induction of hepatic CYP metabolism", "Lithium is renally eliminated and is not cleared by hepatic CYP enzymes."], ["Blockade of distal lithium entry through ENaC", "ENaC blockade by amiloride can help lithium-induced nephrogenic DI and would not explain rising serum lithium."], ["Increased glomerular filtration", "Higher GFR would tend to increase rather than decrease lithium clearance."], ["Chelation of lithium in the intestinal lumen", "Thiazides do not chelate lithium; the interaction is renal."]]),
+
+  makeQuestion("torch-infections",
+    "A newborn has microcephaly, petechiae, sensorineural hearing loss, and periventricular intracranial calcifications.",
+    "Which congenital infection is most likely?",
+    [["Cytomegalovirus", "Congenital CMV classically causes periventricular calcifications, microcephaly, petechiae, and hearing loss.", true], ["Toxoplasmosis", "Toxoplasmosis more often causes diffuse intracranial calcifications, hydrocephalus, and chorioretinitis."], ["Rubella", "Rubella classically causes PDA, cataracts, and deafness rather than periventricular calcifications."], ["Herpes simplex virus", "Neonatal HSV often causes vesicular disease, encephalitis, or disseminated infection."], ["Syphilis", "Congenital syphilis causes snuffles, rash, hepatosplenomegaly, and later teeth/bone findings."]], "torch-map"),
+
+  makeQuestion("child-development",
+    "A 24-month-old child runs, walks up stairs with both feet on each step, and uses two-word phrases. The child plays beside but not cooperatively with peers.",
+    "Which interpretation is most appropriate?",
+    [["Development is appropriate for age", "Two-word phrases, parallel play, running, and two-feet-per-step stair climbing are 2-year anchors.", true], ["Expressive language delay", "Two-word combinations by age 2 are expected and are present."], ["Gross motor delay", "Running and the described stair pattern are appropriate at this age."], ["Autism spectrum disorder is established", "Parallel play is normal at age 2; diagnosis requires persistent social-communication deficits and restricted behavior."], ["Precocious cooperative play", "Cooperative play develops later; parallel play is the expected pattern here."]], "milestones"),
+
+  makeQuestion("pcos-menopause",
+    "A patient has irregular menses, hirsutism, obesity, and insulin resistance. Pregnancy, thyroid disease, hyperprolactinemia, and nonclassic CAH are excluded.",
+    "Which long-term complication is most directly increased by the menstrual pattern?",
+    [["Endometrial hyperplasia", "Chronic anovulation removes regular progesterone exposure and leaves the endometrium under prolonged estrogen stimulation.", true], ["Cervical squamous carcinoma", "Cervical cancer is driven mainly by persistent high-risk HPV, not anovulation."], ["Premature depletion of ovarian follicles", "PCOS has disordered follicular maturation, not the high-FSH follicle-depletion pattern of ovarian failure."], ["Vaginal atrophy from estrogen deficiency", "PCOS generally has ongoing estrogen exposure; low-estrogen atrophy is more typical of menopause."], ["Prolactinoma", "Hyperprolactinemia was excluded and is a differential diagnosis, not a consequence of PCOS."]]),
+
+  makeQuestion("sex-development",
+    "A phenotypic female adolescent has primary amenorrhea, normal breast development, sparse pubic hair, a blind-ending vagina, absent uterus, and intra-abdominal testes. Testosterone is in the male range.",
+    "Which diagnosis is most likely?",
+    [["Complete androgen insensitivity syndrome", "An XY patient with testes makes AMH, so the uterus is absent; androgen resistance produces female external phenotype and sparse body hair.", true], ["Müllerian agenesis", "Müllerian agenesis also lacks a uterus but occurs in XX patients with ovaries, normal female-range testosterone, and normal pubic hair."], ["5-alpha-reductase deficiency", "These XY patients often have Wolffian structures and virilize at puberty rather than having complete androgen resistance."], ["21-hydroxylase deficiency", "An XX patient with CAH retains a uterus because no testicular AMH is present."], ["Turner syndrome", "Turner syndrome causes streak ovaries, poor breast development, and a present uterus."]]),
+
+  makeQuestion("adenomyosis-endometriosis",
+    "A multiparous patient has progressively heavy, painful menses. Examination shows a symmetrically enlarged, globular, boggy, tender uterus.",
+    "Which diagnosis is most likely?",
+    [["Adenomyosis", "Endometrial glands within myometrium cause dysmenorrhea, heavy bleeding, and a diffusely boggy enlarged uterus.", true], ["Endometriosis", "Endometriosis causes ectopic implants, infertility, and nodularity or a fixed retroverted uterus rather than uniform boggy enlargement."], ["Leiomyoma", "Leiomyomas usually produce an irregular, firm enlarged uterus from discrete smooth-muscle masses."], ["Endometrial carcinoma", "Cancer can cause abnormal bleeding but does not classically produce this boggy tender uterine pattern."], ["Pelvic inflammatory disease", "PID causes cervical motion/adnexal tenderness and infection clues, not cyclic heavy bleeding with globular enlargement."]]),
+
+  makeQuestion("scrotal-abnormalities",
+    "An adolescent has sudden severe unilateral testicular pain, nausea, a high-riding horizontal testis, and an absent cremasteric reflex.",
+    "Which next step is most appropriate?",
+    [["Immediate surgical exploration and bilateral fixation", "The classic torsion presentation requires urgent detorsion and orchiopexy without delaying for imaging.", true], ["Scrotal ultrasound before any consultation", "Ultrasound is useful when the diagnosis is uncertain, but classic torsion should go directly to surgery."], ["Ceftriaxone and doxycycline", "This treats likely STI epididymitis, which is usually gradual with a preserved reflex."], ["Needle aspiration", "Aspiration is not treatment for torsion and risks injury."], ["Reassurance and outpatient follow-up", "Testicular salvage falls quickly; observation is unsafe."]]),
+
+  makeQuestion("pulmonary-exam",
+    "A patient with fever and productive cough has dullness to percussion, bronchial breath sounds, egophony, and increased tactile fremitus over the right lower lung.",
+    "Which process best explains these findings?",
+    [["Alveolar consolidation", "Fluid-filled consolidated lung transmits voice vibrations and bronchial sounds better while producing percussion dullness.", true], ["Pleural effusion", "Pleural fluid causes dullness but dampens fremitus and breath sounds."], ["Pneumothorax", "Pleural air causes hyperresonance with reduced fremitus and breath sounds."], ["Tension pneumothorax", "Tension physiology causes hyperresonance, absent sounds, instability, and tracheal shift away."], ["Obstructive atelectasis", "Atelectasis causes volume loss and tracheal pull toward the lesion, often with reduced rather than increased sound transmission."]], "pulmonary-exam-map"),
+
+  makeQuestion("sarcoid-ild",
+    "A young adult has dry cough, bilateral hilar adenopathy, uveitis, erythema nodosum, and hypercalcemia.",
+    "Which cellular process most directly causes the hypercalcemia?",
+    [["Macrophage expression of 1-alpha-hydroxylase", "Activated granuloma macrophages convert more vitamin D to calcitriol, increasing intestinal calcium absorption.", true], ["Tumor secretion of PTH-related peptide", "PTHrP is a humoral malignancy mechanism, classically squamous carcinoma."], ["Parathyroid adenoma secretion of PTH", "Primary hyperparathyroidism is possible generally, but this multisystem granulomatous pattern points to extrarenal calcitriol production."], ["Osteolysis by plasma-cell cytokines", "Myeloma causes lytic lesions, anemia, renal disease, and monoclonal protein rather than hilar adenopathy and uveitis."], ["Loss of calcitonin secretion", "Calcitonin has a minor role in adult calcium balance and does not explain sarcoid hypercalcemia."]]),
+
+  makeQuestion("epidemiology-risk",
+    "Investigators select 300 patients with pancreatic cancer and 300 without it, then compare prior smoking exposure between the groups.",
+    "Which measure of association is most appropriate?",
+    [["Odds ratio", "A case-control study begins with disease status and compares prior exposure, so the odds ratio is the appropriate association measure.", true], ["Relative risk", "Direct risk/incidence cannot generally be calculated because the numbers of cases and controls were selected by design."], ["Prevalence ratio", "Cross-sectional sampling at one time point is used for prevalence comparisons."], ["Hazard ratio only", "Hazard ratios require time-to-event follow-up; this retrospective case-control design does not provide that structure."], ["Number needed to treat", "NNT measures the absolute effect of an intervention and is not appropriate for this observational exposure study."]])
 ];

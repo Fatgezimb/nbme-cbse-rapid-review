@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A private, local NBME and CBSE rapid-review cheat sheet built from personal weak-topic reports.">
+  <meta name="description" content="A local-first NBME and CBSE rapid-review cheat sheet with linked Step 1-style practice questions.">
   <title>NBME Rapid Review</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
@@ -22,7 +22,7 @@
     <div class="header-actions">
       <nav class="view-tabs" aria-label="Study mode">
         <a class="view-tab" href="?view=review" data-view-link="review">Rapid Review</a>
-        <a class="view-tab" href="?view=questions" data-view-link="questions">Question Bank <span>141</span></a>
+        <a class="view-tab" href="?view=questions" data-view-link="questions">Question Bank <span id="questionTabCount">180</span></a>
       </nav>
       <div class="view-actions" id="reviewHeaderActions">
         <button class="button button-quiet" id="resetFilters" type="button">Reset view</button>
@@ -53,7 +53,7 @@
         <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="topicNav">Browse topics</button>
         <nav id="topicNav"></nav>
         <div class="progress-panel">
-          <div class="progress-row"><span id="progressLabel">Marked know it</span><strong id="knownCount">0</strong></div>
+          <div class="progress-row"><span id="progressLabel">Marked Keep</span><strong id="knownCount">0</strong></div>
           <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
           <button class="text-button" id="clearProgress" type="button">Clear saved progress</button>
         </div>
@@ -74,7 +74,8 @@
           <div class="filter-row" id="filterRow" aria-label="Priority filters"></div>
           <div class="results-line" role="status" aria-live="polite">
             <span id="resultCount">Loading cards…</span>
-            <span class="keyboard-hint"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> open</span>
+            <label class="auto-move-control" for="reviewAutoMoveToggle"><input id="reviewAutoMoveToggle" type="checkbox" checked><span>Auto-move after rating</span></label>
+            <span class="keyboard-hint"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move · <kbd>K</kbd>/<kbd>A</kbd>/<kbd>C</kbd> rate</span>
           </div>
         </section>
 
@@ -92,16 +93,17 @@
           <div class="question-control-row">
             <div>
               <span class="control-label">Single-best-answer practice</span>
-              <strong id="questionPosition">Question 1 of 141</strong>
+              <strong id="questionPosition">Question 1 of 180</strong>
             </div>
             <div class="question-control-actions">
               <select class="filter-chip system-select" id="questionSystem" aria-label="Filter questions by system"></select>
               <button class="filter-chip" id="randomQuestion" type="button">Random question</button>
+              <label class="auto-move-control auto-move-control-box" for="questionAutoMoveToggle"><input id="questionAutoMoveToggle" type="checkbox" checked><span>Auto-move</span></label>
             </div>
           </div>
           <div class="results-line" role="status" aria-live="polite">
             <span id="questionScore">0 answered · 0 correct</span>
-            <span class="keyboard-hint"><kbd>1</kbd>–<kbd>5</kbd> select · <kbd>Enter</kbd> check · <kbd>←</kbd>/<kbd>→</kbd> move</span>
+            <span class="keyboard-hint"><kbd>1</kbd>–<kbd>5</kbd> select · <kbd>Enter</kbd> check · arrows move · <kbd>K</kbd>/<kbd>A</kbd>/<kbd>C</kbd> rate</span>
           </div>
         </section>
         <article class="question-stage" id="questionStage"></article>
@@ -116,7 +118,10 @@
           <p class="eyebrow">Rapid mode</p>
           <strong id="rapidCounter">1 / 1</strong>
         </div>
-        <button class="icon-button" id="closeRapid" type="button" aria-label="Close rapid mode">×</button>
+        <div class="rapid-header-actions">
+          <label class="auto-move-control auto-move-control-dark" for="rapidAutoMoveToggle"><input id="rapidAutoMoveToggle" type="checkbox" checked><span>Auto-move</span></label>
+          <button class="icon-button" id="closeRapid" type="button" aria-label="Close rapid mode">×</button>
+        </div>
       </header>
       <div id="rapidContent" class="rapid-content"></div>
       <footer class="rapid-footer">

@@ -197,13 +197,13 @@ const cards = [
     "Pulse oximetry can look normal in CO poisoning. A normal acetaminophen level drawn too early does not rule out toxicity.",
     "Pinpoint + slow breathing: naloxone now.", "Acid-base · Heavy metals · Cholinergic drugs"),
 
-  C("antiparasitics", "Pharmacology", "Permethrin, ivermectin, albendazole, and hookworms", "high", ["drug","micro","common"],
-    "Permethrin prolongs parasite Na+ channel activation; ivermectin opens glutamate-gated Cl− channels; albendazole blocks microtubules and glucose uptake.",
-    "Scabies → nocturnal pruritus/finger-web burrows: topical permethrin and treat contacts. Strongyloides/onchocerciasis → ivermectin. Neurocysticercosis/echinococcus → albendazole with condition-specific adjuncts.",
-    "Hookworms Ancylostoma and Necator penetrate skin → lung migration → swallowed adults attach to bowel → chronic blood loss and iron-deficiency anemia.",
-    "Necator has cutting plates; Ancylostoma has teeth. Strongyloides can autoinfect and cause hyperinfection with glucocorticoids.",
-    "Before immunosuppression in an exposed patient, consider Strongyloides screening/treatment; hyperinfection can be fatal.",
-    "Itchy feet to iron defeat: hookworm drinks blood.", "Eosinophilia · Iron deficiency · Parasite drugs"),
+  C("antiparasitics", "Pharmacology", "Antihelminth and ectoparasite drug map", "high", ["drug","micro","common"],
+    "Link each drug to the parasite's neuromuscular system or microtubules: albendazole blocks microtubules/glucose uptake; ivermectin opens glutamate-gated Cl− channels; praziquantel increases Ca2+ permeability; pyrantel persistently depolarizes.",
+    "Scabies/lice: permethrin and treat contacts. Strongyloides/onchocerciasis: ivermectin. Neurocysticercosis/echinococcus: albendazole with condition-specific adjuncts. Most flukes/tapeworms: praziquantel. Pinworm: albendazole/mebendazole/pyrantel with repeat dosing and hygiene.",
+    table(["Drug","MOA / names anchor","Signature trap or toxicity"], [["Albendazole/mebendazole","Block β-tubulin → ↓ glucose","Liver/marrow; avoid pregnancy; many worms"],["Ivermectin","Glutamate-gated Cl− → paralysis","Inflammatory/Mazzotti reaction; Strongyloides/oncho"],["Praziquantel","Ca2+ influx → paralysis","Most trematodes/cestodes; neuro/GI; not Fasciola"],["Pyrantel pamoate","Persistent depolarizing paralysis","Pinworm/hookworm; GI effects"],["Diethylcarbamazine","Immobilizes microfilariae","Filarial inflammation; Loa loa load matters"],["Permethrin","Prolongs parasite Na+ channel activation","Scabies/lice; household/contact control"]]),
+    "Hookworms Ancylostoma and Necator penetrate skin → lung migration → swallowed adults attach to bowel → chronic blood loss and iron-deficiency anemia. Strongyloides autoinfects and can cause fatal hyperinfection after glucocorticoids.",
+    "Fasciola hepatica is the major praziquantel exception—use triclabendazole. Before immunosuppression in an exposed patient, consider Strongyloides screening/treatment.",
+    "Bendazole bends tubules; ivermectin lets chloride in; praziquantel pours calcium in.", "Eosinophilia · Iron deficiency · Parasite life cycles"),
 
   C("antivirals", "Pharmacology", "Acyclovir vs ganciclovir; BK and JC viruses", "high", ["drug","micro","common"],
     "Acyclovir is activated by viral thymidine kinase and targets HSV/VZV DNA polymerase. Ganciclovir is activated by CMV UL97 kinase and treats CMV.",
@@ -1132,6 +1132,318 @@ const cards = [
     "Emergency contraception: levonorgestrel, ulipristal, or copper IUD depending timing/eligibility. Enzyme inducers can reduce hormonal contraceptive effectiveness.",
     "All-or-none embryonic exposure is classically very early; organogenesis weeks 3–8 has greatest structural-malformation risk, while later exposure often affects growth/function.",
     "Estrogen stops FSH; progestin plugs mucus; weeks 3–8 build organs.", "Pregnancy · Anticoagulants · Seizure drugs"),
+
+  C("virus-structure-map", "Microbiology", "Virus quick map: genome, envelope, and shape", "critical", ["micro","diagram","common"],
+    "Classify an unknown virus by genome first, then envelope and capsid. Nearly all DNA viruses replicate in the nucleus; poxvirus is the cytoplasmic exception. Most RNA viruses replicate in cytoplasm; influenza and retroviruses have nuclear steps.",
+    "Segmented: BOAR—Bunya, Orthomyxo, Arena, Reo. Naked DNA: adeno, papilloma/polyoma, parvo. Enveloped helical human viruses are RNA. Reovirus is naked, segmented, double-stranded RNA; parvovirus is naked single-stranded DNA.",
+    table(["Genome","Naked high-yield families","Enveloped high-yield families"], [["DNA","Adeno, papilloma/polyoma, parvo","Herpes, hepadna, pox"],["+ssRNA","Picorna, calici, hepe","Flavi, toga, corona, retro"],["−ssRNA","None","Orthomyxo, paramyxo, rhabdo, filo, arena, bunya"],["dsRNA","Reo","None"]]),
+    "Positive-sense RNA can be translated directly. Negative-sense RNA virions must carry RNA-dependent RNA polymerase. Retroviruses carry reverse transcriptase; hepadnavirus is a partially double-stranded DNA virus that also uses reverse transcriptase.",
+    "Do not equate envelope with severity. Enveloped viruses are generally detergent/acid sensitive; naked viruses better survive GI and environmental exposure.",
+    "BOAR is segmented; pox packs its own cytoplasmic factory.", "Antivirals · Viral genetics · Congenital infections"),
+
+  C("bacteria-visual-map", "Microbiology", "Bacteria quick map: Gram stain, shape, and arrangement", "critical", ["micro","diagram","common"],
+    "Start with Gram reaction and shape: purple thick-wall organisms are Gram positive; pink organisms have a thin peptidoglycan layer plus an outer membrane with LPS. Then use arrangement, catalase, coagulase, hemolysis, and oxygen behavior.",
+    "Gram-positive cocci: clusters = Staphylococcus; chains/pairs = Streptococcus/Enterococcus. Gram-positive rods include Bacillus/Clostridium, Corynebacterium, and Listeria. Gram-negative diplococci suggest Neisseria or Moraxella; curved/comma rods suggest Vibrio, Campylobacter, or Helicobacter.",
+    table(["Visual bucket","Fast discriminator","Examples"], [["G+ cocci clusters","Catalase +","Staphylococcus"],["G+ cocci chains/pairs","Catalase −","Strep, Enterococcus"],["G− diplococci","Oxidase +","Neisseria"],["G− rods","Lactose/MacConkey, oxidase","Enterics, Pseudomonas"],["No Gram stain","Special wall/location","Mycoplasma, Chlamydia, spirochetes, mycobacteria"]]),
+    "Gram-positive wall retains crystal violet; Gram-negative outer-membrane lipid A drives septic shock. Acid-fast mycolic acid requires special stain. Mycoplasma lacks a cell wall; Chlamydia is obligately intracellular.",
+    "Purple does not mean cocci, and pink does not mean rod. Always read both color and morphology before biochemical clues.",
+    "Color → shape → arrangement → one decisive test.", "Antibiotics · Endotoxin · Culture media"),
+
+  C("rbc-morphology", "Heme & Onc", "Erythrocyte morphology: the smear-to-diagnosis map", "critical", ["diagram","report","common"],
+    "A smear clue should trigger a short differential, then the clinical context chooses the diagnosis. Schistocytes mean mechanical fragmentation; spherocytes mean membrane loss; target cells mean excess membrane relative to hemoglobin.",
+    "Schistocytes: DIC, TTP/HUS, prosthetic valve. Spherocytes: hereditary spherocytosis or warm autoimmune hemolysis. Bite cells/Heinz bodies: G6PD. Target cells: thalassemia, liver disease, HbC, asplenia. Teardrops: marrow infiltration. Howell–Jolly bodies: absent splenic function.",
+    table(["Shape","Mechanism","Fast separation"], [["Spherocyte","Membrane surface loss","DAT + warm AIHA; DAT − hereditary"],["Schistocyte","Shear fragmentation","Check platelets, coagulation, valve"],["Target cell","High membrane:Hb ratio","MCV/iron/electrophoresis/liver"],["Bite cell","Splenic removal of Heinz body","Oxidant trigger, G6PD"],["Macro-ovalocyte + hypersegmented neutrophil","Impaired DNA synthesis","B12/folate"]]),
+    "Hemolysis raises LDH, indirect bilirubin, and reticulocytes while lowering haptoglobin. Intravascular hemolysis more strongly causes hemoglobinemia/hemoglobinuria; extravascular hemolysis causes splenomegaly.",
+    "A negative direct antiglobulin test argues against immune coating; it does not rule out nonimmune hemolysis.",
+    "Fragments shear; spheres lose surface; bites lose Heinz bodies.", "Anemia patterns · Microangiopathy · Hemoglobinopathies"),
+
+  C("thalassemia", "Heme & Onc", "Alpha vs beta thalassemia", "critical", ["report","common"],
+    "Thalassemia causes microcytosis out of proportion to anemia, often with a normal/high RBC count and normal iron. Alpha disease severity tracks deleted alpha genes; beta disease is reduced or absent beta-chain production.",
+    "One alpha deletion: silent. Two: trait. Three: HbH (β4) hemolysis. Four: Hb Barts (γ4), hydrops fetalis. Beta-thal major appears after HbF falls, with severe anemia, marrow expansion, transfusion iron overload; minor is mild microcytosis.",
+    table(["Pattern","Electrophoresis","Exam clue"], [["Alpha trait","Often normal","Gene deletion testing; target cells"],["Beta minor","HbA2 ↑, often HbF ↑","Mild anemia, marked microcytosis"],["Beta major","HbF markedly ↑; HbA absent/low","Infancy, crew-cut skull, transfusions"],["Iron deficiency","No diagnostic Hb shift","Ferritin ↓, RDW often ↑"]]),
+    "Unpaired globin chains precipitate, causing ineffective erythropoiesis and hemolysis. Beta-chain problems become clinically apparent after the fetal-to-adult hemoglobin switch.",
+    "Do not give iron solely because the MCV is low. Confirm deficiency; thalassemia commonly has normal iron stores.",
+    "Alpha counts deletions; beta raises A2 in the trait.", "RBC morphology · Iron studies · Hemoglobin electrophoresis"),
+
+  C("acute-leukemias", "Heme & Onc", "Acute leukemias: AML, ALL, and APL emergencies", "critical", ["report","common"],
+    "Acute leukemia presents with marrow failure and blasts. Myeloperoxidase/Auer rods support AML; TdT supports lymphoblasts. APL with DIC is an immediate all-trans retinoic acid emergency.",
+    "AML is more common in adults; Auer rods and MPO+. APL t(15;17) creates PML-RARA. ALL is common in children; B-ALL may have t(12;21) favorable or t(9;22) adverse; T-ALL often presents as a mediastinal mass in an adolescent boy.",
+    table(["Disease","Marker/clue","High-yield association"], [["AML","MPO+, Auer rods","Adult; gingival infiltration in monocytic subtype"],["APL","t(15;17), DIC","ATRA ± arsenic; differentiation syndrome"],["B-ALL","TdT+, CD10/19/20","Child; CNS/testis sanctuary"],["T-ALL","TdT+, CD3/7","Anterior mediastinal mass"]]),
+    "Blasts crowd out normal marrow → anemia, infection, bleeding. ATRA releases the transcriptional block in APL and differentiates promyelocytes.",
+    "Leukocytosis is not required; acute leukemia can present with pancytopenia. Treat suspected APL promptly while confirming the diagnosis.",
+    "Auer = AML; TdT = ALL; APL bleeds and gets ATRA.", "Chemotherapy · Tumor lysis · Coagulation"),
+
+  C("multiple-myeloma", "Heme & Onc", "Multiple myeloma and monoclonal protein patterns", "critical", ["report","common"],
+    "Think clonal plasma cells when CRAB features appear: hyperCalcemia, Renal injury, Anemia, and lytic Bone lesions. Confirm with monoclonal protein studies and marrow/plasma-cell criteria.",
+    "Bone pain, punched-out lytic lesions, rouleaux, high total protein/protein gap, recurrent encapsulated bacterial infection, and AL amyloidosis. SPEP may show an M spike; serum free light chains and immunofixation improve detection; urine may contain Bence Jones light chains.",
+    table(["Condition","Protein/burden","Organ injury"], [["MGUS","Lower monoclonal burden","None"],["Smoldering myeloma","Higher burden","None"],["Multiple myeloma","Clonal plasma cells/protein","Myeloma-defining event/CRAB"],["Waldenström","IgM lymphoplasmacytic clone","Hyperviscosity; usually no lytic lesions"]]),
+    "Plasma cells stimulate osteoclasts and suppress osteoblasts, producing lytic—not osteoblastic—lesions. Light chains can cause cast nephropathy and AL amyloid.",
+    "A normal calcium value does not exclude myeloma. A monoclonal spike alone does not equal symptomatic myeloma without burden/defining injury.",
+    "CRAB plus an M protein points to marrow plasma cells.", "Amyloid · Renal injury · Bone lesions"),
+
+  C("hus-vs-ttp", "Heme & Onc", "HUS, TTP, and DIC: microangiopathic comparison", "critical", ["report","common"],
+    "Thrombocytopenia plus schistocytic hemolysis suggests thrombotic microangiopathy. Neurologic prominence and severe ADAMTS13 deficiency favor TTP; renal-predominant disease after bloody diarrhea favors typical HUS.",
+    "TTP: fever, neuro change, renal injury, thrombocytopenia, MAHA; treat urgent plasma exchange plus immunosuppression. Typical HUS: Shiga toxin after undercooked beef/diarrhea, especially children; supportive care. Atypical HUS: alternative complement dysregulation.",
+    table(["Syndrome","PT/PTT","Key clue"], [["TTP","Usually normal","ADAMTS13 deficiency; neuro; plasma exchange"],["HUS","Usually normal","Diarrhea/renal; supportive typical HUS"],["DIC","Prolonged; fibrinogen ↓, D-dimer ↑","Sepsis, obstetric catastrophe, trauma, APL"],["ITP","Normal; no MAHA","Isolated immune thrombocytopenia"]]),
+    "Platelet-rich microthrombi shear RBCs and consume platelets. In DIC, systemic coagulation activation consumes clotting factors as well, changing coagulation tests.",
+    "Do not wait for the full TTP pentad or ADAMTS13 result before plasma exchange when suspicion is high. Platelet transfusion can worsen thrombosis unless bleeding is life-threatening.",
+    "Normal PT/PTT with fragments = TMA; abnormal coagulation = DIC.", "RBC morphology · Platelets · Renal failure"),
+
+  C("bleeding-disorders", "Heme & Onc", "Hemostasis and bleeding disorders", "critical", ["report","formula","common"],
+    "Mucosal bleeding, petechiae, and immediate bleeding point to platelets/vWF; deep tissue bleeding, hemarthroses, and delayed rebleeding point to coagulation factors.",
+    "PT tests extrinsic/common (VII, X, V, II, fibrinogen); PTT tests intrinsic/common (XII, XI, IX, VIII plus common). vWD commonly prolongs bleeding and may prolong PTT because vWF stabilizes factor VIII. Mixing correction suggests factor deficiency; failure suggests inhibitor.",
+    table(["Pattern","PT","PTT","Example"], [["Platelet/vWD","Normal","Normal or ↑","Mucosal, petechiae"],["Hemophilia A/B","Normal","↑","Hemarthrosis; VIII/IX"],["Warfarin/Vit K early","↑","Often normal initially","Factor VII shortest half-life"],["Heparin","Normal","↑","Thrombin/Xa via antithrombin"],["DIC","↑","↑","Platelets/fibrinogen ↓, D-dimer ↑"]]),
+    "Primary hemostasis forms the platelet plug through adhesion (vWF-GPIb), activation, and aggregation (GPIIb/IIIa-fibrinogen). Secondary hemostasis stabilizes it with fibrin.",
+    "Factor XII deficiency prolongs PTT without clinical bleeding. Lupus anticoagulant can prolong PTT yet predispose to thrombosis.",
+    "Mucosa = platelet; joints = factor; mixing asks deficiency or inhibitor.", "Anticoagulants · Liver disease · DIC"),
+
+  C("cyanotic-heart-defects", "Cardio & Pulm", "Cyanotic congenital heart disease", "critical", ["diagram","report","common"],
+    "Early cyanosis requires right-to-left flow or parallel circulation. The classic five Ts are truncus arteriosus, transposition, tricuspid atresia, tetralogy of Fallot, and total anomalous pulmonary venous return.",
+    "Tetralogy: VSD, overriding aorta, RV outflow obstruction, RV hypertrophy; squatting raises SVR and reduces right-to-left shunt. Transposition: parallel circuits and profound neonatal cyanosis; survival requires mixing via ASD/VSD/PDA. Tricuspid atresia gives hypoplastic RV and left-axis deviation.",
+    table(["Lesion","Clue","Immediate physiology"], [["TOF","Tet spell, boot-shaped heart","Increase SVR; repair"],["Transposition","Egg-on-string; maternal diabetes","Keep PDA open; mixing"],["Truncus","Single great vessel","VSD with pulmonary overcirculation"],["TAPVR","Snowman later","Pulmonary veins drain right side"],["Tricuspid atresia","Small RV, left axis","Atrial/right-to-left mixing required"]]),
+    "Reduced pulmonary flow often causes early cyanosis; high-flow lesions may cause heart failure. Prostaglandin E1 maintains ductal patency; indomethacin closes a PDA when closure is appropriate.",
+    "Not every cyanotic newborn needs the same ductal direction; identify whether the PDA supplies pulmonary blood flow, systemic flow, or mixing.",
+    "Five Ts turn blue; transposition must mix; TOF improves with squat.", "Embryology · Murmurs · Prostaglandins"),
+
+  C("restrictive-cardiomyopathy", "Cardio & Pulm", "Restrictive cardiomyopathy vs constrictive pericarditis", "high", ["report","common"],
+    "Restrictive cardiomyopathy is a stiff myocardium with impaired diastolic filling, preserved or near-preserved EF early, and biatrial enlargement. Think amyloid, sarcoid, hemochromatosis, radiation, or endomyocardial fibrosis.",
+    "Right-sided congestion, Kussmaul sign, S3/S4, and restrictive filling. Amyloid can cause thick-looking walls with low-voltage ECG. Constrictive pericarditis can look similar but arises from a rigid pericardial shell and often has a pericardial knock/calcification.",
+    table(["Feature","Restriction","Constrictive pericarditis"], [["Primary site","Myocardium","Pericardium"],["Atrial size","Biatrial enlargement","May enlarge"],["Ventricular interdependence","Less marked","Marked respiratory discordance"],["Treatment anchor","Treat cause/congestion","Pericardiectomy when appropriate"]]),
+    "Low compliance raises filling pressures and limits ventricular volume without the chamber dilation of classic dilated cardiomyopathy.",
+    "Do not call thick walls on echo hypertrophy automatically; infiltrative amyloid can mimic wall thickening while ECG voltage is low.",
+    "Restriction is a stiff muscle; constriction is a stiff sack.", "Amyloidosis · Sarcoidosis · Heart failure"),
+
+  C("lipid-disorders", "Cardio & Pulm", "Lipid disorders and xanthoma clues", "high", ["report","common"],
+    "Match the dominant lipid and physical clue. LDL receptor pathway failure produces severe LDL elevation and premature atherosclerosis; lipoprotein-lipase/ApoC-II failure produces chylomicrons and pancreatitis.",
+    "Familial hypercholesterolemia: tendon xanthomas, corneal arcus, premature CAD, LDL ↑. Familial chylomicronemia: eruptive xanthomas, lipemic plasma, pancreatitis, no major premature atherosclerosis. Dysbetalipoproteinemia: ApoE defect, palmar/tuberoeruptive xanthomas, remnants ↑.",
+    table(["Defect","Particle/lipid","Clue"], [["LDL receptor/ApoB/PCSK9 GOF","LDL ↑","Tendon xanthoma, CAD"],["LPL or ApoC-II","Chylomicrons/TG ↑↑","Pancreatitis, eruptive xanthomas"],["ApoE2 homozygous","Chylomicron/VLDL remnants","Palmar xanthoma"],["ApoA-I/ABCA1","HDL ↓","Corneal opacity/orange tonsils in Tangier"]]),
+    "Chylomicrons carry dietary triglyceride via lymph; VLDL carries hepatic triglyceride; LDL delivers cholesterol; HDL participates in reverse cholesterol transport.",
+    "Extremely high triglycerides are an acute pancreatitis risk. High LDL drives atherosclerosis; the phenotype determines which risk dominates.",
+    "Tendon = LDL; eruptive + pancreatitis = triglyceride.", "Lipid drugs · Atherosclerosis · Pancreatitis"),
+
+  C("renal-physiology", "Renal & Acid-Base", "Kidney physiology: clearance, filtration, and nephron handling", "critical", ["formula","diagram","report","common"],
+    "Clearance is the virtual plasma volume cleared per time. Inulin clearance equals GFR; PAH clearance approximates renal plasma flow at low concentrations. Filtration fraction = GFR/RPF.",
+    "Filtered load = GFR × plasma concentration. Excretion = urine concentration × urine flow. Clearance below GFR implies net reabsorption; above GFR implies net secretion. Creatinine slightly overestimates GFR because it is secreted.",
+    flow("Cₓ = Uₓ × V / Pₓ<br>Filtered load = GFR × Pₓ<br>Excretion rate = Uₓ × V<br>FF = GFR / RPF<br>RBF = RPF / (1 − hematocrit)"),
+    "Proximal tubule reabsorbs most filtered Na/water, glucose, amino acids, bicarbonate, and phosphate. Thick ascending limb reabsorbs Na-K-2Cl but not water. Collecting duct water permeability is ADH-regulated.",
+    "At high PAH concentrations, secretory transport saturates and PAH clearance no longer estimates total renal plasma flow well.",
+    "Inulin filters; PAH nearly disappears; creatinine cheats upward.", "Diuretics · Acid-base · ADH"),
+
+  C("renal-vasculitis", "Renal & Acid-Base", "Vasculitides with renal disease", "critical", ["report","common"],
+    "Rapidly progressive glomerulonephritis plus systemic clues localizes small-vessel vasculitis. Use ANCA pattern, immune deposits, pulmonary findings, eosinophilia, ENT disease, and complement.",
+    "GPA: PR3/c-ANCA, upper airway + lung nodules/hemorrhage + kidney. Microscopic polyangiitis: MPO/p-ANCA, pulmonary-renal without granulomatous ENT disease. EGPA: asthma, eosinophilia, neuropathy, MPO sometimes. Anti-GBM: linear IgG, lung-kidney. Immune-complex disease is granular.",
+    table(["Disease","Anchor","Immunofluorescence"], [["GPA","ENT + lung + kidney; granulomas","Pauci-immune"],["MPA","Pulmonary capillaritis + kidney","Pauci-immune"],["EGPA","Asthma + eosinophils + neuropathy","Pauci-immune"],["Anti-GBM","Hemoptysis + RPGN","Linear IgG/C3"],["Lupus/IgA","Systemic/episodic clues","Granular deposits"]]),
+    "Crescents form when severe capillary-wall injury leaks fibrin into Bowman space, driving parietal epithelial proliferation and macrophage entry.",
+    "ANCA supports but does not replace the clinical pattern or biopsy. p-ANCA is not disease-specific and can occur in IBD and autoimmune liver disease.",
+    "GPA has ENT granulomas; MPA skips ENT; EGPA adds eosinophilic asthma.", "Nephritic syndrome · Autoantibodies · Pulmonary hemorrhage"),
+
+  C("hyperparathyroidism", "Endocrine & Repro", "Hyperparathyroidism: primary, secondary, and tertiary", "critical", ["report","common"],
+    "Interpret calcium, phosphate, PTH, and kidney function together. Primary disease has autonomous PTH with hypercalcemia; secondary is compensatory; tertiary is autonomous after longstanding secondary stimulation.",
+    "Primary: Ca ↑, phosphate ↓, PTH ↑—usually adenoma. Secondary CKD: Ca low/normal, phosphate ↑, PTH ↑, low calcitriol. Secondary vitamin D deficiency: Ca low/normal, phosphate often ↓, PTH ↑. Tertiary CKD: Ca ↑, phosphate ↑, PTH very high.",
+    table(["Type","Calcium","Phosphate","PTH"], [["Primary","↑","↓","↑"],["Secondary CKD","↓/normal","↑","↑"],["Secondary vitamin D deficiency","↓/normal","↓","↑"],["Tertiary CKD","↑","↑","↑↑"]]),
+    "PTH raises serum calcium through bone signaling, distal renal calcium reabsorption, phosphate wasting, and 1α-hydroxylase activation. In CKD, phosphate retention and low calcitriol chronically stimulate glands.",
+    "Familial hypocalciuric hypercalcemia has high/normal PTH but low urine calcium; it should not be mistaken for an adenoma requiring surgery.",
+    "Primary: calcium high, phosphate low; CKD secondary keeps phosphate high.", "Vitamins · Bone disease · MEN"),
+
+  C("vasopressin-disorders", "Renal & Acid-Base", "Arginine vasopressin disorders: SIADH and DI", "critical", ["drug","report","common"],
+    "First assess serum tonicity and volume. SIADH is hypotonic euvolemic hyponatremia with urine that remains inappropriately concentrated; DI is failure to conserve water with dilute urine and hypernatremia risk.",
+    "Central DI concentrates after desmopressin; nephrogenic DI does not. Lithium, hypercalcemia, hypokalemia, and demeclocycline cause nephrogenic DI. SIADH causes include CNS/pulmonary disease, small-cell cancer, SSRIs, carbamazepine, and cyclophosphamide.",
+    table(["Disorder","Serum","Urine/response"], [["SIADH","Na/osmolality ↓; euvolemic","Urine osm >100; urine Na often >30"],["Central DI","Na/osmolality ↑","Dilute → concentrates with DDAVP"],["Nephrogenic DI","Na/osmolality ↑","Dilute; poor DDAVP response"],["Primary polydipsia","Na low/normal","Dilute; history/excess intake"]]),
+    "ADH binds V2-Gs in collecting-duct principal cells, inserting aquaporin-2. V1-Gq causes vasoconstriction. Treat severe symptomatic hyponatremia carefully with hypertonic saline; chronic overcorrection risks osmotic demyelination.",
+    "Thiazides can reduce urine volume in nephrogenic DI by mild volume contraction and increased proximal reabsorption—a classic paradox.",
+    "DDAVP response separates central from nephrogenic DI.", "Pituitary · Sodium · Lithium"),
+
+  C("early-embryogenesis", "Endocrine & Repro", "Early embryogenesis and germ-layer derivatives", "critical", ["diagram","report","common"],
+    "Fertilization usually occurs in the ampulla; implantation begins about day 6–7. Gastrulation in week 3 creates ectoderm, mesoderm, and endoderm. Weeks 3–8 are the major organogenesis/structural-teratogen window.",
+    "Ectoderm: CNS/PNS, epidermis, neural crest derivatives. Mesoderm: muscle, bone/connective tissue, cardiovascular system, kidneys, gonads, spleen. Endoderm: epithelial lining of GI/respiratory tracts and parenchyma of liver/pancreas/thyroid follicles.",
+    flow("Day 0 fertilization → day 3 morula → day 5 blastocyst<br>Day 6–7 implantation begins → week 2 bilaminar disc<br>Week 3 gastrulation → weeks 3–8 organogenesis"),
+    "Neural crest gives melanocytes, adrenal medulla, craniofacial bones, peripheral ganglia/Schwann cells, pia/arachnoid, conotruncal septum, and enteric neurons.",
+    "The spleen is mesoderm, not endoderm. Microglia are mesoderm-derived macrophages, unlike other major CNS glia from neuroectoderm.",
+    "Week 3 makes layers; weeks 3–8 make organs.", "Teratogens · Neural crest · Pharyngeal arches"),
+
+  C("visual-pathways", "Neuro & MSK", "Visual pathway lesions and field cuts", "critical", ["diagram","report","common"],
+    "Before the chiasm causes monocular loss; at the chiasm causes bitemporal hemianopia; after the chiasm causes contralateral homonymous loss. Temporal Meyer loop carries superior visual fields.",
+    "Optic nerve: ipsilateral blindness/afferent pupillary defect. Chiasm: pituitary mass → bitemporal loss. Optic tract/radiations/cortex: contralateral homonymous defect. Temporal lobe/Meyer loop → contralateral superior quadrantanopia; parietal radiation → inferior quadrantanopia.",
+    table(["Lesion","Defect","Memory"], [["Right optic nerve","Right monocular blindness","Before cross = one eye"],["Chiasm","Bitemporal hemianopia","Middle fibers cross"],["Right optic tract","Left homonymous hemianopia","After cross = opposite field"],["Right temporal loop","Left superior quadrantanopia","Pie in the sky"],["Right parietal radiation","Left inferior quadrantanopia","Pie on the floor"]]),
+    "Nasal retinal fibers cross and carry temporal visual fields; temporal retinal fibers remain ipsilateral. Occipital lesions may spare central vision because the macula has dual vascular supply.",
+    "A homonymous defect localizes behind the chiasm even if visual acuity is otherwise preserved.",
+    "Nerve one eye; chiasm outer fields; temporal loop sky.", "Pituitary · Stroke · Multiple sclerosis"),
+
+  C("ocular-motor-palsies", "Neuro & MSK", "Cranial nerve III, IV, and VI palsies", "critical", ["diagram","report","common"],
+    "Eye position identifies the weak muscle: CN III palsy is down and out with ptosis; CN IV causes vertical diplopia worse looking down and in; CN VI prevents abduction.",
+    "Compressive CN III lesions often dilate the pupil because superficial parasympathetic fibers are affected; diabetic ischemic palsy often spares it. Trochlear palsy causes head tilt away from the lesion. Abducens is vulnerable to raised intracranial pressure.",
+    table(["Nerve","Muscles/clue","Compensation"], [["III","Most EOM, levator, pupil; down/out + ptosis","None; urgent aneurysm check if pupil involved"],["IV","Superior oblique; stairs/reading diplopia","Tilt head away"],["VI","Lateral rectus; cannot abduct","Face toward lesion to reduce diplopia"]]),
+    "The superior oblique intorts and depresses the adducted eye; lateral rectus abducts; all remaining extraocular muscles are CN III.",
+    "A painful pupil-involving third-nerve palsy suggests posterior communicating artery aneurysm until proven otherwise.",
+    "LR6 SO4; all the rest are 3.", "Aneurysm · Diabetes · Brainstem"),
+
+  C("multiple-sclerosis", "Neuro & MSK", "Multiple sclerosis pattern recognition", "critical", ["report","common"],
+    "Multiple neurologic deficits separated in time and CNS location in a young adult suggest MS. Common clues are optic neuritis, internuclear ophthalmoplegia, sensory symptoms, weakness/spasticity, and bladder dysfunction.",
+    "Painful monocular vision loss with reduced color saturation; INO with failed adduction and abducting nystagmus; symptoms worsened by heat (Uhthoff). MRI shows CNS plaques, often periventricular. CSF can show oligoclonal IgG bands and elevated IgG index.",
+    table(["Disease","Site","Clue"], [["MS","CNS oligodendrocytes","Relapses, optic neuritis, INO"],["GBS","PNS Schwann cells","Ascending areflexia after infection"],["NMOSD","AQP4; optic nerve/spinal cord","Severe optic neuritis + longitudinal myelitis"],["B12 deficiency","Posterior columns/corticospinal","Macrocytosis, vibration loss"]]),
+    "Immune-mediated CNS demyelination slows saltatory conduction. Acute significant relapses are often treated with high-dose glucocorticoids; disease-modifying therapy reduces future activity.",
+    "Oligoclonal bands support MS but are not unique. Diagnose with clinical/MRI dissemination, not one nonspecific white-matter lesion.",
+    "Young + episodes + optic neuritis/INO = CNS demyelination.", "Visual pathways · Spinal cord · Immunology"),
+
+  C("neurocutaneous-syndromes", "Neuro & MSK", "Neurocutaneous syndromes", "critical", ["report","common"],
+    "Skin plus nervous-system tumors or malformations should trigger NF1, NF2, tuberous sclerosis, VHL, or Sturge–Weber. Distinguish by the signature lesion and gene pathway.",
+    "NF1: café-au-lait, axillary freckling, neurofibromas, Lisch nodules, optic glioma. NF2: bilateral vestibular schwannomas, meningiomas, ependymomas. TSC: seizures, hypomelanotic ash-leaf spots, facial angiofibromas, cortical tubers, renal angiomyolipoma. VHL: retinal/CNS hemangioblastoma, clear-cell RCC, pheo. Sturge–Weber: port-wine stain, leptomeningeal angioma.",
+    table(["Syndrome","Gene/path","Signature"], [["NF1","Chr 17 neurofibromin; RAS brake","Café-au-lait + neurofibroma"],["NF2","Chr 22 merlin","Bilateral vestibular schwannoma"],["TSC","TSC1/2; mTOR disinhibition","Ash leaf + seizures + angiomyolipoma"],["VHL","HIF degradation fails","Hemangioblastoma + RCC"],["Sturge–Weber","Somatic GNAQ","V1 port-wine + tram-track"]]),
+    "NF1/NF2/TSC/VHL are tumor-suppressor syndromes. TSC hamartomas follow mTOR activation; VHL loss stabilizes HIF and promotes angiogenesis.",
+    "A port-wine stain alone is common; Sturge–Weber risk is greatest with forehead/upper-eyelid V1 distribution plus neurologic/ocular findings.",
+    "NF1 spots/bumps; NF2 bilateral ears; TSC ash leaves and seizures.", "Tumor suppressors · Brain tumors · Renal tumors"),
+
+  C("incomplete-cord-syndromes", "Neuro & MSK", "Incomplete spinal cord syndromes", "critical", ["diagram","report","common"],
+    "Localize by tract crossings. Dorsal columns and corticospinal tracts cross in the medulla, so a hemicord lesion causes ipsilateral vibration/proprioception and motor loss below; spinothalamic crosses within a few spinal segments.",
+    "Brown-Séquard: ipsilateral UMN/vibration loss below plus contralateral pain/temp loss beginning slightly below. Anterior cord: motor + pain/temp loss with dorsal-column sparing. Central cord/syrinx: cape-like bilateral pain/temp loss, upper limbs often worse. Posterior cord: vibration/proprioception loss.",
+    table(["Syndrome","Lost","Spared/anchor"], [["Brown-Séquard","Ipsilateral motor/DC; contralateral pain/temp","Hemicord pattern"],["Anterior cord","Motor + pain/temp","Dorsal columns"],["Central cord","Crossing pain/temp; arms > legs","Sacral sparing possible"],["Posterior cord","Vibration/proprioception","Motor and pain/temp early"]]),
+    "Sacral spinothalamic fibers lie more lateral; central lesions first injure crossing cervical fibers and may spare sacral sensation.",
+    "Spinal shock initially causes flaccidity/areflexia below an acute lesion; UMN signs emerge later and should not mislocalize the lesion.",
+    "Hemicord: same-side motor/vibration, opposite pain.", "Neuroanatomy · B12 · Trauma"),
+
+  C("brain-tumors", "Neuro & MSK", "Adult brain tumors: meningioma and common comparisons", "high", ["report","common"],
+    "Location, age, imaging compartment, and histology separate adult tumors. Meningioma is extra-axial, dural-based, often benign, and can show a dural tail, whorls, and psammoma bodies.",
+    "Meningioma may express progesterone receptors and compress adjacent cortex. Glioblastoma is infiltrative, crosses the corpus callosum, and shows pseudopalisading necrosis. Schwannoma shows Antoni A/B areas and S-100. Oligodendroglioma has fried-egg cells, chicken-wire vessels, and 1p/19q codeletion.",
+    table(["Tumor","Imaging/location","Histology"], [["Meningioma","Extra-axial, dural tail","Whorls, psammoma"],["Glioblastoma","Crosses corpus callosum","Pseudopalisading necrosis, microvascular proliferation"],["Schwannoma","CPA/CN VIII","Antoni A/B, Verocay bodies"],["Oligodendroglioma","Frontal lobe, calcified","Fried egg, 1p/19q"]]),
+    "Symptoms often arise from compression, edema, seizures, or raised intracranial pressure rather than malignant invasion alone.",
+    "A dural tail strongly suggests meningioma but is not absolutely specific. Brain metastases often occur at the gray-white junction and are commonly multiple.",
+    "Dural tail and whorls = meningioma.", "Neurocutaneous syndromes · Metastasis · Seizures"),
+
+  C("sleep-disorders", "Neuro & MSK", "Narcolepsy and sleep disorder comparisons", "high", ["report","common"],
+    "Narcolepsy is excessive daytime sleepiness with REM intrusion: cataplexy, sleep paralysis, and hypnagogic/hypnopompic hallucinations. It is linked to loss of lateral hypothalamic orexin neurons.",
+    "Cataplexy is brief emotion-triggered loss of tone with preserved consciousness. Multiple sleep latency testing shows short sleep latency and sleep-onset REM periods. OSA causes snoring/apneas and daytime sleepiness; REM behavior disorder causes dream enactment due to loss of REM atonia.",
+    table(["Disorder","Night clue","Day clue"], [["Narcolepsy","REM intrusion","Sleep attacks/cataplexy"],["OSA","Snoring, witnessed apnea","Sleepiness, morning headache"],["REM behavior disorder","Dream enactment","Synucleinopathy association"],["Night terrors","N3, autonomic arousal, amnesia","Child; early night"]]),
+    "Orexin/hypocretin stabilizes wakefulness. Scheduled naps and wake-promoting agents treat sleepiness; agents that suppress REM/cataplexy may be added.",
+    "Cataplexy does not cause loss of consciousness and is not a seizure. Sleep paralysis alone is not diagnostic of narcolepsy.",
+    "Narcolepsy = REM breaks into wakefulness.", "Hypothalamus · Psychiatry · Respiratory sleep disease"),
+
+  C("peripheral-demyelination", "Neuro & MSK", "Guillain–Barré syndrome and peripheral demyelination", "critical", ["report","common"],
+    "Rapid symmetric ascending weakness with areflexia after infection suggests Guillain–Barré. Monitor forced vital capacity and autonomic instability; treat with IVIG or plasma exchange.",
+    "Often follows Campylobacter, CMV, EBV, or other infection. CSF after the first week classically shows high protein with few cells (albuminocytologic dissociation). Nerve conduction shows demyelination in common AIDP. CIDP progresses beyond 8 weeks or relapses.",
+    table(["Disorder","Reflexes/sensation","Key distinction"], [["GBS/AIDP","Areflexia; mild sensory symptoms","Days-weeks; autonomic/respiratory risk"],["CIDP","Areflexia","Chronic/relapsing >8 weeks"],["Myasthenia","Reflexes/sensation normal","Fluctuating NMJ weakness"],["Transverse myelitis","UMN after acute phase; sensory level","CNS cord lesion"]]),
+    "Peripheral myelin injury slows conduction and can block motor signals. Respiratory failure may develop before obvious oxygen desaturation, so bedside mechanics matter.",
+    "Glucocorticoids do not provide the classic benefit in GBS. Do not wait for CSF confirmation when progression threatens breathing.",
+    "Ascending areflexia: check the vital capacity, give IVIG or exchange.", "Multiple sclerosis · Neuromuscular junction · Campylobacter"),
+
+  C("dementia-patterns", "Neuro & MSK", "Dementia patterns: Alzheimer and major comparisons", "critical", ["report","common"],
+    "Alzheimer disease begins insidiously with impaired new learning and episodic memory, then language/executive and visuospatial decline. Delirium is acute, fluctuating, and inattentive; depression can mimic cognitive impairment.",
+    "Alzheimer: hippocampal/cortical atrophy, extracellular Aβ plaques, intracellular hyperphosphorylated tau tangles. Lewy body: visual hallucinations, fluctuation, parkinsonism, REM behavior disorder. Vascular: stepwise/focal. Frontotemporal: early behavior/language. Normal-pressure hydrocephalus: gait, urine, cognition.",
+    table(["Pattern","Early clue","Path clue"], [["Alzheimer","Episodic memory","Aβ plaques + tau tangles"],["Lewy body","Hallucinations/fluctuation/parkinsonism","α-synuclein; antipsychotic sensitivity"],["Vascular","Stepwise + focal deficits","Infarcts/small-vessel disease"],["Frontotemporal","Disinhibition or language","Frontal/temporal; tau/TDP-43"],["NPH","Gait first","Ventriculomegaly; potentially reversible"]]),
+    "APP cleavage and impaired Aβ clearance promote plaque formation; tau disruption destabilizes microtubules. Cholinesterase inhibitors can modestly improve symptoms but do not stop neurodegeneration.",
+    "A sudden fluctuating decline is delirium until evaluated, even in a patient with baseline dementia.",
+    "Alzheimer forgets first; Lewy sees/fluctuates; vascular steps.", "Delirium · Depression · Neurodegeneration"),
+
+  C("upper-limb-fracture-nerves", "Neuro & MSK", "Humerus fracture nerve palsies", "critical", ["diagram","report","common"],
+    "The fracture level predicts the nerve: surgical neck → axillary; midshaft/radial groove → radial; medial epicondyle → ulnar; supracondylar → median/anterior interosseous and brachial artery.",
+    "Axillary injury: weak shoulder abduction 15–90°, sensory loss lateral shoulder. Radial injury: wrist/finger drop, dorsal first-web sensory loss. Ulnar: weak finger ab/adduction, sensory medial 1.5 digits. Median/AIN: impaired thumb opposition or OK sign; thenar/lateral digits depending level.",
+    table(["Injury","Nerve","Fast test"], [["Surgical neck/dislocation","Axillary","Deltoid abduction; regimental patch"],["Midshaft humerus","Radial","Wrist/finger extension"],["Medial epicondyle","Ulnar","Finger abduction/adduction"],["Supracondylar","Median/AIN","OK sign; check pulse/compartment"]]),
+    "Peripheral nerve deficits follow motor/sensory territories. AIN is motor only, so an abnormal OK sign without numbness can localize the branch.",
+    "Radial injury in the axilla also weakens triceps; a midshaft lesion often preserves enough elbow extension because proximal branches have left.",
+    "Neck-axillary; shaft-radial; medial-ulnar; supracondylar-median.", "Brachial plexus · Compartment syndrome · Lower-limb nerves"),
+
+  C("defense-mechanisms", "Behavior & Ethics", "Defense mechanisms and psychotherapy patterns", "critical", ["report","common"],
+    "A defense mechanism is identified by what happens to the unacceptable thought or feeling. Mature defenses channel it adaptively; neurotic defenses distort or displace it without losing reality testing; psychotic defenses markedly alter reality.",
+    "Sublimation channels impulse into useful action; suppression consciously postpones it; humor/altruism are mature. Repression is unconscious forgetting; displacement redirects emotion; reaction formation behaves oppositely; projection attributes one's feeling to another; splitting sees all-good/all-bad.",
+    table(["Mechanism","Exam-language clue","Example"], [["Suppression","Conscious postponement","I will think after the exam"],["Repression","Unconscious exclusion","No memory of trauma"],["Projection","My impulse becomes yours","Accuses partner of own infidelity"],["Reaction formation","Opposite behavior","Excess affection toward disliked person"],["Displacement","Safer target","Angry at boss, yells at family"],["Sublimation","Adaptive channel","Aggression → competitive sport"]]),
+    "CBT identifies and tests distorted thoughts/behaviors; exposure treats fear through extinction; DBT emphasizes distress tolerance/emotion regulation and is used in borderline personality disorder; psychodynamic therapy explores unconscious patterns.",
+    "Denial rejects external reality; repression blocks internal material. Rationalization gives a plausible but false explanation after the fact.",
+    "Projection exports; displacement redirects; reaction formation reverses.", "Patient communication · Personality · Psychotherapy"),
+
+  C("psychosis-diagnosis", "Behavior & Ethics", "Approach to psychosis and duration traps", "critical", ["report","common"],
+    "Before diagnosing primary psychosis, consider substances, medications, delirium, neurologic disease, and mood disorders. Duration and relationship to mood episodes separate schizophrenia-spectrum diagnoses.",
+    "Brief psychotic disorder: 1 day–<1 month with full return. Schizophreniform: 1–6 months. Schizophrenia: ≥6 months total with ≥1 month active symptoms and functional decline. Schizoaffective requires ≥2 weeks psychosis without a major mood episode plus mood episodes for most of illness.",
+    table(["Diagnosis","Duration/relationship","Anchor"], [["Brief psychotic","1 day–<1 month","Full return"],["Schizophreniform","1–6 months","Schizophrenia symptoms"],["Schizophrenia","≥6 months","Functional decline"],["Schizoaffective","Psychosis alone ≥2 weeks + mood illness most of course","Both independent psychosis and major mood episodes"],["Mood disorder with psychotic features","Only during mood episode","No independent psychosis"]]),
+    "Positive symptoms reflect mesolimbic dopamine excess; negative/cognitive symptoms involve mesocortical dysfunction. Antipsychotic D2 blockade can cause EPS and hyperprolactinemia; atypicals add metabolic risk.",
+    "Disorganized behavior from delirium fluctuates with impaired attention. A positive toxicology result does not prove causation without timing and syndrome fit.",
+    "Count duration, then ask: does psychosis ever stand alone from mood?", "Antipsychotics · Mood disorders · Delirium"),
+
+  C("mood-disorders", "Behavior & Ethics", "Major depression vs bipolar disorder", "critical", ["report","common"],
+    "A major depressive episode requires depressed mood or anhedonia plus associated symptoms for at least 2 weeks. Any true manic episode makes the diagnosis bipolar I, even if there has never been major depression.",
+    "Mania lasts ≥1 week or any duration if hospitalization/psychosis, with marked impairment. Hypomania lasts ≥4 days without marked impairment, hospitalization, or psychosis. Bipolar II requires hypomania plus major depression and no mania.",
+    table(["Episode","Duration","Severity"], [["Major depression","≥2 weeks","Distress/impairment; assess suicide"],["Mania","≥1 week or hospitalization","Marked impairment or psychosis"],["Hypomania","≥4 days","Observable change, no marked impairment/psychosis"],["Persistent depressive disorder","≥2 years adult","Chronic depressed mood"]]),
+    "Screen for past elevated/irritable energy, decreased need for sleep, grandiosity, pressured speech, racing thoughts, distractibility, and risky activity before antidepressant monotherapy.",
+    "Bereavement does not exclude major depression. Antidepressants alone can precipitate mania in susceptible bipolar illness.",
+    "Mania changes the diagnosis; hypomania never has psychosis.", "Lithium · Suicide risk · Psychosis"),
+
+  C("lithium", "Behavior & Ethics", "Lithium: mechanism, toxicity, and interactions", "critical", ["drug","report","common"],
+    "Lithium is a mood stabilizer with a narrow therapeutic window. It is renally handled like sodium, so volume/sodium depletion and drugs that reduce renal clearance raise lithium levels.",
+    "Tremor, GI upset, polyuria/nephrogenic DI, hypothyroidism, hyperparathyroidism, weight gain, acne; toxicity adds coarse tremor, ataxia, confusion, seizures, and arrhythmia. NSAIDs, thiazides, ACE inhibitors, and ARBs can raise levels. Pregnancy association: Ebstein anomaly.",
+    table(["Issue","Clue","Move"], [["Nephrogenic DI","Polyuria, dilute urine","Amiloride; assess lithium"],["Hypothyroid","TSH ↑","Monitor; treat as indicated"],["Acute toxicity","GI + neuro after ingestion","Fluids; dialysis if severe criteria"],["Chronic toxicity","Prominent neuro findings","Stop, volume, consider dialysis"]]),
+    "Lithium inhibits inositol signaling and glycogen synthase kinase-3 pathways. Proximal sodium/lithium reabsorption increases when effective volume falls.",
+    "A loop diuretic is not automatically harmless, but the classic major exam interaction is thiazide-induced increased proximal lithium reabsorption.",
+    "Low salt/volume holds lithium; NSAID-thiazide-ACE can raise it.", "Bipolar disorder · ADH · Teratogens"),
+
+  C("torch-infections", "Endocrine & Repro", "Congenital TORCH infection patterns", "critical", ["micro","diagram","report","common"],
+    "Congenital infection patterns overlap; use timing, maternal exposure, intracranial calcification distribution, hearing/eye findings, rash, and bone/heart abnormalities.",
+    "Toxoplasma: hydrocephalus, diffuse intracranial calcifications, chorioretinitis. Rubella: PDA, cataracts, deafness, blueberry muffin. CMV: periventricular calcifications, microcephaly, hearing loss, petechiae. HSV: vesicles, encephalitis, chorioretinitis. Syphilis: snuffles, rash, hepatosplenomegaly; later Hutchinson teeth/saddle nose.",
+    table(["Infection","Signature","Prevention/treatment anchor"], [["Toxoplasma","Diffuse calcifications + hydrocephalus","Avoid undercooked meat/cat litter"],["Rubella","PDA + cataracts + deafness","Live vaccine before, not during, pregnancy"],["CMV","Periventricular calcifications + hearing loss","Hygiene; targeted antiviral care"],["HSV","Vesicles/encephalitis","Maternal lesions affect delivery; acyclovir"],["Syphilis","Snuffles → teeth/bone/eye","Penicillin"]]),
+    "Fetal injury reflects transplacental infection or peripartum exposure depending organism. Blueberry-muffin lesions represent extramedullary hematopoiesis.",
+    "Toxoplasma calcifications are diffuse; CMV classically periventricular. Congenital rubella vaccine prevention must occur before pregnancy.",
+    "Toxo diffuse; CMV periventricular; rubella heart-eye-ear.", "Pregnancy · Viral map · Pediatrics"),
+
+  C("child-development", "Endocrine & Repro", "Child development and milestone anchors", "high", ["diagram","report","common"],
+    "Use broad anchor ages rather than memorizing every month. Development proceeds head-to-toe and from simple to complex; loss of a previously acquired skill is always a red flag.",
+    "~2 months social smile; ~6 months sits with support/transfers objects/babbles; ~9 months sits independently, stranger anxiety, immature pincer; 12 months pulls/stands or first steps, mature pincer, 1–3 words; 18 months walks well, scribbles, ~10–25 words; 2 years two-word phrases, parallel play, stairs two feet/step; 3 years tricycle, three-word speech, imaginative play.",
+    table(["Age","Motor","Language/social"], [["6 mo","Rolls, sits with support","Babbles, recognizes familiar"],["9 mo","Sits alone, pulls to stand","Stranger anxiety, gestures"],["12 mo","Cruises/steps, pincer","1–3 words, waves"],["2 yr","Runs, stairs two feet/step","Two-word phrases, parallel play"],["3 yr","Tricycle, copies circle","Three-word speech, cooperative/imaginative play"]]),
+    "Correct age for prematurity when appropriate in early development. Screen globally; hearing impairment may first appear as language delay.",
+    "Hand preference before about 18 months can suggest contralateral weakness rather than advanced development. Regression needs prompt evaluation.",
+    "One year one-step/one-word; two years two words; three years tricycle.", "Genetics · Pediatrics · Hearing"),
+
+  C("pcos-menopause", "Endocrine & Repro", "PCOS vs menopause and ovarian failure", "critical", ["report","common"],
+    "PCOS is chronic anovulation plus clinical/biochemical hyperandrogenism and/or polycystic ovaries after excluding mimics. Menopause is ovarian follicle depletion with low estrogen and high FSH.",
+    "PCOS: irregular menses, hirsutism/acne, obesity/insulin resistance, infertility, increased endometrial hyperplasia risk from unopposed estrogen. Menopause: hot flashes, sleep symptoms, vaginal dryness, bone loss. Primary ovarian insufficiency before 40 also gives high FSH/low estrogen.",
+    table(["Pattern","FSH/estrogen","Key management concept"], [["PCOS","FSH often normal; estrogen present","Endometrial protection; metabolic risk; ovulation goal"],["Functional hypothalamic","FSH/LH low-normal; estrogen low","Restore energy/stress balance"],["Menopause/ovarian failure","FSH high; estrogen low","Symptoms, bone/cardiovascular risk"],["Hyperprolactinemia","GnRH suppressed","Find drug/pituitary/thyroid cause"]]),
+    "Insulin amplifies ovarian androgen production and lowers SHBG. Chronic anovulation means progesterone exposure is missing, leaving endometrium estrogen-stimulated.",
+    "An LH:FSH ratio or ovarian ultrasound alone is not required or diagnostic. Always exclude pregnancy, thyroid/prolactin disease, and nonclassic CAH when indicated.",
+    "PCOS has androgen + anovulation; menopause has high FSH + low estrogen.", "Amenorrhea · Diabetes · Endometrial cancer"),
+
+  C("sex-development", "Endocrine & Repro", "Differences of sex development", "critical", ["diagram","report","common"],
+    "Use four questions: chromosomes, gonads, internal ducts, and external genital response. SRY drives testes; Sertoli AMH removes Müllerian ducts; Leydig testosterone supports Wolffian ducts; DHT masculinizes external genitalia.",
+    "Androgen insensitivity: XY testes, AMH present → no uterus; external female phenotype, sparse hair, high testosterone. 5α-reductase deficiency: XY internal male ducts, undervirilized external genitalia, virilization at puberty. Müllerian agenesis: XX ovaries, no uterus/upper vagina, normal secondary sex traits/hair. 21-hydroxylase CAH: XX uterus present with virilized external genitalia.",
+    table(["Condition","Uterus","Testosterone/hair"], [["Complete androgen insensitivity","Absent","High male-range; sparse axillary/pubic hair"],["5α-reductase deficiency","Absent","T present; Wolffian structures; puberty virilization"],["Müllerian agenesis","Absent","Normal female; normal hair; ovaries"],["XX 21-hydroxylase CAH","Present","Adrenal androgens ↑; salt wasting possible"]]),
+    "AMH determines Müllerian regression; testosterone determines Wolffian maintenance; DHT determines prostate/external male genital differentiation.",
+    "Absent uterus is not synonymous with androgen insensitivity: hair pattern, gonads, karyotype, and testosterone distinguish it from Müllerian agenesis.",
+    "AMH removes uterus; T keeps Wolff; DHT shapes outside.", "CAH · HPG axis · Embryogenesis"),
+
+  C("adenomyosis-endometriosis", "Endocrine & Repro", "Adenomyosis vs endometriosis vs leiomyoma", "high", ["report","common"],
+    "Adenomyosis is endometrial glands/stroma within myometrium, causing a uniformly enlarged boggy tender uterus with heavy painful menses. Endometriosis is ectopic endometrial tissue outside the uterus, often causing cyclic pain, dyspareunia, and infertility.",
+    "Adenomyosis: multiparity, dysmenorrhea/menorrhagia, globular boggy uterus. Endometriosis: ovaries/pelvic peritoneum, chocolate cysts, adhesions, normal-size uterus possible. Leiomyoma: benign smooth-muscle tumor causing irregular firm enlargement and bulk bleeding symptoms.",
+    table(["Condition","Exam","High-yield clue"], [["Adenomyosis","Diffuse boggy tender uterus","Glands in myometrium"],["Endometriosis","Tender nodules/fixed retroverted uterus","Ectopic implants, infertility"],["Leiomyoma","Irregular firm enlarged uterus","Whorled estrogen-responsive masses"]]),
+    "Ectopic endometrium undergoes cyclic bleeding and inflammation. Adenomyosis thickens the junctional zone; endometriosis can scar tubes/ovaries.",
+    "Endometriosis pain severity does not reliably track lesion burden. Adenomyosis is within muscle; endometriosis is outside the uterus.",
+    "Adeno in the wall makes boggy; endo outside makes implants.", "Pelvic pain · Infertility · Uterine bleeding"),
+
+  C("scrotal-abnormalities", "Endocrine & Repro", "Scrotal abnormalities and acute pain", "critical", ["report","common"],
+    "Acute severe testicular pain with high-riding horizontal testis and absent cremasteric reflex is torsion—urgent surgical exploration; do not delay for imaging when the presentation is classic.",
+    "Epididymitis: gradual pain, urinary/STI symptoms, preserved cremasteric reflex, epididymal tenderness. Hydrocele transilluminates. Varicocele is a bag of worms, usually left, and can impair fertility. Indirect inguinal hernia may reach scrotum and is not transilluminant.",
+    table(["Finding","Clue","Action/association"], [["Torsion","Sudden, high-riding, reflex absent","Immediate detorsion/fixation"],["Epididymitis","Gradual, urinary/STI clues","Antibiotics by cause"],["Hydrocele","Fluid, transilluminates","Communicating process in children"],["Varicocele","Bag of worms, worse standing","Left renal vein; fertility"],["Testicular cancer","Painless solid mass","Ultrasound; inguinal approach"]]),
+    "Torsion twists the spermatic cord, first obstructing venous return then arterial flow. Salvage falls sharply with time.",
+    "Pain relief with elevation (Prehn sign) is unreliable. A new isolated right-sided varicocele or one not decompressing supine raises concern for obstruction.",
+    "Torsion: time is testis; hydrocele shines; varicocele worms.", "Inguinal canal · STIs · Testicular tumors"),
+
+  C("pulmonary-exam", "Cardio & Pulm", "Pulmonary examination findings", "critical", ["diagram","report","common"],
+    "Percussion, breath sounds, tactile fremitus, and tracheal position distinguish consolidation, effusion, pneumothorax, and atelectasis.",
+    "Consolidation: dull, bronchial sounds, crackles, fremitus/egophony ↑. Pleural effusion: dull, breath sounds/fremitus ↓. Pneumothorax: hyperresonant, breath sounds/fremitus ↓. Obstructive atelectasis: dull with volume loss and trachea toward lesion; tension pneumothorax shifts away.",
+    table(["Pattern","Percussion","Fremitus/sounds","Trachea"], [["Consolidation","Dull","Fremitus ↑; bronchial","Usually midline"],["Effusion","Dull","Fremitus ↓; quiet","Away if large"],["Pneumothorax","Hyperresonant","Fremitus ↓; quiet","Away if tension"],["Atelectasis","Dull","Reduced","Toward volume loss"]]),
+    "Dense lung transmits voice vibration better, while pleural air/fluid insulates it. Volume loss pulls mediastinum; pressure pushes it away.",
+    "Both pneumonia and effusion can be dull; fremitus separates them. Do not wait for imaging to decompress a clinically unstable tension pneumothorax.",
+    "Dense lung transmits; pleural air/fluid blocks; loss pulls, pressure pushes.", "Pneumonia · Pleural disease · Airways"),
+
+  C("sarcoid-ild", "Cardio & Pulm", "Sarcoidosis and interstitial lung disease patterns", "critical", ["report","common"],
+    "Interstitial lung disease produces restrictive physiology: TLC/FVC ↓, FEV1/FVC normal or high, and diffusion capacity often ↓. History and imaging pattern identify the cause.",
+    "Sarcoid: noncaseating granulomas, bilateral hilar adenopathy, uveitis, erythema nodosum, lupus pernio, hypercalcemia from macrophage 1α-hydroxylase. Idiopathic pulmonary fibrosis: older adult, dry cough, clubbing, bibasilar Velcro crackles, subpleural basal honeycombing. Hypersensitivity pneumonitis: antigen exposure, diffuse inflammation/granulomas.",
+    table(["ILD","Exposure/system clue","Imaging/path"], [["Sarcoid","Young, multisystem, Ca ↑","Hilar nodes; noncaseating granulomas"],["IPF","Older, no cause","Basal subpleural honeycomb"],["Asbestosis","Shipyard/insulation","Lower lobes, pleural plaques; ferruginous bodies"],["Silicosis","Mining/sandblasting","Upper lobes, eggshell nodes; TB risk"],["Hypersensitivity","Bird/mold/farm","Exposure-linked ground glass/granulomas"]]),
+    "Fibrosis thickens the diffusion barrier and reduces compliance. Sarcoid granuloma macrophages increase active vitamin D and calcium absorption.",
+    "Noncaseating granulomas require exclusion of infections and exposures; ACE level is neither sensitive nor specific enough to diagnose sarcoidosis alone.",
+    "Sarcoid: hilar nodes + granulomas + calcium; fibrosis restricts and drops DLCO.", "Pulmonary patterns · Calcium · Occupational disease"),
+
+  C("epidemiology-risk", "Biostats & PK", "Epidemiology and risk-factor questions", "critical", ["formula","report","common"],
+    "Identify the study direction before calculating. Cohort starts with exposure and measures incidence/RR; case-control starts with outcome and measures odds ratio; cross-sectional measures prevalence at one time.",
+    "Risk factor means association, not necessarily causation. Confounding is a third variable related to exposure and outcome but not on the causal pathway. Effect modification is a real difference in effect across strata and should be reported, not adjusted away.",
+    table(["Question","Best measure","Formula/anchor"], [["New cases over time","Incidence","New cases / at-risk person-time or population"],["Existing burden","Prevalence","All current cases / population"],["Exposed vs unexposed risk","Relative risk","Ie / Iu"],["Cases' prior exposure","Odds ratio","ad / bc"],["Attributable treatment benefit","ARR/NNT","CER−EER; 1/ARR"]]),
+    "Bias is systematic error; random error narrows with larger samples. Restriction, matching, randomization, stratification, and multivariable modeling address confounding at different stages.",
+    "A variable caused by the exposure and leading to the outcome is a mediator, not a confounder. Statistical association alone does not establish causality.",
+    "Cohort goes exposure forward; case-control works disease backward.", "Biostatistics · Study design · Prevention"),
 ];
 
 const filterDefinitions = [
@@ -1141,8 +1453,8 @@ const filterDefinitions = [
   { id: "formula", label: "Formula / Diagram" },
   { id: "drug", label: "Drug" },
   { id: "micro", label: "Micro / Immunology" },
-  { id: "again", label: "Review again" },
-  { id: "confusing", label: "Still confusing" },
+  { id: "again", label: "Again" },
+  { id: "confusing", label: "Confusing" },
 ];
 
 const badgeLabels = {
@@ -1162,6 +1474,8 @@ const state = {
   visible: [...cards],
   focusedIndex: -1,
   rapidIndex: 0,
+  reviewAutoMove: loadBooleanSetting("nbme-review-auto-move", true),
+  questionAutoMove: loadBooleanSetting("nbme-question-auto-move", true),
 };
 
 const el = {
@@ -1183,11 +1497,46 @@ const el = {
   questionPosition: document.querySelector("#questionPosition"),
   questionScore: document.querySelector("#questionScore"),
   questionSystem: document.querySelector("#questionSystem"),
+  questionTabCount: document.querySelector("#questionTabCount"),
+  reviewAutoMoveToggle: document.querySelector("#reviewAutoMoveToggle"),
+  rapidAutoMoveToggle: document.querySelector("#rapidAutoMoveToggle"),
+  questionAutoMoveToggle: document.querySelector("#questionAutoMoveToggle"),
   progressLabel: document.querySelector("#progressLabel"),
   skipLink: document.querySelector("#skipLink"),
   reviewHeaderActions: document.querySelector("#reviewHeaderActions"),
   systemSelect: null,
 };
+
+function loadBooleanSetting(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved === null ? fallback : saved === "true";
+  } catch { return fallback; }
+}
+
+function saveBooleanSetting(key, value) {
+  try { localStorage.setItem(key, String(value)); }
+  catch { /* Controls remain usable when local storage is unavailable. */ }
+}
+
+function setReviewAutoMove(value) {
+  state.reviewAutoMove = value;
+  saveBooleanSetting("nbme-review-auto-move", value);
+  el.reviewAutoMoveToggle.checked = value;
+  el.rapidAutoMoveToggle.checked = value;
+}
+
+function setQuestionAutoMove(value) {
+  state.questionAutoMove = value;
+  saveBooleanSetting("nbme-question-auto-move", value);
+  el.questionAutoMoveToggle.checked = value;
+}
+
+function syncStudySettings() {
+  setReviewAutoMove(state.reviewAutoMove);
+  setQuestionAutoMove(state.questionAutoMove);
+  el.questionTabCount.textContent = questionBank.length;
+}
 
 function loadProgress() {
   try { return JSON.parse(localStorage.getItem("nbme-rapid-review-progress") || "{}"); }
@@ -1250,11 +1599,11 @@ function tagBadges(card) {
 function statusButtons(card, compact = false) {
   const current = state.progress[card.id] || "";
   const buttons = [
-    ["know", compact ? "Know" : "Know it"],
-    ["again", compact ? "Again" : "Review again"],
-    ["confusing", compact ? "Confusing" : "Still confusing"]
+    ["know", "K", "Keep"],
+    ["again", "A", compact ? "Again" : "Again"],
+    ["confusing", "C", compact ? "Confusing" : "Confusing"]
   ];
-  return buttons.map(([value, label]) => `<button type="button" class="status-button ${current === value ? "selected" : ""}" data-card-id="${card.id}" data-status="${value}" aria-pressed="${current === value}">${label}</button>`).join("");
+  return buttons.map(([value, key, label]) => `<button type="button" class="status-button ${current === value ? "selected" : ""}" data-card-id="${card.id}" data-status="${value}" aria-keyshortcuts="${key}" aria-pressed="${current === value}"><kbd>${key}</kbd>${label}</button>`).join("");
 }
 
 function cardSections(card) {
@@ -1312,7 +1661,7 @@ function renderProgress() {
     return;
   }
   const knownCount = cards.filter(card => state.progress[card.id] === "know").length;
-  el.progressLabel.textContent = "Marked know it";
+  el.progressLabel.textContent = "Marked Keep";
   el.known.textContent = `${knownCount}/${cards.length}`;
   el.progressFill.style.width = `${Math.round((knownCount / cards.length) * 100)}%`;
 }
@@ -1328,7 +1677,8 @@ function bindStatusButtons(root) {
 }
 
 function setStatus(cardId, status) {
-  state.progress[cardId] = state.progress[cardId] === status ? "" : status;
+  const selected = state.progress[cardId] !== status;
+  state.progress[cardId] = selected ? status : "";
   saveProgress();
   renderProgress();
 
@@ -1339,7 +1689,27 @@ function setStatus(cardId, status) {
   });
 
   if (state.filters.has("again") || state.filters.has("confusing")) render();
-  if (el.rapidDialog.open) renderRapid();
+  if (el.rapidDialog.open) {
+    if (selected && state.reviewAutoMove) state.rapidIndex++;
+    renderRapid();
+  } else if (selected && state.reviewAutoMove) {
+    advanceReviewFrom(cardId);
+  }
+}
+
+function advanceReviewFrom(cardId) {
+  const cardEls = [...el.grid.querySelectorAll(".topic-card")];
+  if (cardEls.length < 2) return;
+  const currentIndex = Math.max(0, cardEls.findIndex(card => card.id === cardId));
+  const nextIndex = (currentIndex + 1) % cardEls.length;
+  cardEls.forEach(card => card.classList.remove("focused"));
+  if (cardEls[currentIndex]) cardEls[currentIndex].open = false;
+  const target = cardEls[nextIndex];
+  target.open = true;
+  target.classList.add("focused");
+  state.focusedIndex = nextIndex;
+  target.querySelector("summary")?.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function setupFilters() {
@@ -1504,6 +1874,58 @@ const questionVisuals = {
   "burn-map": {
     label: "Parkland resuscitation formula and first-eight-hour split",
     markup: `<div class="mini-flow">4 mL × 70 kg × 40% TBSA = 11,200 mL / 24 h<br>First 8 h from burn time: ½ total<br>Next 16 h: remaining ½</div>`
+  },
+  "virus-map": {
+    label: "Virus classification map organized by genome, envelope, and segmented families",
+    markup: `<svg viewBox="0 0 760 300" aria-hidden="true"><rect class="visual-fill" x="30" y="35" width="330" height="225" rx="10"/><rect class="visual-tissue" x="400" y="35" width="330" height="225" rx="10"/><text x="55" y="65" class="visual-label">DNA</text><text x="425" y="65" class="visual-label">RNA</text><path class="visual-muted" d="M45 85H345M415 85H715"/><text x="55" y="112">Naked: adeno · papilloma/polyoma · parvo</text><text x="55" y="145">Enveloped: herpes · hepadna · pox</text><text x="55" y="188">Nucleus — except pox in cytoplasm</text><text x="425" y="112">+ sense can translate directly</text><text x="425" y="145">− sense carries polymerase</text><text x="425" y="188">Segmented = BOAR</text><text x="425" y="220">Bunya · Orthomyxo · Arena · Reo</text><path class="visual-alert" d="M380 20V278"/></svg>`
+  },
+  "bacteria-map": {
+    label: "Gram stain decision map showing purple positive organisms and pink negative organisms by shape",
+    markup: `<svg viewBox="0 0 760 300" aria-hidden="true"><text x="280" y="30" class="visual-label">Gram stain → color + shape + arrangement</text><rect x="30" y="55" width="330" height="210" rx="10" fill="#eee7fa" stroke="#68459c" stroke-width="2"/><rect x="400" y="55" width="330" height="210" rx="10" fill="#fff0f2" stroke="#b6293b" stroke-width="2"/><text x="55" y="85" class="visual-label">Gram positive — purple</text><text x="425" y="85" class="visual-label">Gram negative — pink</text><g fill="#68459c"><circle cx="75" cy="125" r="13"/><circle cx="101" cy="118" r="13"/><circle cx="95" cy="145" r="13"/><circle cx="125" cy="138" r="13"/></g><text x="155" y="137">clusters → Staph</text><g fill="#68459c"><circle cx="75" cy="195" r="11"/><circle cx="100" cy="195" r="11"/><circle cx="125" cy="195" r="11"/></g><text x="155" y="201">chains/pairs → Strep</text><g fill="#b6293b"><circle cx="455" cy="128" r="16"/><circle cx="487" cy="128" r="16"/></g><text x="530" y="134">diplococci → Neisseria</text><g fill="#b6293b"><rect x="440" y="185" width="58" height="20" rx="10"/><rect x="455" y="218" width="58" height="20" rx="10"/></g><text x="530" y="213">rods → enterics / others</text></svg>`
+  },
+  "rbc-smear": {
+    label: "Comparison of spherocytes, schistocytes, target cells, and bite cells",
+    markup: `<svg viewBox="0 0 760 245" aria-hidden="true"><g stroke="#b6293b" stroke-width="5" fill="#fff5f6"><circle cx="100" cy="100" r="42" fill="#d65867"/><path d="M265 57l38 34-20 42-48 16-31-40 18-38Z"/><circle cx="430" cy="100" r="44"/><circle cx="430" cy="100" r="25" fill="none"/><circle cx="430" cy="100" r="10" fill="#b6293b"/><path d="M560 100a44 44 0 1 0 31-42a25 25 0 0 1-31 42Z"/></g><text x="62" y="180" class="visual-label">spherocyte</text><text x="218" y="180" class="visual-label">schistocyte</text><text x="392" y="180" class="visual-label">target cell</text><text x="563" y="180" class="visual-label">bite cell</text><text x="40" y="215">membrane loss</text><text x="210" y="215">shear fragment</text><text x="375" y="215">membrane:Hb ↑</text><text x="550" y="215">Heinz removed</text></svg>`
+  },
+  "cyanotic-circuits": {
+    label: "Tetralogy of Fallot right-to-left shunt and the effect of increased systemic resistance",
+    markup: `<svg viewBox="0 0 760 270" aria-hidden="true"><rect class="visual-fill" x="55" y="75" width="180" height="115" rx="12"/><rect class="visual-tissue" x="525" y="75" width="180" height="115" rx="12"/><text x="95" y="110" class="visual-label">right ventricle</text><text x="565" y="110" class="visual-label">left ventricle</text><path class="visual-alert" d="M235 130H520"/><text x="320" y="112">VSD: R → L</text><path class="visual-line" d="M145 75Q290 15 390 55Q495 15 615 75"/><text x="275" y="33">overriding aorta</text><path class="visual-muted" d="M145 190v55M615 190v55"/><text x="48" y="260">RV outflow obstruction</text><text x="535" y="225" class="visual-label">squat → SVR ↑</text><text x="510" y="250">less R→L, more lung flow</text></svg>`
+  },
+  "nephron-clearance": {
+    label: "Renal handling diagram relating filtration, secretion, reabsorption, and clearance",
+    markup: `<svg viewBox="0 0 760 260" aria-hidden="true"><ellipse class="visual-fill" cx="115" cy="72" rx="75" ry="42"/><path class="visual-line" d="M190 72H640Q705 72 705 145Q705 215 625 215H125"/><text x="72" y="78" class="visual-label">glomerulus</text><path class="visual-alert" d="M115 115v55"/><text x="30" y="150">filtered load</text><path class="visual-line" d="M320 55v75"/><text x="282" y="45">secretion</text><path class="visual-line" d="M490 130V55"/><text x="448" y="155">reabsorption</text><text x="520" y="205" class="visual-label">urine: U × V</text><text x="40" y="238">Clearance &gt; GFR → net secretion · Clearance &lt; GFR → net reabsorption</text></svg>`
+  },
+  "embryo-timeline": {
+    label: "Early embryology timeline from fertilization through organogenesis",
+    markup: `<svg viewBox="0 0 760 225" aria-hidden="true"><path class="visual-line" d="M55 110H700"/><g class="visual-fill"><circle cx="70" cy="110" r="20"/><circle cx="200" cy="110" r="20"/><circle cx="330" cy="110" r="20"/><circle cx="465" cy="110" r="20"/><circle cx="650" cy="110" r="20"/></g><text x="38" y="70" class="visual-label">day 0</text><text x="145" y="70" class="visual-label">day 3–5</text><text x="285" y="70" class="visual-label">day 6–7</text><text x="430" y="70" class="visual-label">week 3</text><text x="605" y="70" class="visual-label">weeks 3–8</text><text x="28" y="155">fertilization</text><text x="143" y="155">morula/blastocyst</text><text x="285" y="155">implantation</text><text x="425" y="155">gastrulation</text><text x="596" y="155">organogenesis</text><rect x="430" y="180" width="250" height="22" rx="11" fill="#f8dfe4" stroke="#b6293b"/><text x="476" y="197" class="visual-label">major structural risk</text></svg>`
+  },
+  "visual-field": {
+    label: "Visual pathway showing optic nerves, chiasm, tracts, temporal Meyer loops, and occipital cortex",
+    markup: `<svg viewBox="0 0 760 285" aria-hidden="true"><ellipse class="visual-fill" cx="90" cy="65" rx="45" ry="30"/><ellipse class="visual-fill" cx="90" cy="215" rx="45" ry="30"/><text x="63" y="70">R eye</text><text x="63" y="220">L eye</text><path class="visual-line" d="M135 65L300 140L135 215M135 65L250 65L300 140L250 215L135 215"/><circle class="visual-tissue" cx="300" cy="140" r="24"/><text x="265" y="112">chiasm</text><path class="visual-line" d="M324 140L455 75M324 140L455 205"/><path class="visual-alert" d="M455 75Q555 25 675 85M455 205Q555 255 675 195"/><text x="470" y="45">temporal loop carries</text><text x="490" y="62" class="visual-label">superior field</text><text x="640" y="145">occipital</text><text x="642" y="162">cortex</text></svg>`
+  },
+  "ocular-motor": {
+    label: "Extraocular muscle action map for cranial nerves three, four, and six",
+    markup: `<svg viewBox="0 0 760 240" aria-hidden="true"><circle class="visual-fill" cx="210" cy="120" r="70"/><circle class="visual-tissue" cx="210" cy="120" r="26"/><path class="visual-line" d="M210 120H70M210 120H350M210 120L120 35M210 120L300 205"/><text x="22" y="125" class="visual-label">LR — VI</text><text x="360" y="125" class="visual-label">MR — III</text><text x="78" y="28" class="visual-label">SO — IV</text><text x="305" y="220" class="visual-label">most others — III</text><rect x="470" y="55" width="235" height="125" rx="10" class="visual-fill"/><text x="495" y="85" class="visual-label">CN III palsy</text><text x="495" y="113">down + out · ptosis</text><text x="495" y="140">pupil involved → compression</text><text x="495" y="167">check PCom aneurysm</text></svg>`
+  },
+  "cord-cross-section": {
+    label: "Spinal cord hemisection showing ipsilateral motor and vibration loss with contralateral pain loss",
+    markup: `<svg viewBox="0 0 760 285" aria-hidden="true"><ellipse class="visual-fill" cx="375" cy="135" rx="145" ry="110"/><path class="visual-alert" d="M375 25V245"/><path d="M375 30Q270 45 240 135Q270 225 375 245Z" fill="#f8dfe4" opacity=".9"/><text x="265" y="90" class="visual-label">right hemicord lesion</text><text x="70" y="78">below lesion:</text><text x="55" y="110" class="visual-label">ipsilateral</text><text x="40" y="135">motor loss</text><text x="40" y="158">vibration loss</text><text x="565" y="110" class="visual-label">contralateral</text><text x="555" y="135">pain/temp loss</text><path class="visual-line" d="M225 135H105M520 135H650"/><text x="285" y="272">Brown-Séquard crossing logic</text></svg>`
+  },
+  "nerve-fractures": {
+    label: "Humerus landmarks mapped to axillary, radial, ulnar, and median nerve injuries",
+    markup: `<svg viewBox="0 0 760 330" aria-hidden="true"><path d="M350 45q30-25 60 0l-12 58l22 155q6 42-40 42t-40-42l22-155Z" fill="#fff4dc" stroke="#8d6d3d" stroke-width="4"/><path class="visual-alert" d="M332 88H428M325 168H435M320 270H440"/><text x="60" y="92" class="visual-label">surgical neck → axillary</text><path class="visual-muted" d="M270 88H330"/><text x="475" y="172" class="visual-label">midshaft → radial</text><path class="visual-muted" d="M435 168H465"/><text x="55" y="270" class="visual-label">medial epicondyle → ulnar</text><path class="visual-muted" d="M270 267H320"/><text x="475" y="285" class="visual-label">supracondylar → median/AIN</text><path class="visual-muted" d="M440 270H465"/></svg>`
+  },
+  "torch-map": {
+    label: "Congenital infection comparison emphasizing calcification distribution and classic organ findings",
+    markup: `<svg viewBox="0 0 760 285" aria-hidden="true"><rect class="visual-fill" x="30" y="35" width="215" height="210" rx="10"/><rect class="visual-tissue" x="272" y="35" width="215" height="210" rx="10"/><rect x="515" y="35" width="215" height="210" rx="10" fill="#fff4dc" stroke="#8d6d3d" stroke-width="2"/><text x="75" y="68" class="visual-label">Toxoplasma</text><text x="322" y="68" class="visual-label">CMV</text><text x="565" y="68" class="visual-label">Rubella</text><circle cx="135" cy="125" r="40" fill="none" stroke="#1769aa" stroke-width="3"/><g fill="#b6293b"><circle cx="110" cy="112" r="5"/><circle cx="150" cy="100" r="5"/><circle cx="125" cy="145" r="5"/><circle cx="160" cy="140" r="5"/></g><text x="64" y="190">diffuse calcifications</text><text x="65" y="215">hydrocephalus · eye</text><circle cx="380" cy="125" r="40" fill="none" stroke="#19896f" stroke-width="3"/><g fill="#b6293b"><circle cx="372" cy="105" r="5"/><circle cx="390" cy="105" r="5"/><circle cx="370" cy="125" r="5"/><circle cx="392" cy="128" r="5"/></g><text x="303" y="190">periventricular</text><text x="302" y="215">microcephaly · hearing</text><text x="555" y="118">PDA</text><text x="555" y="148">cataracts</text><text x="555" y="178">deafness</text></svg>`
+  },
+  "milestones": {
+    label: "Child-development anchor timeline from six months through three years",
+    markup: `<svg viewBox="0 0 760 235" aria-hidden="true"><path class="visual-line" d="M65 105H700"/><g class="visual-fill"><circle cx="90" cy="105" r="22"/><circle cx="235" cy="105" r="22"/><circle cx="385" cy="105" r="22"/><circle cx="535" cy="105" r="22"/><circle cx="675" cy="105" r="22"/></g><text x="70" y="60" class="visual-label">6 mo</text><text x="215" y="60" class="visual-label">9 mo</text><text x="360" y="60" class="visual-label">1 yr</text><text x="510" y="60" class="visual-label">2 yr</text><text x="650" y="60" class="visual-label">3 yr</text><text x="42" y="150">sit/support</text><text x="195" y="150">sit alone</text><text x="350" y="150">steps + word</text><text x="495" y="150">2-word phrase</text><text x="638" y="150">tricycle</text><text x="490" y="185">parallel play</text><text x="625" y="185">imaginative play</text><text x="230" y="220" class="visual-label">loss of any acquired skill = red flag</text></svg>`
+  },
+  "pulmonary-exam-map": {
+    label: "Pulmonary examination matrix comparing consolidation, effusion, pneumothorax, and atelectasis",
+    markup: `<svg viewBox="0 0 760 305" aria-hidden="true"><rect class="visual-fill" x="30" y="35" width="165" height="230" rx="8"/><rect class="visual-tissue" x="208" y="35" width="165" height="230" rx="8"/><rect x="386" y="35" width="165" height="230" rx="8" fill="#fff4dc" stroke="#8d6d3d" stroke-width="2"/><rect x="564" y="35" width="165" height="230" rx="8" fill="#f8dfe4" stroke="#b6293b" stroke-width="2"/><text x="59" y="68" class="visual-label">Consolidation</text><text x="245" y="68" class="visual-label">Effusion</text><text x="420" y="68" class="visual-label">Pneumothorax</text><text x="600" y="68" class="visual-label">Atelectasis</text><text x="58" y="110">dull</text><text x="58" y="145">fremitus ↑</text><text x="58" y="180">bronchial</text><text x="235" y="110">dull</text><text x="235" y="145">fremitus ↓</text><text x="235" y="180">quiet</text><text x="410" y="110">hyperresonant</text><text x="410" y="145">fremitus ↓</text><text x="410" y="180">quiet</text><text x="590" y="110">dull</text><text x="590" y="145">volume loss</text><text x="590" y="180">trachea → lesion</text><text x="80" y="245">transmits</text><text x="235" y="245">fluid blocks</text><text x="420" y="245">air blocks</text><text x="590" y="245">loss pulls</text></svg>`
   }
 };
 
@@ -1534,6 +1956,7 @@ function setupQuestionControls() {
   const systems = [...new Set(cards.map(card => card.system))];
   el.questionSystem.innerHTML = `<option value="all">System: All</option>${systems.map(system => `<option value="${system}">${system}</option>`).join("")}`;
   el.questionSystem.value = state.questionSystem;
+  el.questionTabCount.textContent = questionBank.length;
 }
 
 function visibleQuestions() {
@@ -1587,6 +2010,28 @@ function questionAnswerHTML(question, card, progress) {
   </section>`;
 }
 
+function questionStatusButtons(questionId) {
+  const current = state.questionProgress[questionId]?.rating || "";
+  const buttons = [["know", "K", "Keep"], ["again", "A", "Again"], ["confusing", "C", "Confusing"]];
+  return buttons.map(([value, key, label]) => `<button type="button" class="status-button ${current === value ? "selected" : ""}" data-question-id="${questionId}" data-question-status="${value}" aria-keyshortcuts="${key}" aria-pressed="${current === value}"><kbd>${key}</kbd>${label}</button>`).join("");
+}
+
+function setQuestionStatus(questionId, rating) {
+  const progress = state.questionProgress[questionId] || {};
+  const selected = progress.rating !== rating;
+  state.questionProgress[questionId] = { ...progress, rating: selected ? rating : "" };
+  saveQuestionProgress();
+  if (selected && state.questionAutoMove) {
+    moveQuestion(1);
+    return;
+  }
+  el.questionStage.querySelectorAll(`[data-question-id="${questionId}"]`).forEach(button => {
+    const isSelected = state.questionProgress[questionId]?.rating === button.dataset.questionStatus;
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
 function renderQuestion() {
   const question = currentQuestion();
   if (!question) return;
@@ -1617,6 +2062,7 @@ function renderQuestion() {
         ${progress.checked ? `<button class="button button-quiet" id="retryQuestion" type="button">Try again</button>` : `<button class="button button-primary" id="checkAnswer" type="button" ${hasSelection ? "" : "disabled"}>Check answer</button>`}
       </div>
       ${questionAnswerHTML(question, card, progress)}
+      <div class="question-rating-bar"><span>Rate this concept</span>${questionStatusButtons(question.id)}</div>
     </form>
     <footer class="question-footer">
       <a class="question-link" href="?view=review#${card.id}">← Back to ${card.title}</a>
@@ -1629,7 +2075,7 @@ function renderQuestion() {
 function selectQuestionOption(index) {
   const question = currentQuestion();
   if (!question || state.questionProgress[question.id]?.checked || !question.options[index]) return;
-  state.questionProgress[question.id] = { selected: index, checked: false, correct: false };
+  state.questionProgress[question.id] = { ...state.questionProgress[question.id], selected: index, checked: false, correct: false };
   saveQuestionProgress();
   renderQuestion();
 }
@@ -1651,9 +2097,13 @@ function bindQuestionEvents(question) {
   });
   document.querySelector("#checkAnswer")?.addEventListener("click", checkCurrentAnswer);
   document.querySelector("#retryQuestion")?.addEventListener("click", () => {
-    delete state.questionProgress[question.id];
+    const rating = state.questionProgress[question.id]?.rating || "";
+    state.questionProgress[question.id] = rating ? { rating } : {};
     saveQuestionProgress();
     renderQuestion();
+  });
+  el.questionStage.querySelectorAll("[data-question-status]").forEach(button => {
+    button.addEventListener("click", () => setQuestionStatus(button.dataset.questionId, button.dataset.questionStatus));
   });
   document.querySelector("#questionPrev")?.addEventListener("click", () => moveQuestion(-1));
   document.querySelector("#questionNext")?.addEventListener("click", () => moveQuestion(1));
@@ -1726,10 +2176,24 @@ function moveFocus(direction) {
   if (!state.visible.length || el.rapidDialog.open) return;
   const cardEls = [...el.grid.querySelectorAll(".topic-card")];
   cardEls.forEach(card => card.classList.remove("focused"));
-  state.focusedIndex = (state.focusedIndex + direction + cardEls.length) % cardEls.length;
+  state.focusedIndex = state.focusedIndex < 0
+    ? (direction > 0 ? 0 : cardEls.length - 1)
+    : (state.focusedIndex + direction + cardEls.length) % cardEls.length;
   const target = cardEls[state.focusedIndex];
   target.classList.add("focused");
+  target.querySelector("summary")?.focus({ preventScroll: true });
   target.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function activeReviewCardId() {
+  const cardsInView = [...el.grid.querySelectorAll(".topic-card")];
+  const focused = cardsInView[state.focusedIndex];
+  return focused?.id || cardsInView.find(card => card.open)?.id || cardsInView[0]?.id;
+}
+
+function rateActiveReview(status) {
+  const cardId = el.rapidDialog.open ? state.visible[state.rapidIndex]?.id : activeReviewCardId();
+  if (cardId) setStatus(cardId, status);
 }
 
 function toggleMobileNav(force) {
@@ -1751,6 +2215,9 @@ function bindGlobalEvents() {
   document.querySelector("#closeRapid").addEventListener("click", () => el.rapidDialog.close());
   document.querySelector("#rapidPrev").addEventListener("click", () => { state.rapidIndex--; renderRapid(); });
   document.querySelector("#rapidNext").addEventListener("click", () => { state.rapidIndex++; renderRapid(); });
+  el.reviewAutoMoveToggle.addEventListener("change", () => setReviewAutoMove(el.reviewAutoMoveToggle.checked));
+  el.rapidAutoMoveToggle.addEventListener("change", () => setReviewAutoMove(el.rapidAutoMoveToggle.checked));
+  el.questionAutoMoveToggle.addEventListener("change", () => setQuestionAutoMove(el.questionAutoMoveToggle.checked));
   document.querySelector("#mobileNavToggle").addEventListener("click", () => toggleMobileNav());
   el.questionSystem.addEventListener("change", () => {
     state.questionSystem = el.questionSystem.value;
@@ -1785,22 +2252,31 @@ function bindGlobalEvents() {
   document.addEventListener("keydown", event => {
     const activeElement = document.activeElement;
     const questionRadio = activeElement?.matches?.('input[name="question-option"]');
-    const typing = /input|textarea|select/i.test(activeElement?.tagName || "") && !questionRadio;
+    const typing = Boolean(activeElement?.matches?.('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"])')) && !questionRadio;
     if (state.view === "questions" && !typing) {
+      const key = event.key.toLowerCase();
       if (/^[1-5]$/.test(event.key)) { event.preventDefault(); selectQuestionOption(Number(event.key) - 1); }
+      else if (["k", "a", "c"].includes(key)) {
+        event.preventDefault();
+        setQuestionStatus(state.questionId, { k: "know", a: "again", c: "confusing" }[key]);
+      }
       else if (event.key === "Enter") { event.preventDefault(); checkCurrentAnswer(); }
-      else if (event.key === "ArrowRight") { event.preventDefault(); moveQuestion(1); }
-      else if (event.key === "ArrowLeft") { event.preventDefault(); moveQuestion(-1); }
+      else if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); moveQuestion(1); }
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); moveQuestion(-1); }
       return;
     }
     if (event.key === "/" && !typing) { event.preventDefault(); el.search.focus(); }
     if (el.rapidDialog.open) {
-      if (event.key === "ArrowRight" || event.key.toLowerCase() === "j") { event.preventDefault(); state.rapidIndex++; renderRapid(); }
-      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "k") { event.preventDefault(); state.rapidIndex--; renderRapid(); }
+      const key = event.key.toLowerCase();
+      if (["k", "a", "c"].includes(key)) { event.preventDefault(); rateActiveReview({ k: "know", a: "again", c: "confusing" }[key]); }
+      else if (["ArrowRight", "ArrowDown"].includes(event.key) || key === "j") { event.preventDefault(); state.rapidIndex++; renderRapid(); }
+      else if (["ArrowLeft", "ArrowUp"].includes(event.key)) { event.preventDefault(); state.rapidIndex--; renderRapid(); }
       return;
     }
-    if (!typing && event.key.toLowerCase() === "j") { event.preventDefault(); moveFocus(1); }
-    if (!typing && event.key.toLowerCase() === "k") { event.preventDefault(); moveFocus(-1); }
+    const key = event.key.toLowerCase();
+    if (!typing && ["k", "a", "c"].includes(key)) { event.preventDefault(); rateActiveReview({ k: "know", a: "again", c: "confusing" }[key]); }
+    else if (!typing && (["ArrowRight", "ArrowDown"].includes(event.key) || key === "j")) { event.preventDefault(); moveFocus(1); }
+    else if (!typing && ["ArrowLeft", "ArrowUp"].includes(event.key)) { event.preventDefault(); moveFocus(-1); }
     if (!typing && event.key === "Enter" && state.focusedIndex >= 0) {
       event.preventDefault();
       const target = el.grid.querySelectorAll(".topic-card")[state.focusedIndex];
@@ -1811,5 +2287,6 @@ function bindGlobalEvents() {
 
 setupFilters();
 bindGlobalEvents();
+syncStudySettings();
 render();
 activateView();
