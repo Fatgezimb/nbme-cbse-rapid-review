@@ -20,7 +20,7 @@ No install, npm command, login, database, or internet connection is required.
 
 ## What is included
 
-- 91 condensed review cards covering every distinct item from the supplied weak-topic list.
+- 141 condensed review cards covering every distinct item from the supplied weak-topic list and the remaining report gaps.
 - Report-weighted “Review First” content for reproductive/endocrine, physiology, anatomy/embryology, genetics/biochemistry, pathology, GI/multisystem, and question-level miss clusters.
 - Instant full-text search across names, mechanisms, stem clues, comparisons, traps, and memory hooks.
 - Priority, report, NBME-pattern, formula/diagram, drug, micro/immunology, review-status, and system filters.
@@ -48,6 +48,10 @@ This is an exam-review aid, not clinical guidance. High-risk tables were cross-c
 
 - [ACOG: Amenorrhea](https://www.acog.org/womens-health/faqs/amenorrhea-absence-of-periods)
 - [NCBI Bookshelf: Renal Tubular Acidosis](https://www.ncbi.nlm.nih.gov/books/NBK519044/)
+- [NCBI Bookshelf: Beta-Lactam Antibiotics](https://www.ncbi.nlm.nih.gov/books/NBK545311/)
+- [NCBI Bookshelf: Oral Antidiabetic Medications](https://www.ncbi.nlm.nih.gov/books/NBK482386/)
+- [NCBI Bookshelf: Calcineurin Inhibitors](https://www.ncbi.nlm.nih.gov/books/NBK558995/)
+- [NCBI Bookshelf: Lysosomal Storage Disease](https://www.ncbi.nlm.nih.gov/books/NBK563270/)
 - [CDC Pink Book: Meningococcal Disease](https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-14-meningococcal-disease.html)
 
 Medical recommendations and guidelines change; verify management details against current course materials and clinical guidance.
